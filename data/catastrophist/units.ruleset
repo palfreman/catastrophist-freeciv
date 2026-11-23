@@ -216,6 +216,13 @@ hp_loss_pct   = 10
 flags         = "Unreachable", "DoesntOccupyTile", "CanOccupyCity", "CollectRansom", "Airliftable",
                 "Aerial"
 
+[unitclass_bird]
+; /* TRANS: Unit class: used adjectivally */
+name          = _("?unitclass:Bird")
+min_speed     = 1
+hp_loss_pct   = 0
+flags         = "AttackNonNative", "AttFromNonNative"
+
 [unitclass_air]
 ; /* TRANS: Unit class: used adjectivally */
 name          = _("?unitclass:Air")
@@ -3004,7 +3011,7 @@ A wild predator of forest and grassland.\
 
 [unit_griffin]
 name          = _("Griffin")
-class         = "Land"
+class         = "Bird"
 ; reqs          =
 obsolete_by   = "None"
 graphic       = "u.fighter"
@@ -3029,11 +3036,11 @@ uk_food       = 0
 uk_gold       = 0
 tp_defense    = "Alight"
 flags         = "NoBuild", "Cant_Fortify", "Unbribable", "HasNoZOC",
-                "NoVeteran", "Flagless", "IgTer"
+                "NoVeteran", "Flagless"
 roles         = ""
 helptext      = _("\
-A winged predator of the hills, mountains and deserts, which crosses\
- rough ground as if it were open country.\
+A great winged predator of the hills, mountains and deserts. It flies, so\
+ it can cross the sea, attack ships, and ignore City Walls.\
 ")
 
 [unit_dinosaur]

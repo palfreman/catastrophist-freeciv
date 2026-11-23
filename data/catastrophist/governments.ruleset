@@ -195,6 +195,7 @@ _("\
 name        = _("Despotism")
 reqs = { "type", "name", "range", "present", "survives"
          "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
+         "Tech", "Bronze Working", "Player", TRUE, FALSE
        }
 graphic     = "gov.despotism"
 graphic_alt = "-"
