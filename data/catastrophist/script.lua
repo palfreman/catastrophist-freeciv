@@ -1,0 +1,565 @@
+-- Freeciv - Copyright (C) 2007 - The Freeciv Project
+--   This program is free software; you can redistribute it and/or modify
+--   it under the terms of the GNU General Public License as published by
+--   the Free Software Foundation; either version 2, or (at your option)
+--   any later version.
+--
+--   This program is distributed in the hope that it will be useful,
+--   but WITHOUT ANY WARRANTY; without even the implied warranty of
+--   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+--   GNU General Public License for more details.
+
+-- This file is for lua-functionality that is specific to a given
+-- ruleset. When freeciv loads a ruleset, it also loads script
+-- file called 'default.lua'. The one loaded if your ruleset
+-- does not provide an override is default/default.lua.
+
+
+-- Place Ruins at the location of the destroyed city.
+function city_destroyed_callback(city, loser, destroyer)
+  city.tile:create_extra("Ruins", NIL)
+  city.tile:remove_extra("Maglev")
+  city.tile:remove_extra("Railroad")
+  -- continue processing
+  return false
+end
+
+signal.connect("city_destroyed", "city_destroyed_callback")
+
+-- Check if there is certain terrain in ANY CAdjacent tile.
+function adjacent_to(tile, terrain_name)
+  for adj_tile in tile:circle_iterate(1) do
+    if adj_tile.id ~= tile.id then
+      local adj_terr = adj_tile.terrain
+      local adj_name = adj_terr:rule_name()
+      if adj_name == terrain_name then
+        return true
+      end
+    end
+  end
+  return false
+end
+
+-- Check if there is certain terrain in ALL CAdjacent tiles.
+function surrounded_by(tile, terrain_name)
+  for adj_tile in tile:circle_iterate(1) do
+    if adj_tile.id ~= tile.id then
+      local adj_terr = adj_tile.terrain
+      local adj_name = adj_terr:rule_name()
+      if adj_name ~= terrain_name then
+        return false
+      end
+    end
+  end
+  return true
+end
+
+-- Add random labels to the map.
+function place_map_labels()
+  local rivers = 0
+  local deeps = 0
+  local oceans = 0
+  local lakes = 0
+  local swamps = 0
+  local glaciers = 0
+  local tundras = 0
+  local deserts = 0
+  local plains = 0
+  local grasslands = 0
+  local jungles = 0
+  local forests = 0
+  local hills = 0
+  local mountains = 0
+
+  local selected_river = 0
+  local selected_deep = 0
+  local selected_ocean = 0
+  local selected_lake = 0
+  local selected_swamp = 0
+  local selected_glacier = 0
+  local selected_tundra = 0
+  local selected_desert = 0
+  local selected_plain = 0
+  local selected_grassland = 0
+  local selected_jungle = 0
+  local selected_forest = 0
+  local selected_hill = 0
+  local selected_mountain = 0
+
+  -- Count the tiles that has a terrain type that may get a label.
+  for place in whole_map_iterate() do
+    local terr = place.terrain
+    local tname = terr:rule_name()
+
+    if place:has_extra("River") then
+      rivers = rivers + 1
+    elseif tname == "Deep Ocean" then
+      deeps = deeps + 1
+    elseif tname == "Ocean" then
+      oceans = oceans + 1
+    elseif tname == "Lake" then
+      lakes = lakes + 1
+    elseif tname == "Swamp" then
+      swamps = swamps + 1
+    elseif tname == "Glacier" then
+      glaciers = glaciers + 1
+    elseif tname == "Tundra" then
+      tundras = tundras + 1
+    elseif tname == "Desert" then
+      deserts = deserts + 1
+    elseif tname == "Plains" then
+      plains = plains + 1
+    elseif tname == "Grassland" then
+      grasslands = grasslands + 1
+    elseif tname == "Jungle" then
+      jungles = jungles + 1
+    elseif tname == "Forest" then
+      forests = forests + 1
+    elseif tname == "Hills" then
+      hills = hills + 1
+    elseif tname == "Mountains" then
+      mountains = mountains + 1
+    end
+  end
+
+  -- Decide if a label should be included and, in case it should, where.
+    if random(1, 100) <= rivers then
+      selected_river = random(1, rivers)
+    end
+    if random(1, 100) <= deeps then
+      selected_deep = random(1, deeps)
+    end
+    if random(1, 100) <= oceans then
+      selected_ocean = random(1, oceans)
+    end
+    if random(1, 100) <= lakes then
+      selected_lake = random(1, lakes)
+    end
+    if random(1, 100) <= swamps then
+      selected_swamp = random(1, swamps)
+    end
+    if random(1, 100) <= glaciers then
+      selected_glacier = random(1, glaciers)
+    end
+    if random(1, 100) <= tundras then
+      selected_tundra = random(1, tundras)
+    end
+    if random(1, 100) <= deserts then
+      selected_desert = random(1, deserts)
+    end
+    if random(1, 100) <= plains then
+      selected_plain = random(1, plains)
+    end
+    if random(1, 100) <= grasslands then
+      selected_grassland = random(1, grasslands)
+    end
+    if random(1, 100) <= jungles then
+      selected_jungle = random(1, jungles)
+    end
+    if random(1, 100) <= forests then
+      selected_forest = random(1, forests)
+    end
+    if random(1, 100) <= hills then
+      selected_hill = random(1, hills)
+    end
+    if random(1, 100) <= mountains then
+      selected_mountain = random(1, mountains)
+    end
+
+  -- Place the included labels at the location determined above.
+  for place in whole_map_iterate() do
+    local terr = place.terrain
+    local tname = terr:rule_name()
+
+    if place:has_extra("River") then
+      selected_river = selected_river - 1
+      if selected_river == 0 then
+        if tname == "Hills" then
+          place:set_label(_("Grand Canyon"))
+        elseif tname == "Mountains" then
+          place:set_label(_("Deep Gorge"))
+        elseif tname == "Tundra" then
+          place:set_label(_("Fjords"))
+        elseif random(1, 100) <= 50 then
+          place:set_label(_("Waterfalls"))
+        else
+          place:set_label(_("Travertine Terraces"))
+        end
+      end
+    elseif tname == "Deep Ocean" then
+      selected_deep = selected_deep - 1
+      if selected_deep == 0 then
+        if surrounded_by(place, "Deep Ocean") then
+          -- Fully surrounded
+          place:set_label(_("Deep Trench"))
+        else
+          place:set_label(_("Thermal Vent"))
+        end
+      end
+    elseif tname == "Ocean" then
+      selected_ocean = selected_ocean - 1
+      if selected_ocean == 0 then
+        if surrounded_by(place, "Ocean") then
+          -- Fully surrounded
+          place:set_label(_("Atoll Chain"))
+        elseif adjacent_to(place, "Glacier") then
+          place:set_label(_("Glacier Bay"))
+        elseif adjacent_to(place, "Deep Ocean") then
+          place:set_label(_("Great Barrier Reef"))
+        else
+          -- Coast (not adjacent to glacier nor deep ocean)
+          place:set_label(_("Great Blue Hole"))
+        end
+      end
+    elseif tname == "Lake" then
+      selected_lake = selected_lake - 1
+      if selected_lake == 0 then
+        if surrounded_by(place, "Lake") then
+          -- Fully surrounded
+          place:set_label(_("Great Lakes"))
+        elseif not adjacent_to(place, "Lake") then
+          -- Isolated
+          place:set_label(_("Dead Sea"))
+        else
+          place:set_label(_("Rift Lake"))
+        end
+      end
+    elseif tname == "Swamp" then
+      selected_swamp = selected_swamp - 1
+      if selected_swamp == 0 then
+        if not adjacent_to(place, "Swamp") then
+          -- Isolated
+          place:set_label(_("Grand Prismatic Spring"))
+        elseif adjacent_to(place, "Ocean") then
+          -- Coast
+          place:set_label(_("Mangrove Forest"))
+        else
+          place:set_label(_("Cenotes"))
+        end
+      end
+    elseif tname == "Glacier" then
+      selected_glacier = selected_glacier - 1
+      if selected_glacier == 0 then
+        if surrounded_by(place, "Glacier") then
+          -- Fully surrounded
+          place:set_label(_("Ice Sheet"))
+        elseif not adjacent_to(place, "Glacier") then
+          -- Isolated
+          place:set_label(_("Frozen Lake"))
+        elseif adjacent_to(place, "Ocean") then
+          -- Coast
+          place:set_label(_("Ice Shelf"))
+        else
+          place:set_label(_("Advancing Glacier"))
+        end
+      end
+    elseif tname == "Tundra" then
+      selected_tundra = selected_tundra - 1
+      if selected_tundra == 0 then
+          place:set_label(_("Geothermal Area"))
+      end
+    elseif tname == "Desert" then
+      selected_desert = selected_desert - 1
+      if selected_desert == 0 then
+        if surrounded_by(place, "Desert") then
+          -- Fully surrounded
+          place:set_label(_("Sand Sea"))
+        elseif not adjacent_to(place, "Desert") then
+          -- Isolated
+          place:set_label(_("Salt Flat"))
+        elseif random(1, 100) <= 50 then
+          place:set_label(_("Singing Dunes"))
+        else
+          place:set_label(_("White Desert"))
+        end
+      end
+    elseif tname == "Plains" then
+      selected_plain = selected_plain - 1
+      if selected_plain == 0 then
+        if adjacent_to(place, "Ocean") then
+          -- Coast
+          place:set_label(_("Long Beach"))
+        elseif random(1, 100) <= 50 then
+          place:set_label(_("Valley of Geysers"))
+        else
+          place:set_label(_("Rock Pillars"))
+        end
+      end
+    elseif tname == "Grassland" then
+      selected_grassland = selected_grassland - 1
+      if selected_grassland == 0 then
+        if adjacent_to(place, "Ocean") then
+          -- Coast
+          place:set_label(_("White Cliffs"))
+        elseif random(1, 100) <= 50 then
+          place:set_label(_("Giant Cave"))
+        else
+          place:set_label(_("Rock Formation"))
+        end
+      end
+    elseif tname == "Jungle" then
+      selected_jungle = selected_jungle - 1
+      if selected_jungle == 0 then
+        if surrounded_by(place, "Jungle") then
+          -- Fully surrounded
+          place:set_label(_("Rainforest"))
+        elseif adjacent_to(place, "Ocean") then
+          -- Coast
+          place:set_label(_("Subterranean River"))
+        else
+          place:set_label(_("Sinkholes"))
+        end
+      end
+    elseif tname == "Forest" then
+      selected_forest = selected_forest - 1
+      if selected_forest == 0 then
+        if adjacent_to(place, "Mountains") then
+          place:set_label(_("Stone Forest"))
+        elseif surrounded_by(place, "Forest") then
+          -- Fully surrounded
+          place:set_label(_("Sequoia Forest"))
+        else
+          place:set_label(_("Millenary Trees"))
+        end
+      end
+    elseif tname == "Hills" then
+      selected_hill = selected_hill - 1
+      if selected_hill == 0 then
+        if not adjacent_to(place, "Hills") then
+          if adjacent_to(place, "Mountains") then
+            -- Isolated (but adjacent to mountains)
+            place:set_label(_("Table Mountain"))
+          else
+            -- Isolated (not adjacent to hills nor mountains)
+            place:set_label(_("Inselberg"))
+          end
+        elseif random(1, 100) <= 50 then
+          place:set_label(_("Karst Landscape"))
+        else
+          place:set_label(_("Mud Volcanoes"))
+        end
+      end
+    elseif tname == "Mountains" then
+      selected_mountain = selected_mountain - 1
+      if selected_mountain == 0 then
+        if surrounded_by(place, "Mountains") then
+          -- Fully surrounded
+          place:set_label(_("Highest Peak"))
+        elseif not adjacent_to(place, "Mountains") then
+          -- Isolated
+          place:set_label(_("Sacred Mount"))
+        elseif adjacent_to(place, "Ocean") then
+          -- Coast
+          place:set_label(_("Cliff Coast"))
+        elseif random(1, 100) <= 50 then
+          place:set_label(_("Active Volcano"))
+        else
+          place:set_label(_("High Summit"))
+        end
+      end
+    end
+  end
+  return false
+end
+
+-- Catastrophist: the pre-Fall world is a single jungle with rivers.
+local garden_extras = { "Gold", "Iron", "Game", "Furs", "Coal", "Fish",
+  "Fruit", "Gems", "Buffalo", "Wheat", "Oasis", "Peat", "Pheasant",
+  "Resources", "Ivory", "Silk", "Spice", "Whales", "Wine", "Oil", "Hut" }
+
+function make_garden()
+  local jungle = find.terrain("Jungle")
+  for tile in whole_map_iterate() do
+    if tile.terrain ~= jungle then
+      tile:change_terrain(jungle)
+    end
+    for _, name in ipairs(garden_extras) do
+      if tile:has_extra(name) then
+        tile:remove_extra(name)
+      end
+    end
+  end
+end
+
+signal.connect("map_generated", "make_garden")
+
+-- Catastrophist: the Fall. When the Fruit of the Tree of Knowledge is
+-- completed the whole world dries out: jungle is replaced by terrain that
+-- varies with latitude, and forests appear for the first time. Until the
+-- Flood the north stays warm, wet and fertile while the south is dry and
+-- cold. (Tile:latitude() is positive in the north, in the range -1000..1000.)
+local fall_done = false
+
+local function near_river(tile)
+  for adj in tile:square_iterate(1) do
+    if adj:has_extra("River") then
+      return true
+    end
+  end
+  return false
+end
+
+-- { terrain, weight } lists; weights need not add up to 100.
+local north_mix = {
+  { "Grassland", 40 }, { "Jungle", 20 }, { "Plains", 15 },
+  { "Forest", 15 }, { "Swamp", 10 }
+}
+local central_mix = {
+  { "Plains", 35 }, { "Grassland", 20 }, { "Desert", 20 },
+  { "Forest", 15 }, { "Hills", 5 }, { "Jungle", 5 }
+}
+local south_mix = {
+  { "Desert", 50 }, { "Plains", 25 }, { "Grassland", 10 },
+  { "Forest", 5 }, { "Hills", 10 }
+}
+local far_south_mix = {
+  { "Tundra", 55 }, { "Desert", 25 }, { "Plains", 10 }, { "Hills", 10 }
+}
+local polar_mix = {
+  { "Glacier", 70 }, { "Tundra", 30 }
+}
+-- Rivers keep their banks fertile, except at the poles.
+local river_mix = {
+  { "Grassland", 45 }, { "Plains", 40 }, { "Forest", 15 }
+}
+
+local function pick_terrain(mix)
+  local total = 0
+  for _, entry in ipairs(mix) do
+    total = total + entry[2]
+  end
+  local roll = random(1, total)
+  local sum = 0
+  for _, entry in ipairs(mix) do
+    sum = sum + entry[2]
+    if roll <= sum then
+      return find.terrain(entry[1])
+    end
+  end
+  return find.terrain(mix[1][1])
+end
+
+local function fall_mix(tile)
+  local lat = tile:latitude()
+  if lat < -850 then
+    return polar_mix
+  elseif lat < -600 then
+    return far_south_mix
+  elseif near_river(tile) then
+    return river_mix
+  elseif lat > 300 then
+    return north_mix
+  elseif lat > -300 then
+    return central_mix
+  end
+  return south_mix
+end
+
+function the_fall(building, city)
+  if fall_done or building:rule_name() ~= "Fruit of the Tree of Knowledge" then
+    return
+  end
+  fall_done = true
+  notify.all(_("The fruit is eaten. The eyes of all peoples are opened, and the land turns dry."))
+  local jungle = find.terrain("Jungle")
+  for tile in whole_map_iterate() do
+    if tile.terrain == jungle then
+      local terr = pick_terrain(fall_mix(tile))
+      if terr ~= jungle then
+        tile:change_terrain(terr)
+      end
+    end
+  end
+end
+
+signal.connect("building_built", "the_fall")
+
+-- Catastrophist: predators. Wild animals multiply with human population,
+-- as a brake on growth. Each animal lives only on the terrain listed for it
+-- in terrain.ruleset, so this table mirrors those lists.
+local predator_homes = {
+  ["Sabre-tooth Tiger"] = { Forest = true, Jungle = true, Grassland = true,
+                            Plains = true },
+  ["Giant"]    = { Forest = true, Grassland = true, Plains = true,
+                   Hills = true, Mountains = true, Tundra = true },
+  ["Dinosaur"] = { Jungle = true, Swamp = true },
+  ["Griffin"]  = { Hills = true, Mountains = true, Desert = true },
+}
+local predator_names = { "Sabre-tooth Tiger", "Giant", "Dinosaur", "Griffin" }
+
+-- One predator per this many citizens, and at most this many spawned a turn.
+local citizens_per_predator = 4
+local max_spawn_per_turn = 3
+
+local function find_animal_player()
+  for p in players_iterate() do
+    if p.nation:rule_name() == "Animal Kingdom" then
+      return p
+    end
+  end
+  return nil
+end
+
+-- A random empty land tile 3..6 tiles from the city where some predator can live.
+local function predator_site(city)
+  local candidates = {}
+  for tile in city.tile:circle_iterate(36) do
+    if tile:sq_distance(city.tile) >= 9 and tile:num_units() == 0
+       and tile:city() == nil then
+      local terr = tile.terrain:rule_name()
+      for _, name in ipairs(predator_names) do
+        if predator_homes[name][terr] then
+          table.insert(candidates, { tile = tile, terrain = terr })
+          break
+        end
+      end
+    end
+  end
+  if #candidates == 0 then
+    return nil
+  end
+  return candidates[random(1, #candidates)]
+end
+
+function spawn_predators(turn, year)
+  local animals = find_animal_player()
+  if animals == nil then
+    return
+  end
+  local cities = {}
+  local citizens = 0
+  for p in players_iterate() do
+    if p ~= animals then
+      for c in p:cities_iterate() do
+        table.insert(cities, c)
+        citizens = citizens + c.size
+      end
+    end
+  end
+  if #cities == 0 then
+    return
+  end
+  local wanted = citizens // citizens_per_predator
+  local have = 0
+  for _ in animals:units_iterate() do
+    have = have + 1
+  end
+  local spawned = 0
+  while have < wanted and spawned < max_spawn_per_turn do
+    local site = predator_site(cities[random(1, #cities)])
+    if site ~= nil then
+      local choices = {}
+      for _, name in ipairs(predator_names) do
+        if predator_homes[name][site.terrain] then
+          table.insert(choices, name)
+        end
+      end
+      local utype = find.unit_type(choices[random(1, #choices)])
+      edit.create_unit(animals, site.tile, utype, 0, nil, -1)
+    end
+    have = have + 1
+    spawned = spawned + 1
+  end
+end
+
+signal.connect("turn_begin", "spawn_predators")
