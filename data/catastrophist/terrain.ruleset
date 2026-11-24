@@ -562,7 +562,7 @@ extra_settings       =
       "Pollution", 3
       "Fallout",   3
     }
-animals              = "Sabre-tooth Tiger", "Giant"
+animals              = "Sabre-tooth Tiger", "Giant", "Fallen Giant"
 warmer_wetter_result = "Jungle"
 warmer_drier_result  = "no"
 cooler_wetter_result = "no"
@@ -616,7 +616,7 @@ extra_settings       =
       "Pollution", 3
       "Fallout",   3
     }
-animals              = "Sabre-tooth Tiger", "Giant"
+animals              = "Sabre-tooth Tiger", "Giant", "Fallen Giant"
 warmer_wetter_result = "Swamp"
 warmer_drier_result  = "Swamp"
 cooler_wetter_result = "Swamp"
@@ -667,7 +667,7 @@ extra_settings       =
       "Pollution", 3
       "Fallout",   3
     }
-animals              = "Giant", "Griffin"
+animals              = "Giant", "Fallen Giant", "Griffin"
 warmer_wetter_result = "no"
 warmer_drier_result  = "no"
 cooler_wetter_result = "no"
@@ -776,7 +776,7 @@ extra_settings       =
       "Pollution", 3
       "Fallout",   3
     }
-animals              = "Griffin", "Giant"
+animals              = "Griffin", "Giant", "Fallen Giant"
 warmer_wetter_result = "no"
 warmer_drier_result  = "no"
 cooler_wetter_result = "no"
@@ -832,7 +832,7 @@ extra_settings       =
       "Pollution", 3
       "Fallout",   3
     }
-animals              = "Sabre-tooth Tiger", "Giant"
+animals              = "Sabre-tooth Tiger", "Giant", "Fallen Giant"
 warmer_wetter_result = "Swamp"
 warmer_drier_result  = "Desert"
 cooler_wetter_result = "Desert"
@@ -939,7 +939,7 @@ extra_settings       =
       "Pollution", 3
       "Fallout",   3
     }
-animals              = "Giant"
+animals              = "Giant", "Fallen Giant"
 warmer_wetter_result = "Swamp"
 warmer_drier_result  = "Swamp"
 cooler_wetter_result = "Glacier"

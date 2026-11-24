@@ -71,6 +71,9 @@ bool api_edit_unit_hitpoints(lua_State *L, Unit *self, int change,
 void api_edit_unit_movepoints(lua_State *L, Unit *self, int change);
 
 bool api_edit_change_terrain(lua_State *L, Tile *ptile, Terrain *pterr);
+bool api_edit_change_terrain_deferred(lua_State *L, Tile *ptile,
+                                      Terrain *pterr);
+void api_edit_terrain_changes_done(lua_State *L);
 
 bool api_edit_create_city(lua_State *L, Player *pplayer, Tile *ptile,
                           const char *name, Player *nationality);

@@ -30,6 +30,7 @@
 #include "luascript.h"
 
 /* server */
+#include "advdata.h"
 #include "aiiface.h"
 #include "barbarian.h"
 #include "citytools.h"
@@ -654,6 +655,25 @@ void api_edit_unit_movepoints(lua_State *L, Unit *self, int change)
 }
 
 /**********************************************************************//**
+  Continent numbers have changed: renumber them, and make every AI that is
+  in the middle of a phase recalculate the data it derived from them.
+  (As check_terrain_change() does for a single tile.)
+**************************************************************************/
+static void renumber_continents_for_scripts(void)
+{
+  assign_continent_numbers();
+
+  phase_players_iterate(pplayer) {
+    if (is_adv_data_phase_open(pplayer)) {
+      adv_data_phase_done(pplayer);
+      adv_data_phase_init(pplayer, FALSE);
+    }
+  } phase_players_iterate_end;
+
+  send_all_known_tiles(nullptr);
+}
+
+/**********************************************************************//**
   Change terrain on tile
 **************************************************************************/
 bool api_edit_change_terrain(lua_State *L, Tile *ptile, Terrain *pterr)
@@ -675,11 +695,7 @@ bool api_edit_change_terrain(lua_State *L, Tile *ptile, Terrain *pterr)
   tile_change_terrain(ptile, pterr);
   fix_tile_on_terrain_change(ptile, old_terrain, FALSE);
   if (need_to_reassign_continents(old_terrain, pterr)) {
-    assign_continent_numbers();
-
-    /* FIXME: adv / ai phase handling like in check_terrain_change() */
-
-    send_all_known_tiles(nullptr);
+    renumber_continents_for_scripts();
   }
 
   update_tile_knowledge(ptile);
@@ -687,6 +703,58 @@ bool api_edit_change_terrain(lua_State *L, Tile *ptile, Terrain *pterr)
   tile_change_side_effects(ptile, TRUE);
 
   return TRUE;
+}
+
+/* Set when a deferred terrain change made continent numbers stale. */
+static bool terrain_changes_pending = FALSE;
+
+/**********************************************************************//**
+  Change terrain on tile like change_terrain(), but leave continent
+  renumbering and the resending of all known tiles to a later
+  terrain_changes_done() call. Lets a script change very many tiles
+  without redoing whole-map work for each one.
+**************************************************************************/
+bool api_edit_change_terrain_deferred(lua_State *L, Tile *ptile,
+                                      Terrain *pterr)
+{
+  struct terrain *old_terrain;
+
+  LUASCRIPT_CHECK_STATE(L, FALSE);
+  LUASCRIPT_CHECK_ARG_NIL(L, ptile, 2, Tile, FALSE);
+  LUASCRIPT_CHECK_ARG_NIL(L, pterr, 3, Terrain, FALSE);
+
+  old_terrain = tile_terrain(ptile);
+
+  if (old_terrain == pterr
+      || (terrain_has_flag(pterr, TER_NO_CITIES)
+          && tile_city(ptile) != nullptr)) {
+    return FALSE;
+  }
+
+  tile_change_terrain(ptile, pterr);
+  fix_tile_on_terrain_change(ptile, old_terrain, FALSE);
+  if (need_to_reassign_continents(old_terrain, pterr)) {
+    terrain_changes_pending = TRUE;
+  }
+
+  update_tile_knowledge(ptile);
+
+  tile_change_side_effects(ptile, TRUE);
+
+  return TRUE;
+}
+
+/**********************************************************************//**
+  Finish a batch of change_terrain_deferred() calls.
+**************************************************************************/
+void api_edit_terrain_changes_done(lua_State *L)
+{
+  LUASCRIPT_CHECK_STATE(L);
+
+  if (terrain_changes_pending) {
+    terrain_changes_pending = FALSE;
+    renumber_continents_for_scripts();
+  }
 }
 
 /**********************************************************************//**

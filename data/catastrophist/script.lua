@@ -388,7 +388,8 @@ signal.connect("map_generated", "make_garden")
 -- varies with latitude, and forests appear for the first time. Until the
 -- Flood the north stays warm, wet and fertile while the south is dry and
 -- cold. (Tile:latitude() is positive in the north, in the range -1000..1000.)
-local fall_done = false
+fall_done = false
+fall_turn = 0
 
 local function near_river(tile)
   for adj in tile:square_iterate(1) do
@@ -460,6 +461,10 @@ function the_fall(building, city)
     return
   end
   fall_done = true
+  fall_turn = game.current_turn()
+  -- The Flood comes some time after the Fall.
+  flood_state = "waiting"
+  flood_start_turn = fall_turn + random(flood_min_delay, flood_max_delay)
   notify.all(_("The fruit is eaten. The eyes of all peoples are opened, and the land turns dry."))
   local jungle = find.terrain("Jungle")
   for tile in whole_map_iterate() do
@@ -477,7 +482,7 @@ signal.connect("building_built", "the_fall")
 -- Catastrophist: predators. Wild animals multiply with human population,
 -- as a brake on growth. Each animal lives only on the terrain listed for it
 -- in terrain.ruleset, so this table mirrors those lists.
-local predator_homes = {
+predator_homes = {
   ["Sabre-tooth Tiger"] = { Forest = true, Jungle = true, Grassland = true,
                             Plains = true },
   ["Giant"]    = { Forest = true, Grassland = true, Plains = true,
@@ -485,7 +490,7 @@ local predator_homes = {
   ["Dinosaur"] = { Jungle = true, Swamp = true },
   ["Griffin"]  = { Hills = true, Mountains = true, Desert = true },
 }
-local predator_names = { "Sabre-tooth Tiger", "Giant", "Dinosaur", "Griffin" }
+predator_names = { "Sabre-tooth Tiger", "Giant", "Dinosaur", "Griffin" }
 
 -- One predator per this many citizens, and at most this many spawned a turn.
 local citizens_per_predator = 4
@@ -563,3 +568,370 @@ function spawn_predators(turn, year)
 end
 
 signal.connect("turn_begin", "spawn_predators")
+
+
+-- Catastrophist: the Flood.
+--
+-- flood_state: "none" (before the Fall), "waiting" (Fall has happened),
+-- "rising", "flooded", "receding", "done". These are globals so that the
+-- game's script state saving can keep them.
+flood_state = "none"
+flood_start_turn = 0
+flood_land_target = 0     -- percentage of land at which the waters stop
+flood_min_delay = 25
+flood_max_delay = 45
+
+local flood_seed_percent = 10    -- random land flooded on the first turn
+local flood_spring_percent = 3   -- new random seas each later rising turn
+local recede_chance = 25         -- percent chance per turn once all is sea
+local recede_growth_percent = 60 -- new land per turn, as a % of current land
+
+local function is_ocean(tile)
+  return tile.terrain:class_name() == "Oceanic"
+end
+
+local function neighbours(tile)
+  local list = {}
+  for adj in tile:square_iterate(1) do
+    if adj.id ~= tile.id then
+      table.insert(list, adj)
+    end
+  end
+  return list
+end
+
+local function touches(tile, test)
+  for _, adj in ipairs(neighbours(tile)) do
+    if test(adj) then
+      return true
+    end
+  end
+  return false
+end
+
+local function count_land()
+  local land, total = 0, 0
+  for tile in whole_map_iterate() do
+    total = total + 1
+    if not is_ocean(tile) then
+      land = land + 1
+    end
+  end
+  return land, total
+end
+
+-- Units standing on a tile, as plain records so they can be recreated.
+local function unit_records(tile)
+  local list = {}
+  for unit in tile:units_iterate() do
+    table.insert(list, { utype = unit.utype, owner = unit.owner,
+                         veteran = unit.veteran, unit = unit })
+  end
+  return list
+end
+
+-- Dinosaurs are gone, and the Giants who survive are diminished.
+local function end_of_the_ancients()
+  local animals = find_animal_player()
+  if animals == nil then
+    return
+  end
+  local fallen = find.unit_type("Fallen Giant")
+  for unit in animals:units_iterate() do
+    local name = unit.utype:rule_name()
+    if name == "Dinosaur" then
+      edit.unit_kill(unit, "disbanded", nil)
+    elseif name == "Giant" then
+      local tile = unit.tile
+      edit.unit_kill(unit, "disbanded", nil)
+      if tile ~= nil then
+        edit.create_unit(animals, tile, fallen, 0, nil, -1)
+      end
+    end
+  end
+  predator_homes["Dinosaur"] = nil
+  predator_homes["Giant"] = nil
+  predator_homes["Fallen Giant"] = { Forest = true, Grassland = true,
+    Plains = true, Hills = true, Mountains = true, Tundra = true }
+  predator_names = { "Sabre-tooth Tiger", "Fallen Giant", "Griffin" }
+end
+
+-- A land Ark sinks into the waters and floats: the Ark ship appears and
+-- everything that stood on the tile is taken aboard, homeless. This only
+-- prepares the job (clearing the tile and flooding it); the Ark and its
+-- passengers are made by launch_ark() once the terrain batch is finished,
+-- because unit placement needs correct continent numbers.
+local function sink_ark_tile(tile)
+  local ark_owner = tile:extra_owner("Ark")
+  local cargo = unit_records(tile)
+  if ark_owner == nil and #cargo > 0 then
+    ark_owner = cargo[1].owner
+  end
+  local city = tile:city()
+  if city ~= nil then
+    edit.remove_city(city)
+  end
+  for _, rec in ipairs(cargo) do
+    if rec.unit:exists() then
+      edit.unit_kill(rec.unit, "disbanded", nil)
+    end
+  end
+  edit.change_terrain_deferred(tile, find.terrain("Ocean"))
+  return { tile = tile, owner = ark_owner, cargo = cargo }
+end
+
+local function launch_ark(job)
+  if job.owner == nil then
+    return
+  end
+  local ark = edit.create_unit(job.owner, job.tile, find.unit_type("Ark"),
+                               0, nil, -1)
+  if ark == nil then
+    return
+  end
+  for _, rec in ipairs(job.cargo) do
+    edit.create_unit_full(rec.owner, job.tile, rec.utype, rec.veteran, nil,
+                          -1, -1, ark)
+  end
+end
+
+-- Land goes under: the city is destroyed and all units on it drown.
+local function drown_tile(tile)
+  local city = tile:city()
+  if city ~= nil then
+    edit.remove_city(city)
+  end
+  for unit in tile:units_iterate() do
+    edit.unit_kill(unit, "nonnative_terr", nil)
+  end
+  edit.change_terrain_deferred(tile, find.terrain("Ocean"))
+end
+
+local function flood_rise(first_turn)
+  local to_drown = {}
+  local chosen = {}
+  local function mark(tile)
+    if not chosen[tile.id] and not is_ocean(tile) then
+      chosen[tile.id] = true
+      table.insert(to_drown, tile)
+    end
+  end
+  if first_turn then
+    -- Arks float first, so their passengers are rehomed before any city
+    -- that supported them is destroyed.
+    local ark_jobs = {}
+    for tile in whole_map_iterate() do
+      if not is_ocean(tile) and tile:has_extra("Ark") then
+        chosen[tile.id] = true
+        table.insert(ark_jobs, sink_ark_tile(tile))
+      end
+    end
+    edit.terrain_changes_done()
+    for _, job in ipairs(ark_jobs) do
+      launch_ark(job)
+    end
+    for tile in whole_map_iterate() do
+      if not is_ocean(tile) and not chosen[tile.id] then
+        if tile:has_extra("River") or random(1, 100) <= flood_seed_percent then
+          mark(tile)
+        end
+      end
+    end
+  else
+    for tile in whole_map_iterate() do
+      if not is_ocean(tile) then
+        if touches(tile, is_ocean) or random(1, 100) <= flood_spring_percent then
+          mark(tile)
+        end
+      end
+    end
+  end
+  for _, tile in ipairs(to_drown) do
+    drown_tile(tile)
+  end
+  edit.terrain_changes_done()
+end
+
+-- Post-Flood climate: cold poles, temperate zones, then desert, then jungle
+-- in the equatorial belt. (Latitude is -1000..1000.)
+local function lowland_for(tile)
+  local lat = math.abs(tile:latitude())
+  local mix
+  if lat > 850 then
+    mix = { { "Glacier", 70 }, { "Tundra", 30 } }
+  elseif lat > 650 then
+    mix = { { "Tundra", 50 }, { "Forest", 25 }, { "Hills", 15 }, { "Glacier", 10 } }
+  elseif lat > 350 then
+    mix = { { "Grassland", 35 }, { "Plains", 30 }, { "Forest", 25 }, { "Hills", 10 } }
+  elseif lat > 150 then
+    mix = { { "Desert", 40 }, { "Plains", 30 }, { "Hills", 15 }, { "Grassland", 15 } }
+  else
+    mix = { { "Jungle", 40 }, { "Swamp", 20 }, { "Grassland", 25 }, { "Forest", 15 } }
+  end
+  return pick_terrain(mix)
+end
+
+-- New land is high ground first; lowlands fill in as the waters fall.
+local function new_land_terrain(tile, progress)
+  if progress < 0.15 then
+    return find.terrain(random(1, 100) <= 40 and "Mountains" or "Hills")
+  elseif progress < 0.45 then
+    local roll = random(1, 100)
+    if roll <= 20 then return find.terrain("Mountains") end
+    if roll <= 55 then return find.terrain("Hills") end
+  end
+  return lowland_for(tile)
+end
+
+-- An Ark that touches land unloads everything aboard and disbands.
+local function beach_arks()
+  local ark_type = find.unit_type("Ark")
+  local arks = {}
+  for tile in whole_map_iterate() do
+    if is_ocean(tile) then
+      for unit in tile:units_iterate() do
+        if unit.utype == ark_type then
+          table.insert(arks, { unit = unit, tile = tile })
+        end
+      end
+    end
+  end
+  for _i, rec in ipairs(arks) do
+    local shore
+    for _j, adj in ipairs(neighbours(rec.tile)) do
+      if not is_ocean(adj) then
+        shore = adj
+        break
+      end
+    end
+    if shore ~= nil then
+      for cargo in rec.unit:cargo_iterate() do
+        edit.unit_teleport(cargo, shore, nil, true, false, false, false, false)
+      end
+      edit.unit_kill(rec.unit, "disbanded", nil)
+      notify.all(_("An Ark has run aground; its passengers step onto dry land."))
+    end
+  end
+end
+
+local function flood_recede()
+  local land, total = count_land()
+  local progress = land / (total * flood_land_target / 100)
+  local candidates = {}
+  local islands = {}
+  local ark_type = find.unit_type("Ark")
+  for tile in whole_map_iterate() do
+    if is_ocean(tile) and tile:num_units() == 0 then
+      if touches(tile, function(adj) return not is_ocean(adj) end) then
+        table.insert(candidates, tile)
+      else
+        table.insert(islands, tile)
+      end
+    end
+  end
+  local want = math.max(1, (land * recede_growth_percent) // 100)
+  local changed = 0
+  -- Most new land spreads along existing shores...
+  local shore_want = (want * 4) // 5
+  while changed < shore_want and #candidates > 0 do
+    local i = random(1, #candidates)
+    local tile = candidates[i]
+    candidates[i] = candidates[#candidates]
+    candidates[#candidates] = nil
+    edit.change_terrain_deferred(tile, new_land_terrain(tile, progress))
+    changed = changed + 1
+  end
+  -- ...and some rises as fresh islands.
+  local island_want = want - changed
+  while island_want > 0 and #islands > 0 do
+    local i = random(1, #islands)
+    local tile = islands[i]
+    islands[i] = islands[#islands]
+    islands[#islands] = nil
+    edit.change_terrain_deferred(tile, new_land_terrain(tile, progress))
+    island_want = island_want - 1
+  end
+  edit.terrain_changes_done()
+end
+
+local function flood_finish()
+  local ocean, deep = find.terrain("Ocean"), find.terrain("Deep Ocean")
+  for tile in whole_map_iterate() do
+    if tile.terrain == ocean then
+      local near_land = false
+      for adj in tile:circle_iterate(5) do
+        if not is_ocean(adj) then
+          near_land = true
+          break
+        end
+      end
+      if not near_land then
+        edit.change_terrain_deferred(tile, deep)
+      end
+    end
+  end
+  edit.terrain_changes_done()
+end
+
+function flood_turn(turn, year)
+  if flood_state == "none" or flood_state == "done" then
+    return
+  end
+  if flood_state == "waiting" then
+    if turn < flood_start_turn then
+      return
+    end
+    flood_state = "rising"
+    end_of_the_ancients()
+    notify.all(_("The fountains of the deep are broken up. The Flood begins!"))
+    flood_rise(true)
+  elseif flood_state == "rising" then
+    flood_rise(false)
+    if count_land() == 0 then
+      flood_state = "flooded"
+      notify.all(_("All the world is under water."))
+    end
+  elseif flood_state == "flooded" then
+    if random(1, 100) <= recede_chance then
+      flood_state = "receding"
+      flood_land_target = random(33, 67)
+      -- The first peak, and possibly a few more.
+      local seeds = random(1, 3)
+      local first = true
+      for _seed = 1, seeds do
+        local tile = random_tile()
+        if tile ~= nil and is_ocean(tile) then
+          edit.change_terrain_deferred(tile, find.terrain("Mountains"))
+          if first then
+            edit.tile_set_label(tile, _("Mount Ararat"))
+            first = false
+          end
+        end
+      end
+      edit.terrain_changes_done()
+      notify.all(_("The waters begin to fall. A mountaintop appears."))
+    end
+  elseif flood_state == "receding" then
+    flood_recede()
+    local land, total = count_land()
+    if land * 100 >= total * flood_land_target then
+      flood_state = "done"
+      flood_finish()
+      notify.all(_("The waters have settled. A new world lies before you."))
+    end
+  end
+  if flood_state == "receding" or flood_state == "done" then
+    beach_arks()
+  end
+end
+
+-- A random tile of the map.
+function random_tile()
+  local all = {}
+  for tile in whole_map_iterate() do
+    table.insert(all, tile)
+  end
+  return all[random(1, #all)]
+end
+
+signal.connect("turn_begin", "flood_turn")

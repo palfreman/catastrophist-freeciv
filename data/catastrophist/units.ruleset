@@ -3109,3 +3109,74 @@ helptext      = _("\
 A giant of the old world, found on grassland, plains, hills and in the\
  mountains.\
 ")
+
+; The Ark that floats free when the Flood comes. It is never built: the
+; flood script creates it where a land Ark stood.
+[unit_ark]
+name          = _("Ark")
+class         = "Sea"
+; reqs          =
+obsolete_by   = "None"
+graphic       = "u.galleon"
+graphic_alt   = "-"
+sound_move    = "m_galleon"
+sound_move_alt = "m_generic"
+sound_fight   = "f_galleon"
+sound_fight_alt = "f_generic"
+build_cost    = 40
+pop_cost      = 0
+attack        = 0
+defense       = 4
+hitpoints     = 60
+firepower     = 1
+move_rate     = 2
+vision_radius_sq = 2
+transport_cap = 30
+fuel          = 0
+uk_happy      = 0
+uk_shield     = 0
+uk_food       = 0
+uk_gold       = 0
+tp_defense    = "Alight"
+cargo         = "Land", "Small Land", "Big Land", "Merchant"
+flags         = "NoBuild", "NoHome", "HasNoZOC", "NonMil", "Unbribable"
+roles         = ""
+helptext      = _("\
+A great vessel that carries its passengers through the Flood. It has no\
+ home city and costs nothing to keep. When it reaches new land it unloads\
+ everything aboard and falls apart.\
+")
+
+[unit_fallen_giant]
+name          = _("Fallen Giant")
+class         = "Land"
+; reqs          =
+obsolete_by   = "None"
+graphic       = "u.legion"
+graphic_alt   = "-"
+sound_move    = "m_generic"
+sound_move_alt = "-"
+sound_fight   = "f_generic"
+sound_fight_alt = "-"
+build_cost    = 30
+pop_cost      = 0
+attack        = 2
+defense       = 1
+hitpoints     = 10
+firepower     = 1
+move_rate     = 1
+vision_radius_sq = 2
+transport_cap = 0
+fuel          = 0
+uk_happy      = 0
+uk_shield     = 0
+uk_food       = 0
+uk_gold       = 0
+tp_defense    = "Alight"
+flags         = "NoBuild", "Cant_Fortify", "Unbribable", "HasNoZOC",
+                "NoVeteran", "Flagless"
+roles         = ""
+helptext      = _("\
+What the Flood left of the Giants: no longer great in strength or speed,\
+ and easily killed.\
+")
