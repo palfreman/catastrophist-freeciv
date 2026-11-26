@@ -926,6 +926,8 @@ local function flood_recede()
     end
   end
   local want = math.max(1, (land * recede_growth_percent) // 100)
+  -- Never overshoot the land the waters were meant to leave.
+  want = math.max(1, math.min(want, (total * flood_land_target) // 100 - land))
   local changed = 0
   -- Most new land spreads along existing shores...
   local shore_want = (want * 4) // 5
