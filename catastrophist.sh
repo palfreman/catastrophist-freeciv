@@ -1,0 +1,109 @@
+#!/bin/bash
+# Build and play the Catastrophist mod of Freeciv.
+#
+#   ./catastrophist.sh deps     print the apt command that installs build dependencies
+#   ./catastrophist.sh build    configure, compile and install (re-run after each git pull)
+#   ./catastrophist.sh play     start a server and the GTK client, with the catastrophist ruleset
+#   ./catastrophist.sh server   start only the server (connect a client yourself)
+#   ./catastrophist.sh all      build, then play
+#
+# Settings (environment variables):
+#   PREFIX      where to install          (default: $HOME/freeciv-catastrophist)
+#   BUILD_DIR   meson build directory     (default: $HOME/freeciv-catastrophist-build)
+#   MAP_K       map size in thousands of tiles (default: 8)
+#   PLAYER      your player name          (default: $USER)
+#   PORT        server port               (default: 5556)
+
+set -euo pipefail
+
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PREFIX="${PREFIX:-$HOME/freeciv-catastrophist}"
+BUILD_DIR="${BUILD_DIR:-$HOME/freeciv-catastrophist-build}"
+MAP_K="${MAP_K:-8}"
+PLAYER="${PLAYER:-${USER:-player}}"
+PORT="${PORT:-5556}"
+
+# The ruleset is read straight from the source tree, so edits to it need no
+# rebuild; everything else (tilesets, flags, ...) comes from the install.
+setup_env() {
+  local libdir
+  libdir="$(find "$PREFIX/lib" -name 'libfreeciv.so' -printf '%h' -quit 2>/dev/null || true)"
+  export PATH="$PREFIX/bin:$PATH"
+  export LD_LIBRARY_PATH="${libdir:+$libdir:}${LD_LIBRARY_PATH:-}"
+  export FREECIV_DATA_PATH="$REPO/data:$PREFIX/share/freeciv"
+}
+
+cmd_deps() {
+  echo "Run this (Debian/Ubuntu) to install what the build needs:"
+  echo
+  echo "  sudo apt install build-essential meson ninja-build pkg-config gettext python3 \\"
+  echo "    libcurl4-openssl-dev zlib1g-dev liblzma-dev libzstd-dev libbz2-dev \\"
+  echo "    libsqlite3-dev libreadline-dev libicu-dev libgtk-3-dev"
+}
+
+cmd_build() {
+  for tool in gcc meson ninja pkg-config; do
+    command -v "$tool" >/dev/null || { echo "Missing $tool. Run: $0 deps"; exit 1; }
+  done
+  if [ ! -d "$BUILD_DIR" ]; then
+    meson setup "$BUILD_DIR" "$REPO" \
+      -Dclients=gtk3.22 -Dfcmp=gtk3 -Dtools=manual,ruleup -Daudio=none \
+      --prefix="$PREFIX"
+  fi
+  ninja -C "$BUILD_DIR" install
+  echo "Built and installed to $PREFIX"
+}
+
+# Server startup script: catastrophist rules, nobody but humans before the Flood.
+write_server_script() {
+  local file="$1"
+  cat > "$file" <<EOF
+rulesetdir catastrophist
+set aifill 0
+set minplayers 1
+set mapsize FULLSIZE
+set size $MAP_K
+set startunits c
+set timeout 0
+EOF
+}
+
+start_server() {
+  setup_env
+  command -v freeciv-server >/dev/null || { echo "Not built yet. Run: $0 build"; exit 1; }
+  local script
+  script="$(mktemp /tmp/catastrophist-XXXXXX.serv)"
+  write_server_script "$script"
+  mkdir -p "$HOME/.freeciv/saves"
+  freeciv-server -p "$PORT" -r "$script" -s "$HOME/.freeciv/saves"
+}
+
+cmd_server() {
+  start_server
+}
+
+cmd_play() {
+  setup_env
+  command -v freeciv-gtk3.22 >/dev/null || { echo "Not built yet. Run: $0 build"; exit 1; }
+  local script server_pid
+  script="$(mktemp /tmp/catastrophist-XXXXXX.serv)"
+  write_server_script "$script"
+  mkdir -p "$HOME/.freeciv/saves"
+  freeciv-server -p "$PORT" -r "$script" -s "$HOME/.freeciv/saves" \
+    < /dev/null > "$HOME/.freeciv/catastrophist-server.log" 2>&1 &
+  server_pid=$!
+  trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+  sleep 2
+  echo "Server running (log: ~/.freeciv/catastrophist-server.log). Starting client as $PLAYER."
+  echo "In the client: set the number of players if you like, then press Start Game."
+  freeciv-gtk3.22 -a -n "$PLAYER" -s localhost -p "$PORT"
+}
+
+case "${1:-}" in
+  deps)   cmd_deps ;;
+  build)  cmd_build ;;
+  play)   cmd_play ;;
+  server) cmd_server ;;
+  all)    cmd_build; cmd_play ;;
+  *)      sed -n '2,16p' "$0"; exit 1 ;;
+esac
