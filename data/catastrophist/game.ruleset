@@ -838,6 +838,6 @@ set =
       "revolentype", "RANDQUICK"
       "tradeworldrelpct", 100
       "disasters", 100
-      "animals", 14
+      "animals", 1
       "luatimeout", 30
     }
