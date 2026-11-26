@@ -696,21 +696,50 @@ local function launch_ark(job)
 end
 
 -- Land goes under: the city is destroyed and all units on it drown.
+-- The first Ark afloat for each AI player, by player name. The AI's people
+-- scramble back aboard it when the land under them is about to drown.
+local ai_arks = {}
+
+local function find_ai_arks()
+  ai_arks = {}
+  for p in players_iterate() do
+    if not p:is_human() and p.nation:rule_name() ~= "Animal Kingdom" then
+      for unit in p:units_iterate() do
+        if unit.utype:rule_name() == "Ark" then
+          ai_arks[p.name] = unit
+          break
+        end
+      end
+    end
+  end
+end
+
 local function drown_tile(tile)
   local city = tile:city()
   if city ~= nil then
     edit.remove_city(city)
   end
   for unit in tile:units_iterate() do
-    -- Griffins fly above the waters.
-    if unit.utype:rule_name() ~= "Griffin" then
-      edit.unit_kill(unit, "nonnative_terr", nil)
+    local name = unit.utype:rule_name()
+    local ark = ai_arks[unit.owner.name]
+    if name == "Griffin" then
+      -- Griffins fly above the waters.
+    else
+      if ark ~= nil and name ~= "Ark" and ark:exists() then
+        -- Taken aboard in time, if there is room.
+        edit.unit_teleport(unit, ark.tile, ark, true, false, false, false,
+                           false)
+      end
+      if unit:exists() and unit:transporter() == nil then
+        edit.unit_kill(unit, "nonnative_terr", nil)
+      end
     end
   end
   edit.change_terrain_deferred(tile, find.terrain("Ocean"))
 end
 
 local function flood_rise(first_turn)
+  find_ai_arks()
   local ark_jobs = {}
   local to_drown = {}
   local chosen = {}
@@ -940,15 +969,103 @@ local function flood_finish()
   edit.terrain_changes_done()
 end
 
+-- The Flood is announced a few turns ahead, like Noah's warning.
+local flood_warning_turns = 3
+local ai_ark_passenger_limit = 6
+flood_warned = false
+
+-- The Ark tiles a player owns.
+local function ark_tiles_of(player)
+  local list = {}
+  for tile in whole_map_iterate() do
+    if tile:has_extra("Ark") and tile:extra_owner("Ark") == player then
+      table.insert(list, tile)
+    end
+  end
+  return list
+end
+
+-- AI players know nothing of Arks, so the script does it for them: an Ark
+-- is raised at their capital if they have none, and when the waters rise
+-- all their units are brought aboard.
+local function ai_build_arks()
+  for p in players_iterate() do
+    if not p:is_human() and p.nation:rule_name() ~= "Animal Kingdom"
+       and p.is_alive and #ark_tiles_of(p) == 0 then
+      for city in p:cities_iterate() do
+        city.tile:create_owned_extra("Ark", p)
+        break
+      end
+    end
+  end
+end
+
+-- The AI would sail its Ark about and put its people ashore on land that
+-- is about to drown, so AI Arks and what they carry stay put until they
+-- run aground (see beach_arks()).
+local function freeze_ai_arks()
+  for p in players_iterate() do
+    if not p:is_human() and p.nation:rule_name() ~= "Animal Kingdom" then
+      for unit in p:units_iterate() do
+        if unit.utype:rule_name() == "Ark" or unit:transporter() ~= nil then
+          edit.unit_add_movepoints(unit, -1000)
+        end
+      end
+    end
+  end
+end
+
+local function flood_warning()
+  flood_warned = true
+  notify.all(_("The sky darkens and the springs of the deep tremble. Build an Ark and bring your people aboard: the waters are coming!"))
+  ai_build_arks()
+end
+
+local function ai_board_arks()
+  for p in players_iterate() do
+    if not p:is_human() and p.nation:rule_name() ~= "Animal Kingdom" then
+      local arks = ark_tiles_of(p)
+      if #arks > 0 then
+        local dest = arks[1]
+        -- Pre-Fall peoples have no units, only cities: half of each city
+        -- takes ship as Settlers, up to a limit.
+        local passengers = 0
+        for city in p:cities_iterate() do
+          local n = math.max(1, city.size // 2)
+          for _i = 1, n do
+            if passengers < ai_ark_passenger_limit then
+              edit.create_unit(p, dest, find.unit_type("Settlers"), 0, nil, -1)
+              passengers = passengers + 1
+            end
+          end
+        end
+        local boarding = {}
+        for unit in p:units_iterate() do
+          if unit.tile ~= dest then
+            table.insert(boarding, unit)
+          end
+        end
+        for _i, unit in ipairs(boarding) do
+          edit.unit_teleport(unit, dest, nil, true, false, false, false, false)
+        end
+      end
+    end
+  end
+end
+
 function flood_turn(turn, year)
   if flood_state == "none" or flood_state == "done" then
     return
   end
   if flood_state == "waiting" then
+    if not flood_warned and turn >= flood_start_turn - flood_warning_turns then
+      flood_warning()
+    end
     if turn < flood_start_turn then
       return
     end
     flood_state = "rising"
+    ai_board_arks()
     end_of_the_ancients()
     notify.all(_("The fountains of the deep are broken up. The Flood begins!"))
     flood_forget(flood_rise(true))
@@ -986,6 +1103,10 @@ function flood_turn(turn, year)
       flood_finish()
       notify.all(_("The waters have settled. A new world lies before you."))
     end
+  end
+  if flood_state == "rising" or flood_state == "flooded"
+     or flood_state == "receding" then
+    freeze_ai_arks()
   end
   if flood_state == "receding" or flood_state == "done" then
     beach_arks()
