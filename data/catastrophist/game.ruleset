@@ -839,4 +839,5 @@ set =
       "tradeworldrelpct", 100
       "disasters", 100
       "animals", 14
+      "luatimeout", 30
     }

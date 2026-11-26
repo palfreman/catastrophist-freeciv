@@ -30,6 +30,8 @@ void research_apply_penalty(struct research *presearch, Tech_type_id tech,
                             int penalty_percent);
 void do_tech_parasite_effects(struct player *pplayer);
 
+void research_lose_tech_by_script(struct research *presearch,
+                                  Tech_type_id tech);
 void send_research_info(const struct research *presearch,
                         const struct conn_list *dest);
 

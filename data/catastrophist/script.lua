@@ -363,22 +363,8 @@ function place_map_labels()
 end
 
 -- Catastrophist: the pre-Fall world is a single jungle with rivers.
-local garden_extras = { "Gold", "Iron", "Game", "Furs", "Coal", "Fish",
-  "Fruit", "Gems", "Buffalo", "Wheat", "Oasis", "Peat", "Pheasant",
-  "Resources", "Ivory", "Silk", "Spice", "Whales", "Wine", "Oil", "Hut" }
-
 function make_garden()
-  local jungle = find.terrain("Jungle")
-  for tile in whole_map_iterate() do
-    if tile.terrain ~= jungle then
-      tile:change_terrain(jungle)
-    end
-    for _, name in ipairs(garden_extras) do
-      if tile:has_extra(name) then
-        tile:remove_extra(name)
-      end
-    end
-  end
+  edit.flatten_map(find.terrain("Jungle"))
 end
 
 signal.connect("map_generated", "make_garden")
@@ -637,6 +623,20 @@ local function end_of_the_ancients()
     return
   end
   local fallen = find.unit_type("Fallen Giant")
+  -- The Animal Kingdom must survive the waters, or it could never return,
+  -- so make sure at least one Griffin is flying above them.
+  local griffins = 0
+  for unit in animals:units_iterate() do
+    if unit.utype:rule_name() == "Griffin" then
+      griffins = griffins + 1
+    end
+  end
+  if griffins == 0 then
+    local tile = random_tile()
+    if tile ~= nil then
+      edit.create_unit(animals, tile, find.unit_type("Griffin"), 0, nil, -1)
+    end
+  end
   for unit in animals:units_iterate() do
     local name = unit.utype:rule_name()
     if name == "Dinosaur" then
@@ -702,12 +702,16 @@ local function drown_tile(tile)
     edit.remove_city(city)
   end
   for unit in tile:units_iterate() do
-    edit.unit_kill(unit, "nonnative_terr", nil)
+    -- Griffins fly above the waters.
+    if unit.utype:rule_name() ~= "Griffin" then
+      edit.unit_kill(unit, "nonnative_terr", nil)
+    end
   end
   edit.change_terrain_deferred(tile, find.terrain("Ocean"))
 end
 
 local function flood_rise(first_turn)
+  local ark_jobs = {}
   local to_drown = {}
   local chosen = {}
   local function mark(tile)
@@ -719,7 +723,6 @@ local function flood_rise(first_turn)
   if first_turn then
     -- Arks float first, so their passengers are rehomed before any city
     -- that supported them is destroyed.
-    local ark_jobs = {}
     for tile in whole_map_iterate() do
       if not is_ocean(tile) and tile:has_extra("Ark") then
         chosen[tile.id] = true
@@ -750,6 +753,70 @@ local function flood_rise(first_turn)
     drown_tile(tile)
   end
   edit.terrain_changes_done()
+  return ark_jobs
+end
+
+-- Catastrophes make people forget. 'severity' is the percentage of each
+-- player's technologies that are lost; the most recent ideas go first.
+function catastrophe_forget(severity, reason)
+  for p in players_iterate() do
+    if p.nation:rule_name() ~= "Animal Kingdom" then
+      local lost = edit.lose_techs(p, severity)
+      if lost > 0 then
+        notify.player(p, _("%s Knowledge is lost: %d technologies are forgotten."),
+                      reason, lost)
+      end
+    end
+  end
+end
+
+-- Units that show the working of bronze. A player who carries one through
+-- the Flood in an Ark remembers Bronze Working (and the kingship it
+-- supported); otherwise both are forgotten.
+local bronze_units = { ["Phalanx"] = true, ["Legion"] = true }
+local flood_severity_min = 70
+local flood_severity_max = 90
+
+local function flood_forget(ark_jobs)
+  local keeps_bronze = {}
+  for _, job in ipairs(ark_jobs) do
+    for _, rec in ipairs(job.cargo) do
+      if bronze_units[rec.utype:rule_name()] then
+        keeps_bronze[rec.owner.name] = true
+      end
+    end
+  end
+  local bronze = find.tech_type("Bronze Working")
+  local monarchy = find.tech_type("Monarchy")
+  local kingship = { "Alphabet", "Ceremonial Burial", "Code of Laws",
+                     "Monarchy" }
+  -- Note who had what before the losses begin.
+  local had_bronze, had_monarchy = {}, {}
+  for p in players_iterate() do
+    had_bronze[p.name] = p:knows_tech(bronze)
+    had_monarchy[p.name] = p:knows_tech(monarchy)
+  end
+  catastrophe_forget(random(flood_severity_min, flood_severity_max),
+                     _("The Flood has washed away the old world."))
+  for p in players_iterate() do
+    if p.nation:rule_name() ~= "Animal Kingdom" then
+      if keeps_bronze[p.name] then
+        -- Bronze-age units survived in an Ark: the craft is remembered,
+        -- and the kingship that went with it.
+        if had_bronze[p.name] then
+          edit.give_tech(p, bronze, 0, false, "flood")
+        end
+        if had_monarchy[p.name] then
+          for _, name in ipairs(kingship) do
+            edit.give_tech(p, find.tech_type(name), 0, false, "flood")
+          end
+        end
+      else
+        edit.lose_tech(p, monarchy)
+        edit.lose_tech(p, bronze)
+      end
+    end
+  end
 end
 
 -- Post-Flood climate: cold poles, temperate zones, then desert, then jungle
@@ -884,7 +951,7 @@ function flood_turn(turn, year)
     flood_state = "rising"
     end_of_the_ancients()
     notify.all(_("The fountains of the deep are broken up. The Flood begins!"))
-    flood_rise(true)
+    flood_forget(flood_rise(true))
   elseif flood_state == "rising" then
     flood_rise(false)
     if count_land() == 0 then

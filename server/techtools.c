@@ -1491,6 +1491,17 @@ void give_immediate_free_tech(struct research *presearch, Tech_type_id tech)
 /************************************************************************//**
   Let the player forget one tech.
 ****************************************************************************/
+/************************************************************************//**
+  Make the research forget the given tech, with all the side effects of
+  losing a technology (government and production checks, notifications).
+  Does not touch techs that depend on this one; the caller should.
+****************************************************************************/
+void research_lose_tech_by_script(struct research *presearch,
+                                  Tech_type_id tech)
+{
+  research_tech_lost(presearch, tech);
+}
+
 static void forget_tech_transferred(struct player *pplayer, Tech_type_id tech)
 {
   struct research *presearch = research_get(pplayer);

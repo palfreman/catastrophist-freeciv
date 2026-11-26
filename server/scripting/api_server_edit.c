@@ -758,6 +758,154 @@ void api_edit_terrain_changes_done(lua_State *L)
 }
 
 /**********************************************************************//**
+  Turn the whole map into one terrain, and remove every resource and hut.
+  Rivers are kept. Meant for map generation, so it does not notify
+  anyone; a script doing this to a running game should call
+  terrain_changes_done() afterwards.
+**************************************************************************/
+void api_edit_flatten_map(lua_State *L, Terrain *pterr)
+{
+  LUASCRIPT_CHECK_STATE(L);
+  LUASCRIPT_CHECK_ARG_NIL(L, pterr, 2, Terrain);
+
+  whole_map_iterate(&(wld.map), ptile) {
+    struct terrain *old_terrain = tile_terrain(ptile);
+
+    if (old_terrain != pterr) {
+      tile_change_terrain(ptile, pterr);
+      fix_tile_on_terrain_change(ptile, old_terrain, FALSE);
+      if (need_to_reassign_continents(old_terrain, pterr)) {
+        terrain_changes_pending = TRUE;
+      }
+    }
+    extra_type_iterate(pextra) {
+      if (tile_has_extra(ptile, pextra)
+          && (is_extra_caused_by(pextra, EC_RESOURCE)
+              || is_extra_caused_by(pextra, EC_HUT))) {
+        tile_remove_extra(ptile, pextra);
+      }
+    } extra_type_iterate_end;
+  } whole_map_iterate_end;
+
+  api_edit_terrain_changes_done(L);
+}
+
+/**********************************************************************//**
+  Does 'dependent' directly require 'tech'?
+**************************************************************************/
+static bool tech_directly_requires(Tech_type_id dependent, Tech_type_id tech)
+{
+  return advance_required(dependent, AR_ONE) == tech
+    || advance_required(dependent, AR_TWO) == tech
+    || advance_required(dependent, AR_ROOT) == tech;
+}
+
+/**********************************************************************//**
+  Forget 'tech' and, first, every known tech that depends on it.
+  Returns the number of techs lost.
+**************************************************************************/
+static int lose_tech_and_dependents(struct research *presearch,
+                                    Tech_type_id tech)
+{
+  int lost = 0;
+
+  if (tech == A_NONE
+      || research_invention_state(presearch, tech) != TECH_KNOWN) {
+    return 0;
+  }
+
+  advance_iterate(padv) {
+    Tech_type_id other = advance_number(padv);
+
+    if (other != tech && tech_directly_requires(other, tech)) {
+      lost += lose_tech_and_dependents(presearch, other);
+    }
+  } advance_iterate_end;
+
+  research_lose_tech_by_script(presearch, tech);
+
+  return lost + 1;
+}
+
+/**********************************************************************//**
+  Make the player's research forget a technology, along with all the
+  technologies that depend on it. Returns how many were lost.
+**************************************************************************/
+int api_edit_lose_tech(lua_State *L, Player *pplayer, Tech_Type *ptech)
+{
+  LUASCRIPT_CHECK_STATE(L, 0);
+  LUASCRIPT_CHECK_ARG_NIL(L, pplayer, 2, Player, 0);
+  LUASCRIPT_CHECK_ARG_NIL(L, ptech, 3, Tech_Type, 0);
+
+  return lose_tech_and_dependents(research_get(pplayer),
+                                  advance_number(ptech));
+}
+
+/**********************************************************************//**
+  Make the player's research forget about 'percent' per cent of the
+  technologies it knows (rounded up). The technologies forgotten are
+  random, but only ones nothing else known depends on, so the most recent
+  knowledge goes first. Returns how many were lost.
+**************************************************************************/
+int api_edit_lose_techs(lua_State *L, Player *pplayer, int percent)
+{
+  struct research *presearch;
+  int known = 0, target, lost = 0;
+
+  LUASCRIPT_CHECK_STATE(L, 0);
+  LUASCRIPT_CHECK_ARG_NIL(L, pplayer, 2, Player, 0);
+  LUASCRIPT_CHECK_ARG(L, percent >= 0 && percent <= 100, 3,
+                      "percent must be between 0 and 100", 0);
+
+  presearch = research_get(pplayer);
+
+  advance_iterate(padv) {
+    if (advance_number(padv) != A_NONE
+        && research_invention_state(presearch, advance_number(padv))
+           == TECH_KNOWN) {
+      known++;
+    }
+  } advance_iterate_end;
+
+  target = (known * percent + 99) / 100;
+
+  while (lost < target) {
+    Tech_type_id leaves[A_LAST];
+    int num_leaves = 0;
+
+    advance_iterate(padv) {
+      Tech_type_id tech = advance_number(padv);
+      bool leaf = TRUE;
+
+      if (tech == A_NONE
+          || research_invention_state(presearch, tech) != TECH_KNOWN) {
+        continue;
+      }
+      advance_iterate(other) {
+        Tech_type_id o = advance_number(other);
+
+        if (o != tech
+            && research_invention_state(presearch, o) == TECH_KNOWN
+            && tech_directly_requires(o, tech)) {
+          leaf = FALSE;
+          break;
+        }
+      } advance_iterate_end;
+      if (leaf) {
+        leaves[num_leaves++] = tech;
+      }
+    } advance_iterate_end;
+
+    if (num_leaves == 0) {
+      break;
+    }
+    lost += lose_tech_and_dependents(presearch, leaves[fc_rand(num_leaves)]);
+  }
+
+  return lost;
+}
+
+/**********************************************************************//**
   Create a new city.
 **************************************************************************/
 bool api_edit_create_city(lua_State *L, Player *pplayer, Tile *ptile,
