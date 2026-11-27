@@ -23,6 +23,8 @@ BUILD_DIR="${BUILD_DIR:-$HOME/freeciv-catastrophist-build}"
 MAP_K="${MAP_K:-8}"
 PLAYER="${PLAYER:-${USER:-player}}"
 PORT="${PORT:-5556}"
+# The server exits by itself after this many seconds with nobody connected.
+IDLE_QUIT="${IDLE_QUIT:-120}"
 
 # The ruleset is read straight from the source tree, so edits to it need no
 # rebuild; everything else (tilesets, flags, ...) comes from the install.
@@ -97,6 +99,15 @@ stop_old_server() {
     fi
     rm -f "$PIDFILE"
   fi
+  # Servers from earlier versions of this script left no pid file: find them
+  # by their command line (this script always starts them with "-p <port> -r").
+  local stale
+  stale="$(pgrep -f "freeciv-server -p $PORT " || true)"
+  if [ -n "$stale" ]; then
+    echo "Stopping a leftover server on port $PORT (pid $(echo $stale))."
+    kill $stale 2>/dev/null || true
+    sleep 1
+  fi
   if (ss -ltn 2>/dev/null || true) | grep -q ":$PORT "; then
     echo "Port $PORT is still in use by another program. Set PORT=<other> or stop it."
     exit 1
@@ -114,17 +125,20 @@ launch() {
     save="$(ls -t "$HOME/.freeciv/saves"/*.sav* 2>/dev/null | head -1 || true)"
     [ -n "$save" ] || { echo "No saved game found in ~/.freeciv/saves"; exit 1; }
     echo "Resuming $save"
-    freeciv-server -p "$PORT" -f "$save" -s "$HOME/.freeciv/saves" \
+    freeciv-server -p "$PORT" -q "$IDLE_QUIT" -f "$save" -s "$HOME/.freeciv/saves" \
       < /dev/null > "$HOME/.freeciv/catastrophist-server.log" 2>&1 &
   else
     script="$(mktemp /tmp/catastrophist-XXXXXX.serv)"
     write_server_script "$script"
-    freeciv-server -p "$PORT" -r "$script" -s "$HOME/.freeciv/saves" \
+    freeciv-server -p "$PORT" -q "$IDLE_QUIT" -r "$script" -s "$HOME/.freeciv/saves" \
       < /dev/null > "$HOME/.freeciv/catastrophist-server.log" 2>&1 &
   fi
   server_pid=$!
   echo "$server_pid" > "$PIDFILE"
+  # Stop the server however this script ends: normal exit, Ctrl-C, closed
+  # terminal or kill.
   trap 'kill "$server_pid" 2>/dev/null || true; rm -f "$PIDFILE"' EXIT
+  trap 'exit 130' INT HUP TERM
   sleep 2
   echo "Server running (log: ~/.freeciv/catastrophist-server.log). Starting client as $PLAYER."
   [ "$mode" = "new" ] && echo "In the client, press Start Game when ready."
