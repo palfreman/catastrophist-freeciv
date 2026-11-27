@@ -448,9 +448,9 @@ function the_fall(building, city)
   end
   fall_done = true
   fall_turn = game.current_turn()
-  -- The Flood comes some time after the Fall.
+  -- The Flood waits for the world's grief to fill (see the grief meter).
   flood_state = "waiting"
-  flood_start_turn = fall_turn + random(flood_min_delay, flood_max_delay)
+  flood_start_turn = flood_never
   notify.all(_("The fruit is eaten. The eyes of all peoples are opened, and the land turns dry."))
   local jungle = find.terrain("Jungle")
   for tile in whole_map_iterate() do
@@ -473,10 +473,19 @@ predator_homes = {
                             Plains = true },
   ["Giant"]    = { Forest = true, Grassland = true, Plains = true,
                    Hills = true, Mountains = true, Tundra = true },
+  ["Fallen Giant"] = { Forest = true, Grassland = true, Plains = true,
+                       Hills = true, Mountains = true, Tundra = true },
   ["Dinosaur"] = { Jungle = true, Swamp = true },
   ["Griffin"]  = { Hills = true, Mountains = true, Desert = true },
 }
-predator_names = { "Sabre-tooth Tiger", "Giant", "Dinosaur", "Griffin" }
+-- After the Flood the Dinosaurs are gone and the Giants are fallen.
+local function active_predators()
+  if flood_state == "rising" or flood_state == "flooded"
+     or flood_state == "receding" or flood_state == "done" then
+    return { "Sabre-tooth Tiger", "Fallen Giant", "Griffin" }
+  end
+  return { "Sabre-tooth Tiger", "Giant", "Dinosaur", "Griffin" }
+end
 
 -- One predator per this many citizens, and at most this many spawned a turn.
 local citizens_per_predator = 4
@@ -498,7 +507,7 @@ local function predator_site(city)
     if tile:sq_distance(city.tile) >= 9 and tile:num_units() == 0
        and tile:city() == nil then
       local terr = tile.terrain:rule_name()
-      for _, name in ipairs(predator_names) do
+      for _, name in ipairs(active_predators()) do
         if predator_homes[name][terr] then
           table.insert(candidates, { tile = tile, terrain = terr })
           break
@@ -530,7 +539,8 @@ function spawn_predators(turn, year)
   if #cities == 0 then
     return
   end
-  local wanted = citizens // citizens_per_predator
+  -- The more afflicted the world, the more numerous the beasts.
+  local wanted = math.floor(citizens * (1 + flood_ratio) / citizens_per_predator)
   local have = 0
   for _ in animals:units_iterate() do
     have = have + 1
@@ -540,7 +550,7 @@ function spawn_predators(turn, year)
     local site = predator_site(cities[random(1, #cities)])
     if site ~= nil then
       local choices = {}
-      for _, name in ipairs(predator_names) do
+      for _, name in ipairs(active_predators()) do
         if predator_homes[name][site.terrain] then
           table.insert(choices, name)
         end
@@ -562,10 +572,11 @@ signal.connect("turn_begin", "spawn_predators")
 -- "rising", "flooded", "receding", "done". These are globals so that the
 -- game's script state saving can keep them.
 flood_state = "none"
-flood_start_turn = 0
+flood_never = 1000000     -- "no Flood scheduled" for flood_start_turn
+flood_start_turn = flood_never
 flood_land_target = 0     -- percentage of land at which the waters stop
-flood_min_delay = 25
-flood_max_delay = 45
+giants_to_return = 0      -- giants that will walk out of the waters
+flood_ratio = 0           -- how full the grief meter is, 0..1 (see below)
 
 local flood_seed_percent = 10    -- random land flooded on the first turn
 local flood_spring_percent = 3   -- new random seas each later rising turn
@@ -616,13 +627,14 @@ local function unit_records(tile)
   return list
 end
 
--- Dinosaurs are gone, and the Giants who survive are diminished.
+-- The Dinosaurs are gone, and the Giants - wild or in service - walk away
+-- into the waters by their own means. They are not to be found aboard an
+-- Ark, and they come back only after the Flood, diminished.
 local function end_of_the_ancients()
   local animals = find_animal_player()
   if animals == nil then
     return
   end
-  local fallen = find.unit_type("Fallen Giant")
   -- The Animal Kingdom must survive the waters, or it could never return,
   -- so make sure at least one Griffin is flying above them.
   local griffins = 0
@@ -637,23 +649,23 @@ local function end_of_the_ancients()
       edit.create_unit(animals, tile, find.unit_type("Griffin"), 0, nil, -1)
     end
   end
-  for unit in animals:units_iterate() do
-    local name = unit.utype:rule_name()
-    if name == "Dinosaur" then
-      edit.unit_kill(unit, "disbanded", nil)
-    elseif name == "Giant" then
-      local tile = unit.tile
-      edit.unit_kill(unit, "disbanded", nil)
-      if tile ~= nil then
-        edit.create_unit(animals, tile, fallen, 0, nil, -1)
+  giants_to_return = 0
+  for p in players_iterate() do
+    local mine = 0
+    for unit in p:units_iterate() do
+      local name = unit.utype:rule_name()
+      if name == "Dinosaur" then
+        edit.unit_kill(unit, "disbanded", nil)
+      elseif name == "Giant" or name == "Fallen Giant" then
+        giants_to_return = giants_to_return + 1
+        mine = mine + 1
+        edit.unit_kill(unit, "disbanded", nil)
       end
     end
+    if mine > 0 and p ~= animals then
+      notify.player(p, _("Your giants stride away into the rising water, and are not seen again."))
+    end
   end
-  predator_homes["Dinosaur"] = nil
-  predator_homes["Giant"] = nil
-  predator_homes["Fallen Giant"] = { Forest = true, Grassland = true,
-    Plains = true, Hills = true, Mountains = true, Tundra = true }
-  predator_names = { "Sabre-tooth Tiger", "Fallen Giant", "Griffin" }
 end
 
 -- A land Ark sinks into the waters and floats: the Ark ship appears and
@@ -952,7 +964,31 @@ local function flood_recede()
   edit.terrain_changes_done()
 end
 
+-- The giants come back, fewer and smaller, onto the high ground.
+local function giants_return()
+  local animals = find_animal_player()
+  if animals == nil or giants_to_return <= 0 then
+    return
+  end
+  local fallen = find.unit_type("Fallen Giant")
+  local placed, tries = 0, 0
+  while placed < giants_to_return and tries < 2000 do
+    tries = tries + 1
+    local tile = random_tile()
+    if tile ~= nil and not is_ocean(tile) and tile:num_units() == 0
+       and tile:city() == nil then
+      local terr = tile.terrain:rule_name()
+      if terr == "Hills" or terr == "Mountains" or tries > 1000 then
+        edit.create_unit(animals, tile, fallen, 0, nil, -1)
+        placed = placed + 1
+      end
+    end
+  end
+  giants_to_return = 0
+end
+
 local function flood_finish()
+  giants_return()
   local ocean, deep = find.terrain("Ocean"), find.terrain("Deep Ocean")
   for tile in whole_map_iterate() do
     if tile.terrain == ocean then
@@ -1230,3 +1266,158 @@ function predators_hunt_cities(turn, year)
 end
 
 signal.connect("turn_begin", "predators_hunt_cities")
+
+-- Catastrophist: the grief meter.
+--
+-- Between the Fall and the Flood the world builds up grief. It is hidden:
+-- the players only ever see omens. The Flood is announced and then comes
+-- three turns later when the meter is full, and it cannot be put off for
+-- ever, because part of it is a steady celestial pressure that rises with
+-- time whatever anyone does.
+--
+-- Grief comes from bloodshed (any unit killed, animals only a little; a city
+-- destroyed) and from giants kept as defenders in cities (that is the
+-- mixing of the sons of God with the daughters of men). It slowly fades.
+-- From turn 200 there is also a chance, whenever a human player kills
+-- anything, that the Flood is called at once.
+grief = 0            -- bloodshed and giants; this part fades
+omen_stage = 0       -- how many omens have been shown
+
+local flood_threshold = 100
+local grief_decay = 0.05              -- fraction lost each turn
+local celestial_per_turn = 0.2        -- steady pressure after the Fall
+local weight_kill = 1                 -- a unit of a civilization killed
+local weight_beast_killed = 0.1       -- a wild animal killed
+local weight_city_destroyed = 8
+local weight_giant_in_city = 2        -- per giant, per turn
+local weight_giant_recruited = 3
+recruit_chance = 40             -- percent that a beaten giant joins
+fallback_turn = 200
+fallback_chance = 150           -- out of 1000, per kill by a human
+
+local function is_giant(name)
+  return name == "Giant" or name == "Fallen Giant"
+end
+
+local function is_animal_player(player)
+  return player.nation:rule_name() == "Animal Kingdom"
+end
+
+-- The warning is sent at the next turn start; the Flood follows three
+-- turns after it.
+local function trigger_flood()
+  if flood_state == "waiting" and flood_start_turn >= flood_never then
+    flood_start_turn = game.current_turn() + flood_warning_turns + 1
+  end
+end
+
+pending_recruits = {}
+
+-- Giants who yielded in combat take service with their conquerors.
+function giants_join(turn, year)
+  local queue = pending_recruits
+  pending_recruits = {}
+  for _i, job in ipairs(queue) do
+    local owner
+    for p in players_iterate() do
+      if p.name == job.player then
+        owner = p
+      end
+    end
+    local origin = find.tile(job.tile)
+    if owner ~= nil and origin ~= nil and owner.is_alive then
+      local wounded = (job.type == "Giant") and 10 or 5
+      local utype = find.unit_type(job.type)
+      local joined
+      for tile in origin:square_iterate(1) do
+        if joined == nil and tile.terrain:class_name() ~= "Oceanic" then
+          joined = edit.create_unit_full(owner, tile, utype, 0, nil, -1,
+                                         wounded, nil)
+        end
+      end
+      if joined ~= nil then
+        notify.player(owner, _("The beaten giant bows his head and offers you his service."))
+        if flood_state == "waiting" then
+          grief = grief + weight_giant_recruited
+        end
+      end
+    end
+  end
+end
+
+-- A giant beaten in combat sometimes yields to the victor and joins his side.
+-- A giant that wins has only contempt for the loser and offers nothing.
+function giants_unit_lost(unit, owner, reason, killer)
+  if reason ~= "killed" then
+    return
+  end
+  local name = unit.utype:rule_name()
+  local killer_is_civ = killer ~= nil and not is_animal_player(killer)
+
+  if is_giant(name) and is_animal_player(owner) and killer_is_civ
+     and random(1, 100) <= recruit_chance then
+    -- The giant is still standing on its tile while it dies, and a unit
+    -- cannot be placed beside an enemy; so the recruiting is queued and
+    -- done at the start of the next turn (see giants_join).
+    table.insert(pending_recruits, { tile = unit.tile.id, player = killer.name,
+                                     type = name })
+    return
+  end
+
+  if flood_state ~= "waiting" then
+    return
+  end
+  if is_animal_player(owner) then
+    grief = grief + weight_beast_killed
+  else
+    grief = grief + weight_kill
+  end
+  if game.current_turn() >= fallback_turn and killer ~= nil
+     and killer:is_human() and random(1, 1000) <= fallback_chance then
+    trigger_flood()
+  end
+end
+
+function grief_city_destroyed(city, loser, destroyer)
+  if flood_state == "waiting" then
+    grief = grief + weight_city_destroyed
+  end
+  return false
+end
+
+local omens = {
+  { 0.25, "Strange lights play across the night sky, and the beasts of the field grow restless." },
+  { 0.50, "The birds fall silent before dawn. The old people say the world is out of joint." },
+  { 0.75, "The air smells of metal and storm, and few sleep well. Wild beasts lurk at the edge of every settlement." },
+  { 0.90, "A red glow covers the heavens at dusk. Some say the gods are angry; others, that the sky itself is sick." },
+}
+
+function grief_turn(turn, year)
+  if flood_state ~= "waiting" then
+    return
+  end
+  grief = grief * (1 - grief_decay)
+  for p in players_iterate() do
+    if not is_animal_player(p) then
+      for unit in p:units_iterate() do
+        if is_giant(unit.utype:rule_name()) and unit.tile:city() ~= nil then
+          grief = grief + weight_giant_in_city
+        end
+      end
+    end
+  end
+  local celestial = celestial_per_turn * math.max(0, turn - fall_turn)
+  flood_ratio = (grief + celestial) / flood_threshold
+  if flood_ratio >= 1 then
+    trigger_flood()
+  end
+  while omen_stage < #omens and flood_ratio >= omens[omen_stage + 1][1] do
+    omen_stage = omen_stage + 1
+    notify.all(_(omens[omen_stage][2]))
+  end
+end
+
+signal.connect("unit_lost", "giants_unit_lost")
+signal.connect("turn_begin", "giants_join")
+signal.connect("city_destroyed", "grief_city_destroyed")
+signal.connect("turn_begin", "grief_turn")
