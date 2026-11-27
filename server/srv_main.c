@@ -1118,6 +1118,11 @@ static void kill_dying_players(void)
   bool voter_died = FALSE;
 
   players_iterate_alive(pplayer) {
+    if (pplayer->ai_common.barbarian_type == ANIMAL_BARBARIAN) {
+      /* The Animal Kingdom never dies, however few animals are left;
+       * scripts may add more later. */
+      continue;
+    }
     /* cities or units remain? */
     if (0 == city_list_size(pplayer->cities)
         && 0 == unit_list_size(pplayer->units)) {
