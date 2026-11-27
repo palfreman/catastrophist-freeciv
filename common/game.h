@@ -678,7 +678,7 @@ static inline bool is_ruleset_compat_mode(void)
 #ifdef FREECIV_WEB
 #define GAME_DEFAULT_RULESETDIR      "classic"
 #else  /* FREECIV_WEB */
-#define GAME_DEFAULT_RULESETDIR      "civ2civ3"
+#define GAME_DEFAULT_RULESETDIR      "catastrophist"
 #endif /* FREECIV_WEB */
 
 #define GAME_DEFAULT_SAVE_NAME       "freeciv"

@@ -4675,6 +4675,7 @@ install_data(
   install_dir : join_paths(get_option('datadir'), 'freeciv/override'))
 
 rulesets = [
+  'catastrophist',
   'civ2civ3',
   'classic',
   'multiplayer',
@@ -4704,6 +4705,7 @@ ruleset_files = [
 
 install_data(
   'data/default.modpack',
+  'data/catastrophist.modpack',
   'data/civ2civ3.modpack',
   'data/classic.modpack',
   'data/multiplayer.modpack',
@@ -4727,6 +4729,11 @@ endforeach
 install_data(
   'data/civ2civ3/README.civ2civ3',
   install_dir : join_paths(get_option('datadir'), 'freeciv/civ2civ3')
+  )
+
+install_data(
+  'data/catastrophist/README.catastrophist',
+  install_dir : join_paths(get_option('datadir'), 'freeciv/catastrophist')
   )
 
 install_data(
