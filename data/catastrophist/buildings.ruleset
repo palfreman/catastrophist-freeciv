@@ -2345,8 +2345,8 @@ reqs	=
     { "type", "name", "range", "present"
       "Gov", "Adamic", "Player", TRUE
     }
-graphic         = "b.pyramids"
-graphic_alt     = "-"
+graphic         = "b.fruit_of_the_tree"
+graphic_alt     = "b.pyramids"
 graphic_alt2    = "-"
 obsolete_by	=
     { "type", "name", "range"

@@ -816,7 +816,7 @@ set =
     { "name", "value"
       "aifill", 0
       "generator", "FRACTAL"
-      "topology", "ISO|HEX"
+      "topology", "ISO"
       "wrap", "WRAPX"
       "mapsize", "PLAYER"
       "tilesperplayer", 100
