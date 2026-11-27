@@ -504,8 +504,10 @@ static void script_server_signals_create(void)
   luascript_signal_create(fcl_main, "hut_frighten", 2,
                           API_TYPE_UNIT, API_TYPE_STRING);
 
-  luascript_signal_create(fcl_main, "unit_lost", 3,
-                          API_TYPE_UNIT, API_TYPE_PLAYER, API_TYPE_STRING);
+  /* The fourth argument is the player who killed the unit, or nil. */
+  luascript_signal_create(fcl_main, "unit_lost", 4,
+                          API_TYPE_UNIT, API_TYPE_PLAYER, API_TYPE_STRING,
+                          API_TYPE_PLAYER);
 
   luascript_signal_create(fcl_main, "disaster_occurred", 3,
                           API_TYPE_DISASTER, API_TYPE_CITY, API_TYPE_BOOL);

@@ -1802,7 +1802,8 @@ void unit_unset_removal_callback(struct unit *punit)
   and the city it was in.
 **************************************************************************/
 static void server_remove_unit_full(struct unit *punit, bool transported,
-                                    enum unit_loss_reason reason)
+                                    enum unit_loss_reason reason,
+                                    struct player *killer)
 {
   struct packet_unit_remove packet;
   struct tile *ptile = unit_tile(punit);
@@ -1883,7 +1884,7 @@ static void server_remove_unit_full(struct unit *punit, bool transported,
   }
 
   script_server_signal_emit("unit_lost", punit, unit_owner(punit),
-                            unit_loss_reason_name(reason));
+                            unit_loss_reason_name(reason), killer);
 
   script_server_remove_exported_object(punit);
   game_remove_unit(&wld, punit);
@@ -1921,7 +1922,7 @@ static void server_remove_unit_full(struct unit *punit, bool transported,
 static void server_remove_unit(struct unit *punit,
                                enum unit_loss_reason reason)
 {
-  server_remove_unit_full(punit, unit_transported(punit), reason);
+  server_remove_unit_full(punit, unit_transported(punit), reason, nullptr);
 }
 
 /**********************************************************************//**
@@ -2031,7 +2032,7 @@ static void wipe_unit_full(struct unit *punit, bool transported,
   }
 
   /* Now remove the unit. */
-  server_remove_unit_full(punit, transported, reason);
+  server_remove_unit_full(punit, transported, reason, killer);
 
   switch (reason) {
   case ULR_KILLED:
