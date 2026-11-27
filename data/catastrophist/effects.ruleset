@@ -4755,3 +4755,17 @@ reqs    =
       "OutputType", "Shield", "Local", TRUE, FALSE
       "Building", "Fruit of the Tree of Knowledge", "World", FALSE, TRUE
     }
+
+;------------------------------------------------------------------------
+; Catastrophist: a city needs a man to grow
+;------------------------------------------------------------------------
+
+; Without a male unit (any military unit) in the city, the population cannot
+; grow beyond what it is now, at any size.
+[effect_no_men_no_growth]
+type    = "Size_Adj"
+value   = -100
+reqs    =
+    { "type", "name", "range", "present"
+      "UnitTypeFlag", "Male", "Tile", FALSE
+    }

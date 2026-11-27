@@ -814,7 +814,7 @@ colorlist =
 ;
 set =
     { "name", "value"
-      "aifill", 6
+      "aifill", 0
       "generator", "FRACTAL"
       "topology", "ISO|HEX"
       "wrap", "WRAPX"

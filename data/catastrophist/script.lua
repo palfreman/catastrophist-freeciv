@@ -1125,3 +1125,108 @@ function random_tile()
 end
 
 signal.connect("turn_begin", "flood_turn")
+
+-- Catastrophist: a city cannot grow without a man in it (see the
+-- effect_no_men_no_growth effect). The AI would never think to build one,
+-- so an AI city with no male unit is given one.
+function ai_cities_get_men(turn, year)
+  local man = find.unit_type("Man")
+  for p in players_iterate() do
+    if not p:is_human() and p.nation:rule_name() ~= "Animal Kingdom" then
+      for city in p:cities_iterate() do
+        local has_male = false
+        for unit in city.tile:units_iterate() do
+          if unit.utype:has_flag("Male") then
+            has_male = true
+            break
+          end
+        end
+        if not has_male then
+          edit.create_unit(p, city.tile, man, 0, city, -1)
+        end
+      end
+    end
+  end
+end
+
+signal.connect("turn_begin", "ai_cities_get_men")
+
+-- Catastrophist: predators prey on cities that have no man to defend them.
+-- The AI's animals cannot take a city and ignore one with nothing in it to
+-- fight, so the script has them close in and maul it: each turn a predator
+-- stands next to an undefended city, the city loses a citizen.
+local hunt_radius_sq = 36    -- predators this close (squared) are drawn in
+
+local function city_is_defended(city)
+  for unit in city.tile:units_iterate() do
+    if unit.utype:has_flag("Male") then
+      return true
+    end
+  end
+  return false
+end
+
+local function predator_can_stand_on(unit, tile)
+  local homes = predator_homes[unit.utype:rule_name()]
+  return homes ~= nil and homes[tile.terrain:rule_name()] == true
+         and tile:num_units() == 0 and tile:city() == nil
+end
+
+function predators_hunt_cities(turn, year)
+  local animals = find_animal_player()
+  if animals == nil then
+    return
+  end
+  local prey = {}
+  for p in players_iterate() do
+    if p ~= animals then
+      for city in p:cities_iterate() do
+        if not city_is_defended(city) then
+          table.insert(prey, city)
+        end
+      end
+    end
+  end
+  if #prey == 0 then
+    return
+  end
+  local predators = {}
+  for unit in animals:units_iterate() do
+    table.insert(predators, unit)
+  end
+  for _i, unit in ipairs(predators) do
+    local here = unit.tile
+    local target, best = nil, hunt_radius_sq + 1
+    for _j, city in ipairs(prey) do
+      if city:exists() then
+        local d = here:sq_distance(city.tile)
+        if d < best then
+          target, best = city, d
+        end
+      end
+    end
+    if target ~= nil and unit:exists() then
+      if best <= 2 then
+        -- Next to the city: maul it.
+        local owner = target.owner
+        notify.player(owner, _("A wild beast mauls the people of %s!"),
+                      target.name)
+        target:change_size(-1, nil)
+      else
+        -- Close in on it, one step.
+        local step, step_d = nil, best
+        for adj in here:square_iterate(1) do
+          local d = adj:sq_distance(target.tile)
+          if d < step_d and predator_can_stand_on(unit, adj) then
+            step, step_d = adj, d
+          end
+        end
+        if step ~= nil then
+          edit.unit_teleport(unit, step, nil, false, false, false, false, false)
+        end
+      end
+    end
+  end
+end
+
+signal.connect("turn_begin", "predators_hunt_cities")
