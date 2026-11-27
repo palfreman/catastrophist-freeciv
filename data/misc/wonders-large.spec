@@ -30,6 +30,9 @@ artists = "
   b.magellans_expedition
   b.michelangelos_chapel
 
+  Catastrophist mod
+  b.fruit_of_the_tree
+
   Paul Zastoupil
   b.asmiths_trading_co
   b.sun_tzus_war_academy
@@ -80,6 +83,7 @@ sprites =
                 "b.mausoleum", "wonders/mausoleum_of_halicarnassus"
 		"b.michelangelos_chapel", "wonders/michelangelos_chapel"
 		"b.oracle", "wonders/oracle"
+		"b.fruit_of_the_tree", "wonders/fruit_of_the_tree"
 		"b.pyramids", "wonders/pyramids"
 		"b.seti_program", "wonders/seti_program"
 		"b.shakespeares_theatre", "wonders/shakespeares_theatre"

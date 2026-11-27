@@ -2557,6 +2557,7 @@ else
 endif
 
 install_data('data/wonders/apollo_program.png',
+             'data/wonders/fruit_of_the_tree.png',
              'data/wonders/asmiths_trading_co.png',
              'data/wonders/colossus.png',
              'data/wonders/copernicus_observatory.png',
