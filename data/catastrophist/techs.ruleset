@@ -488,7 +488,7 @@ graphic_alt = "-"
 [advance_map_making]
 name     = _("Map Making")
 req1     = "Alphabet"
-req2     = "None"
+req2     = "Woodworking"
 flags    = ""
 graphic     = "a.map_making"
 graphic_alt = "-"
@@ -511,7 +511,7 @@ graphic_alt = "-"
 
 [advance_mathematics]
 name     = _("Mathematics")
-req1     = "Alphabet"
+req1     = "Woodworking"
 req2     = "Masonry"
 flags    = ""
 graphic     = "a.mathematics"
@@ -820,7 +820,7 @@ graphic_alt = "-"
 [advance_the_wheel]
 name     = _("The Wheel")
 req1     = "Horseback Riding"
-req2     = "None"
+req2     = "Woodworking"
 flags    = ""
 graphic     = "a.the_wheel"
 graphic_alt = "-"
