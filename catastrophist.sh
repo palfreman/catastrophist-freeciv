@@ -3,7 +3,8 @@
 #
 #   ./catastrophist.sh deps     print the apt command that installs build dependencies
 #   ./catastrophist.sh build    configure, compile and install (re-run after each git pull)
-#   ./catastrophist.sh play     start a server and the GTK client, with the catastrophist ruleset
+#   ./catastrophist.sh play     start a NEW game: a fresh server and the GTK client
+#   ./catastrophist.sh continue resume the most recent saved game
 #   ./catastrophist.sh server   start only the server (connect a client yourself)
 #   ./catastrophist.sh all      build, then play
 #
@@ -82,27 +83,67 @@ cmd_server() {
   start_server
 }
 
-cmd_play() {
+PIDFILE="$HOME/.freeciv/catastrophist-server.pid"
+
+# A server left over from an earlier run would hand you its old game.
+stop_old_server() {
+  if [ -f "$PIDFILE" ]; then
+    local old
+    old="$(cat "$PIDFILE")"
+    if [ -n "$old" ] && [ "$(ps -p "$old" -o comm= 2>/dev/null)" = "freeciv-server" ]; then
+      echo "Stopping the previous server (pid $old)."
+      kill "$old" 2>/dev/null || true
+      sleep 1
+    fi
+    rm -f "$PIDFILE"
+  fi
+  if (ss -ltn 2>/dev/null || true) | grep -q ":$PORT "; then
+    echo "Port $PORT is still in use by another program. Set PORT=<other> or stop it."
+    exit 1
+  fi
+}
+
+# launch new|continue
+launch() {
+  local mode="$1" script server_pid save
   setup_env
   command -v freeciv-gtk3.22 >/dev/null || { echo "Not built yet. Run: $0 build"; exit 1; }
-  local script server_pid
-  script="$(mktemp /tmp/catastrophist-XXXXXX.serv)"
-  write_server_script "$script"
   mkdir -p "$HOME/.freeciv/saves"
-  freeciv-server -p "$PORT" -r "$script" -s "$HOME/.freeciv/saves" \
-    < /dev/null > "$HOME/.freeciv/catastrophist-server.log" 2>&1 &
+  stop_old_server
+  if [ "$mode" = "continue" ]; then
+    save="$(ls -t "$HOME/.freeciv/saves"/*.sav* 2>/dev/null | head -1 || true)"
+    [ -n "$save" ] || { echo "No saved game found in ~/.freeciv/saves"; exit 1; }
+    echo "Resuming $save"
+    freeciv-server -p "$PORT" -f "$save" -s "$HOME/.freeciv/saves" \
+      < /dev/null > "$HOME/.freeciv/catastrophist-server.log" 2>&1 &
+  else
+    script="$(mktemp /tmp/catastrophist-XXXXXX.serv)"
+    write_server_script "$script"
+    freeciv-server -p "$PORT" -r "$script" -s "$HOME/.freeciv/saves" \
+      < /dev/null > "$HOME/.freeciv/catastrophist-server.log" 2>&1 &
+  fi
   server_pid=$!
-  trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+  echo "$server_pid" > "$PIDFILE"
+  trap 'kill "$server_pid" 2>/dev/null || true; rm -f "$PIDFILE"' EXIT
   sleep 2
   echo "Server running (log: ~/.freeciv/catastrophist-server.log). Starting client as $PLAYER."
-  echo "In the client: set the number of players if you like, then press Start Game."
+  [ "$mode" = "new" ] && echo "In the client, press Start Game when ready."
   freeciv-gtk3.22 -a -n "$PLAYER" -s localhost -p "$PORT"
+}
+
+cmd_play() {
+  launch new
+}
+
+cmd_continue() {
+  launch continue
 }
 
 case "${1:-}" in
   deps)   cmd_deps ;;
   build)  cmd_build ;;
   play)   cmd_play ;;
+  continue) cmd_continue ;;
   server) cmd_server ;;
   all)    cmd_build; cmd_play ;;
   *)      sed -n '2,16p' "$0"; exit 1 ;;
