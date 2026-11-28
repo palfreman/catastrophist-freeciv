@@ -487,6 +487,81 @@ local function active_predators()
   return { "Sabre-tooth Tiger", "Giant", "Dinosaur", "Griffin" }
 end
 
+-- Hunted species thin out. Each species has a "vigour" from 0 to 100: it
+-- sets how readily its animals appear, and it falls whenever a civilization
+-- kills one. It recovers slowly while enough breeding animals remain, but a
+-- species hunted below the viable level cannot recover, and at 0 it is gone
+-- for good. (Globals, so they are saved with the game.)
+vigour_tiger = 100
+vigour_giant = 100
+vigour_dinosaur = 100
+vigour_griffin = 100
+vigour_fallen = 100
+
+local vigour_loss_per_kill = 2
+local vigour_recovery = 0.3
+local vigour_viable = 25
+
+local species_plural = {
+  ["Sabre-tooth Tiger"] = "sabre-toothed tigers", ["Giant"] = "giants",
+  ["Dinosaur"] = "dinosaurs", ["Griffin"] = "griffins",
+  ["Fallen Giant"] = "the fallen giants",
+}
+
+function get_vigour(name)
+  if name == "Sabre-tooth Tiger" then return vigour_tiger
+  elseif name == "Giant" then return vigour_giant
+  elseif name == "Dinosaur" then return vigour_dinosaur
+  elseif name == "Griffin" then return vigour_griffin
+  elseif name == "Fallen Giant" then return vigour_fallen end
+  return 100
+end
+
+function set_vigour(name, v)
+  if name == "Sabre-tooth Tiger" then vigour_tiger = v
+  elseif name == "Giant" then vigour_giant = v
+  elseif name == "Dinosaur" then vigour_dinosaur = v
+  elseif name == "Griffin" then vigour_griffin = v
+  elseif name == "Fallen Giant" then vigour_fallen = v end
+end
+
+-- A civilization has killed (or taken) one of the species.
+function species_hunted(name)
+  local old = get_vigour(name)
+  local new = math.max(0, old - vigour_loss_per_kill)
+  set_vigour(name, new)
+  local plural = species_plural[name]
+  if plural == nil then
+    return
+  end
+  if old > 0 and new <= 0 then
+    notify.all(_("No one has seen %s for a long time. They are gone."), plural)
+  elseif old > vigour_viable and new <= vigour_viable then
+    notify.all(_("Hunters say %s are now rarely seen."), plural)
+  end
+end
+
+function predator_recovery(turn, year)
+  for _n, name in ipairs({ "Sabre-tooth Tiger", "Giant", "Dinosaur", "Griffin",
+                           "Fallen Giant" }) do
+    local v = get_vigour(name)
+    if v > vigour_viable and v < 100 then
+      set_vigour(name, math.min(100, v + vigour_recovery))
+    end
+  end
+end
+signal.connect("turn_begin", "predator_recovery")
+
+-- Average vigour of the species now living, as a fraction.
+local function mean_vigour()
+  local total, n = 0, 0
+  for _n, name in ipairs(active_predators()) do
+    total = total + get_vigour(name)
+    n = n + 1
+  end
+  return total / (100 * math.max(1, n))
+end
+
 -- One predator per this many citizens, and at most this many spawned a turn.
 local citizens_per_predator = 4
 local max_spawn_per_turn = 3
@@ -540,7 +615,8 @@ function spawn_predators(turn, year)
     return
   end
   -- The more afflicted the world, the more numerous the beasts.
-  local wanted = math.floor(citizens * (1 + flood_ratio) / citizens_per_predator)
+  local wanted = math.floor(citizens * (1 + flood_ratio) * mean_vigour()
+                            / citizens_per_predator)
   local have = 0
   for _ in animals:units_iterate() do
     have = have + 1
@@ -549,14 +625,26 @@ function spawn_predators(turn, year)
   while have < wanted and spawned < max_spawn_per_turn do
     local site = predator_site(cities[random(1, #cities)])
     if site ~= nil then
-      local choices = {}
+      -- Pick a species that can live here, in proportion to its vigour.
+      local choices, total = {}, 0
       for _, name in ipairs(active_predators()) do
-        if predator_homes[name][site.terrain] then
-          table.insert(choices, name)
+        local v = get_vigour(name)
+        if predator_homes[name][site.terrain] and v > 0 then
+          table.insert(choices, { name, v })
+          total = total + v
         end
       end
-      local utype = find.unit_type(choices[random(1, #choices)])
-      edit.create_unit(animals, site.tile, utype, 0, nil, -1)
+      if total > 0 then
+        local roll, picked = random(1, math.max(1, math.floor(total))), nil
+        for _, c in ipairs(choices) do
+          roll = roll - c[2]
+          if roll <= 0 and picked == nil then
+            picked = c[1]
+          end
+        end
+        picked = picked or choices[1][1]
+        edit.create_unit(animals, site.tile, find.unit_type(picked), 0, nil, -1)
+      end
     end
     have = have + 1
     spawned = spawned + 1
@@ -1353,6 +1441,10 @@ function giants_unit_lost(unit, owner, reason, killer)
   end
   local name = unit.utype:rule_name()
   local killer_is_civ = killer ~= nil and not is_animal_player(killer)
+
+  if killer_is_civ and is_animal_player(owner) then
+    species_hunted(name)
+  end
 
   if is_giant(name) and is_animal_player(owner) and killer_is_civ
      and random(1, 100) <= recruit_chance then
