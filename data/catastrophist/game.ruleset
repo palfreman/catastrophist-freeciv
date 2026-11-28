@@ -825,7 +825,7 @@ set =
       "flatpoles", 0
       "startunits", "c"
       "citymindist", 3
-      "techlevel", 1
+      "techlevel", 0
       "borders", "ENABLED"
       "foggedborders", "ENABLED"
       "restrictinfra", "ENABLED"
