@@ -116,7 +116,7 @@ stop_old_server() {
 
 # launch new|continue
 launch() {
-  local mode="$1" script server_pid save
+  local mode="$1" script save
   setup_env
   command -v freeciv-gtk3.22 >/dev/null || { echo "Not built yet. Run: $0 build"; exit 1; }
   mkdir -p "$HOME/.freeciv/saves"
@@ -125,24 +125,29 @@ launch() {
     save="$(ls -t "$HOME/.freeciv/saves"/*.sav* 2>/dev/null | head -1 || true)"
     [ -n "$save" ] || { echo "No saved game found in ~/.freeciv/saves"; exit 1; }
     echo "Resuming $save"
-    freeciv-server -p "$PORT" -q "$IDLE_QUIT" -f "$save" -s "$HOME/.freeciv/saves" \
+    freeciv-server -p "$PORT" -e -q "$IDLE_QUIT" -f "$save" -s "$HOME/.freeciv/saves" \
       < /dev/null > "$HOME/.freeciv/catastrophist-server.log" 2>&1 &
   else
     script="$(mktemp /tmp/catastrophist-XXXXXX.serv)"
     write_server_script "$script"
-    freeciv-server -p "$PORT" -q "$IDLE_QUIT" -r "$script" -s "$HOME/.freeciv/saves" \
+    freeciv-server -p "$PORT" -e -q "$IDLE_QUIT" -r "$script" -s "$HOME/.freeciv/saves" \
       < /dev/null > "$HOME/.freeciv/catastrophist-server.log" 2>&1 &
   fi
-  server_pid=$!
-  echo "$server_pid" > "$PIDFILE"
+  # SERVER_PID is deliberately global: the trap runs after this function has
+  # returned, when a local variable would be gone.
+  SERVER_PID=$!
+  echo "$SERVER_PID" > "$PIDFILE"
   # Stop the server however this script ends: normal exit, Ctrl-C, closed
   # terminal or kill.
-  trap 'kill "$server_pid" 2>/dev/null || true; rm -f "$PIDFILE"' EXIT
+  trap 'kill "$SERVER_PID" 2>/dev/null || true; rm -f "$PIDFILE"' EXIT
   trap 'exit 130' INT HUP TERM
   sleep 2
   echo "Server running (log: ~/.freeciv/catastrophist-server.log). Starting client as $PLAYER."
   [ "$mode" = "new" ] && echo "In the client, press Start Game when ready."
-  freeciv-gtk3.22 -a -n "$PLAYER" -s localhost -p "$PORT"
+  freeciv-gtk3.22 -a -n "$PLAYER" -s localhost -p "$PORT" || true
+  # The client has gone: stop the server now rather than waiting for the trap.
+  kill "$SERVER_PID" 2>/dev/null || true
+  rm -f "$PIDFILE"
 }
 
 cmd_play() {
