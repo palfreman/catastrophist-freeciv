@@ -496,7 +496,7 @@ flags         = "Unreachable", "DoesntOccupyTile", "CanPillage",
 name          = _("Man")
 class         = "Land"
 ; reqs          =
-obsolete_by   = "None"
+obsolete_by   = "Warriors"
 graphic       = "u.warriors"
 graphic_alt   = "-"
 sound_move    = "m_warriors"
@@ -524,6 +524,10 @@ helptext      = _("\
 A man, who can be built from the beginning of the world. He defends the\
  city against the beasts. A city cannot grow unless at least one man (or\
  any later military unit) is in it.\
+"), _("\
+After the Fall men take up specialised work and are replaced by Warriors:\
+ a Man can no longer be built, and one who is upgraded to Warriors takes\
+ on the costs of a Warriors.\
 ")
 
 [unit_settlers]
@@ -745,7 +749,7 @@ uk_food       = 1
 uk_gold       = 0
 tp_defense    = "Alight"
 flags         = "Male", "Capturer", "Fortress", "ShieldToGold"
-roles         = "DefendOk", "DefendOkStartUnit"
+roles         = "DefendOk", "DefendOkStartUnit", "FirstBuild"
 helptext      = _("\
 This unit may be built from the start of the game. It is the\
  weakest offensive unit.\
