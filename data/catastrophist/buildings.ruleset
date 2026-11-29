@@ -2363,3 +2363,29 @@ civilization completes this wonder the Fall occurs: the land becomes \
 drier, rivers become useful, and technology, money and the other \
 governments become possible. The Adamic government ends for everyone.\
 ")
+
+[building_pack_up]
+name		= _("Pack Up")
+genus		= "Improvement"
+reqs	=
+    { "type", "name", "range"
+    }
+graphic         = "b.coinage"
+graphic_alt     = "-"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range"
+    }
+build_cost	= 10
+upkeep		= 0
+sabotage	= 0
+sound		= "b_generic"
+sound_alt	= "b_generic"
+sound_alt2      = "-"
+helptext	= _("\
+Choose this when a place has become too hard to live in. When it is done\
+ the city is abandoned: its people set out as Women (each carrying two\
+ citizens), its men and other units go with them, and its buildings are\
+ sold for their cost. Great wonders are lost. The empty site is left in\
+ ruins.\
+")

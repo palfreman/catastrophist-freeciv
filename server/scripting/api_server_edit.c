@@ -791,6 +791,28 @@ void api_edit_flatten_map(lua_State *L, Terrain *pterr)
 }
 
 /**********************************************************************//**
+  Take a unit out of its home city's support, leaving it with no home city
+  (and so no upkeep). Used when a city is packed up and its people leave
+  with their units, which would otherwise be lost with the city.
+**************************************************************************/
+void api_edit_unit_make_homeless(lua_State *L, Unit *punit)
+{
+  struct city *phome;
+
+  LUASCRIPT_CHECK_STATE(L);
+  LUASCRIPT_CHECK_ARG_NIL(L, punit, 2, Unit);
+
+  phome = game_city_by_number(punit->homecity);
+  if (phome != nullptr) {
+    unit_list_remove(phome->units_supported, punit);
+    punit->homecity = 0;
+    send_unit_info(nullptr, punit);
+    city_refresh(phome);
+    send_city_info(city_owner(phome), phome);
+  }
+}
+
+/**********************************************************************//**
   Does 'dependent' directly require 'tech'?
 **************************************************************************/
 static bool tech_directly_requires(Tech_type_id dependent, Tech_type_id tech)

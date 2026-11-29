@@ -75,6 +75,7 @@ bool api_edit_change_terrain_deferred(lua_State *L, Tile *ptile,
                                       Terrain *pterr);
 void api_edit_terrain_changes_done(lua_State *L);
 void api_edit_flatten_map(lua_State *L, Terrain *pterr);
+void api_edit_unit_make_homeless(lua_State *L, Unit *punit);
 int api_edit_lose_tech(lua_State *L, Player *pplayer, Tech_Type *ptech);
 int api_edit_lose_techs(lua_State *L, Player *pplayer, int percent);
 

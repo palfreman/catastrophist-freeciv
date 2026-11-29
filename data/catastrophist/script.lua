@@ -1471,7 +1471,8 @@ function giants_unit_lost(unit, owner, reason, killer)
 end
 
 function grief_city_destroyed(city, loser, destroyer)
-  if flood_state == "waiting" then
+  -- A city its people leave of their own accord is not bloodshed.
+  if flood_state == "waiting" and not packing_up then
     grief = grief + weight_city_destroyed
   end
   return false
@@ -1513,3 +1514,58 @@ signal.connect("unit_lost", "giants_unit_lost")
 signal.connect("turn_begin", "giants_join")
 signal.connect("city_destroyed", "grief_city_destroyed")
 signal.connect("turn_begin", "grief_turn")
+
+
+-- Catastrophist: packing up a city. A city whose place has become too hard
+-- (desert, famine) can build "Pack Up": the city is abandoned and its people
+-- set out as Women, taking their units with them, while its buildings are
+-- sold. Each Woman carries two citizens, so population is kept.
+packing_up = false
+
+function pack_up_city(building, city)
+  if building:rule_name() ~= "Pack Up" then
+    return
+  end
+  local owner, tile, size, name = city.owner, city.tile, city.size, city.name
+
+  -- Sell the buildings for what they cost to build.
+  local gold = 0
+  for id = 0, 255 do
+    local b = find.building_type(id)
+    if b == nil then
+      break
+    end
+    if b:is_improvement() and b:rule_name() ~= "Pack Up"
+       and city:has_building(b) then
+      gold = gold + b.build_cost
+    end
+  end
+
+  -- The city's people and units leave with it: they would otherwise be
+  -- lost with their home city.
+  local supported = {}
+  for unit in owner:units_iterate() do
+    if unit.homecity == city.id then
+      table.insert(supported, unit)
+    end
+  end
+  for _i, unit in ipairs(supported) do
+    edit.unit_make_homeless(unit)
+  end
+  local women = math.max(1, (size + 1) // 2)
+  local woman = find.unit_type("Settlers")
+  for _i = 1, women do
+    edit.create_unit(owner, tile, woman, 0, nil, -1)
+  end
+  if gold > 0 then
+    edit.change_gold(owner, gold)
+  end
+
+  packing_up = true
+  edit.remove_city(city)
+  packing_up = false
+  notify.player(owner, _("The people of %s pack up and leave: %d Women set out, and the buildings are sold for %d gold."),
+                name, women, gold)
+end
+
+signal.connect("building_built", "pack_up_city")

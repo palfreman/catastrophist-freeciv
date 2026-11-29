@@ -145,6 +145,8 @@ module edit {
     @ terrain_changes_done(lua_State *L);
   void api_edit_flatten_map
     @ flatten_map(lua_State *L, Terrain *pterr);
+  void api_edit_unit_make_homeless
+    @ unit_make_homeless(lua_State *L, Unit *punit);
   int api_edit_lose_tech
     @ lose_tech(lua_State *L, Player *pplayer, Tech_Type *ptech);
   int api_edit_lose_techs
