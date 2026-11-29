@@ -15,6 +15,8 @@ pkgdata_DATA =          	\
 	explosions.png		\
 	explosions.spec		\
 	extra_units.png		\
+	man.png			\
+	man.spec		\
 	extra_units.spec	\
 	fog.png			\
 	fog.spec		\
