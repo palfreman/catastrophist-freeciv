@@ -631,7 +631,7 @@ rule_name     = "Workers"
 class         = "Small Land"
 reqs          =
     { "type", "name", "range", "present", "survives", "quiet"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, FALSE
     }
 obsolete_by   = "Engineers"
 graphic       = "u.worker"
@@ -726,7 +726,7 @@ name          = _("Warriors")
 class         = "Land"
 reqs          =
     { "type", "name", "range", "present", "survives", "quiet"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, FALSE
     }
 obsolete_by   = "Musketeers"
 graphic       = "u.warriors"

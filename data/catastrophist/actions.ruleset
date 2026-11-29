@@ -1051,26 +1051,29 @@ actor_reqs    =
 [enabler_transform_terrain]
 action        = "Transform Terrain"
 actor_reqs    =
-    { "type",         "name",         "range"
-      "Tech",         "Fusion Power", "Player"
-      "UnitTypeFlag", "Transform",    "Local"
-      "UnitTypeFlag", "Workers",      "Local"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Fusion Power", "Player", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Transform", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
     }
 
 [enabler_cultivate]
 action        = "Cultivate"
 actor_reqs    =
-    { "type",         "name",    "range", "present"
-      "UnitTypeFlag", "Workers", "Local", TRUE
-      "UnitClass",    "Sea",     "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
+      "UnitClass", "Sea", "Local", FALSE, FALSE, FALSE
     }
 
 [enabler_plant]
 action        = "Plant"
 actor_reqs    =
-    { "type",         "name",    "range", "present"
-      "UnitTypeFlag", "Workers", "Local", TRUE
-      "UnitClass",    "Sea",     "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
+      "UnitClass", "Sea", "Local", FALSE, FALSE, FALSE
     }
 
 [enabler_pillage]
@@ -1131,9 +1134,10 @@ target_reqs   =
 [enabler_mining]
 action        = "Build Mine"
 actor_reqs    =
-    { "type",         "name",    "range", "present"
-      "UnitTypeFlag", "Workers", "Local", TRUE
-      "UnitClass",    "Sea",     "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
+      "UnitClass", "Sea", "Local", FALSE, FALSE, FALSE
     }
 target_reqs   =
     { "type",         "name",       "range", "present"
@@ -1144,9 +1148,10 @@ target_reqs   =
 [enabler_mining_ocean]
 action        = "Build Mine"
 actor_reqs    =
-    { "type",         "name",            "range"
-      "UnitTypeFlag", "Workers",         "Local"
-      "Tech",         "Miniaturization", "Player"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
+      "Tech", "Miniaturization", "Player", TRUE, FALSE, FALSE
     }
 target_reqs   =
     { "type",    "name",       "range",  "present"
@@ -1165,10 +1170,11 @@ target_reqs   =
 [enabler_irrigate_src_tech_basic_irrigation]
 action        = "Build Irrigation"
 actor_reqs    =
-    { "type",         "name",        "range",  "present"
-      "UnitTypeFlag", "Workers",     "Local",  TRUE
-      "Tech",         "Electricity", "Player", TRUE
-      "UnitClass",    "Sea",         "Local",  FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
+      "Tech", "Electricity", "Player", TRUE, FALSE, FALSE
+      "UnitClass", "Sea", "Local", FALSE, FALSE, FALSE
     }
 target_reqs   =
     { "type",         "name",        "range", "present"
@@ -1179,9 +1185,10 @@ target_reqs   =
 [enabler_irrigate_src_ocean_basic_irrigation]
 action        = "Build Irrigation"
 actor_reqs    =
-    { "type",         "name",    "range", "present"
-      "UnitTypeFlag", "Workers", "Local", TRUE
-      "UnitClass",    "Sea",     "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
+      "UnitClass", "Sea", "Local", FALSE, FALSE, FALSE
     }
 target_reqs   =
     { "type",         "name",        "range",     "present"
@@ -1193,9 +1200,10 @@ target_reqs   =
 [enabler_irrigate_src_extra_basic_irrigation]
 action        = "Build Irrigation"
 actor_reqs    =
-    { "type",         "name",    "range", "present"
-      "UnitTypeFlag", "Workers", "Local", TRUE
-      "UnitClass",    "Sea",     "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
+      "UnitClass", "Sea", "Local", FALSE, FALSE, FALSE
     }
 target_reqs   =
     { "type",         "name",             "range",     "present"
@@ -1207,10 +1215,11 @@ target_reqs   =
 [enabler_irrigate_src_tech_not_in_desert]
 action        = "Build Irrigation"
 actor_reqs    =
-    { "type",         "name",        "range",  "present"
-      "UnitTypeFlag", "Workers",     "Local",  TRUE
-      "Tech",         "Electricity", "Player", TRUE
-      "UnitClass",    "Sea",         "Local",  FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
+      "Tech", "Electricity", "Player", TRUE, FALSE, FALSE
+      "UnitClass", "Sea", "Local", FALSE, FALSE, FALSE
     }
 target_reqs   =
     { "type",         "name",        "range", "present"
@@ -1221,9 +1230,10 @@ target_reqs   =
 [enabler_irrigate_src_ocean_not_in_desert]
 action        = "Build Irrigation"
 actor_reqs    =
-    { "type",         "name",    "range", "present"
-      "UnitTypeFlag", "Workers", "Local", TRUE
-      "UnitClass",    "Sea",     "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
+      "UnitClass", "Sea", "Local", FALSE, FALSE, FALSE
     }
 target_reqs   =
     { "type",         "name",        "range",     "present"
@@ -1235,9 +1245,10 @@ target_reqs   =
 [enabler_irrigate_src_extra_not_in_desert]
 action        = "Build Irrigation"
 actor_reqs    =
-    { "type",         "name",    "range", "present"
-      "UnitTypeFlag", "Workers", "Local", TRUE
-      "UnitClass",    "Sea",     "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
+      "UnitClass", "Sea", "Local", FALSE, FALSE, FALSE
     }
 target_reqs   =
     { "type",         "name",             "range",     "present"
@@ -1249,10 +1260,11 @@ target_reqs   =
 [enabler_irrigate_src_tech_desert_but_allowed]
 action        = "Build Irrigation"
 actor_reqs    =
-    { "type",         "name",        "range",  "present"
-      "UnitTypeFlag", "Workers",     "Local",  TRUE
-      "Tech",         "Electricity", "Player", TRUE
-      "UnitClass",    "Sea",         "Local",  FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
+      "Tech", "Electricity", "Player", TRUE, FALSE, FALSE
+      "UnitClass", "Sea", "Local", FALSE, FALSE, FALSE
     }
 target_reqs   =
     { "type",      "name",                   "range", "present"
@@ -1263,9 +1275,10 @@ target_reqs   =
 [enabler_irrigate_src_ocean_desert_but_allowed]
 action        = "Build Irrigation"
 actor_reqs    =
-    { "type",         "name",    "range", "present"
-      "UnitTypeFlag", "Workers", "Local", TRUE
-      "UnitClass",    "Sea",     "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
+      "UnitClass", "Sea", "Local", FALSE, FALSE, FALSE
     }
 target_reqs   =
     { "type",         "name",                   "range",    "present"
@@ -1277,9 +1290,10 @@ target_reqs   =
 [enabler_irrigate_src_extra_desert_but_allowed]
 action        = "Build Irrigation"
 actor_reqs    =
-    { "type",         "name",    "range", "present"
-      "UnitTypeFlag", "Workers", "Local", TRUE
-      "UnitClass",    "Sea",     "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
+      "UnitClass", "Sea", "Local", FALSE, FALSE, FALSE
     }
 target_reqs   =
     { "type",      "name",                   "range",     "present"

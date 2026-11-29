@@ -1009,8 +1009,29 @@ static void help_update_unit_type(const struct help_item *pitem,
 		       helptext_unit_upkeep_str(utype));
     sprintf(buf, "%d", (int)sqrt((double)utype->vision_radius_sq));
     gtk_label_set_text(GTK_LABEL(help_ulabel[3][4]), buf);
-    gtk_label_set_text(GTK_LABEL(help_ulabel[4][1]),
-                       advance_name_translation(utype_primary_tech_req(utype)));
+    {
+      /* A unit with no technology requirement may still depend on
+       * something else, such as a wonder having been built: show the
+       * first such requirement, unless the ruleset keeps it quiet. */
+      struct advance *padv = utype_primary_tech_req(utype);
+      char req_buf[512];
+      const char *req_text = nullptr;
+
+      if (padv == nullptr || advance_number(padv) == A_NONE) {
+        requirement_vector_iterate(&utype->build_reqs, preq) {
+          if (preq->present && !preq->quiet
+              && preq->source.kind == VUT_IMPROVEMENT) {
+            req_text = universal_name_translation(&preq->source, req_buf,
+                                                  sizeof(req_buf));
+            break;
+          }
+        } requirement_vector_iterate_end;
+      }
+      gtk_label_set_text(GTK_LABEL(help_ulabel[4][1]),
+                         req_text != nullptr
+                         ? req_text
+                         : advance_name_translation(utype_primary_tech_req(utype)));
+    }
 /*    create_tech_tree(help_improvement_tree, 0, advance_number(utype->require_advance), 3);*/
     if (U_NOT_OBSOLETED == utype->obsoleted_by) {
       gtk_label_set_text(GTK_LABEL(help_ulabel[4][4]), skip_intl_qualifier_prefix(REQ_LABEL_NONE));
