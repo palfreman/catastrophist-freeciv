@@ -868,6 +868,19 @@ static void update_unit_activity(struct unit *punit)
   struct tile *ptile = unit_tile(punit);
   const struct unit_type *act_utype = unit_type_get(punit);
 
+  if (activity == ACTIVITY_BASE
+      && !can_unit_continue_current_activity(&(wld.map), punit)) {
+    /* A requirement of the base no longer holds (for instance the man who
+     * supervises the building of an Ark has gone): the work makes no
+     * progress this turn, but is not lost; it resumes when the
+     * requirement holds again. */
+    notify_player(pplayer, ptile, E_UNIT_ORDERS, ftc_server,
+                  _("%s cannot go on building: the work is not allowed "
+                    "here at the moment."),
+                  unit_link(punit));
+    return;
+  }
+
   switch (activity) {
   case ACTIVITY_IDLE:
   case ACTIVITY_EXPLORE:

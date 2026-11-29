@@ -127,8 +127,10 @@ flags    = ""
 graphic     = "a.pottery"
 graphic_alt = "-"
 helptext = _("\
-Allows Women to build an Ark, a great vessel that will carry its\
- passengers through the Flood.\
+Allows Slaves to build an Ark, a great vessel that will carry its\
+ passengers through the Flood. A man (any male military unit) must be on\
+ the same square to supervise: if he leaves, the work stops until he\
+ returns.\
 ")
 
 [advance_alphabet]

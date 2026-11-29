@@ -1640,7 +1640,8 @@ reqs           =
       "Tech",         "Woodworking",  "Player", TRUE,      FALSE,   FALSE
       "Building",     "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
       "TerrainClass", "Land",         "Tile",   TRUE,      FALSE,   FALSE
-      "UnitTypeFlag", "Fortress",     "Local",  TRUE,      FALSE,   FALSE
+      "UnitTypeFlag", "ArkBuilder",   "Local",  TRUE,      FALSE,   FALSE
+      "UnitTypeFlag", "Male",         "Tile",   TRUE,      FALSE,   FALSE
       "CityTile",     "Center",       "Tile",   FALSE,     TRUE,    FALSE
     }
 build_time     = 0
@@ -1650,8 +1651,10 @@ native_to      = "Land", "Small Land", "Merchant", "Big Land"
 conflicts      = "Fort", "Fortress", "Airstrip", "Airbase"
 flags          = "NativeTile"
 helptext       = _("\
-An Ark is a great vessel built on dry land by Women, long before the\
- waters come. It cannot move. When the Flood rises, an Ark floats free and\
+An Ark is a great vessel built on dry land by Slaves, long before the\
+ waters come. A man (any male military unit) must stand on the same square\
+ to supervise the work; if he leaves, the work stops until a man is there\
+ again. It cannot move. When the Flood rises, an Ark floats free and\
  carries every unit that was standing on its tile.\
 ")
 

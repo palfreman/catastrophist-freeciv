@@ -28,6 +28,7 @@ format_version = 50
 flags =
   { "name", "helptxt"
     _("Male"), _("A man: a city needs at least one male unit in it to grow.")
+    _("ArkBuilder"), _("Can build an Ark, while a male unit supervises on the same tile.")
     _("Fortress"), _("Can build Forts and Fortresses.")
     _("Transform")
     _("AirAttacker"), _("Very bad at attacking AEGIS.")
@@ -654,7 +655,7 @@ uk_shield     = 1
 uk_food       = 0
 uk_gold       = 0
 tp_defense    = "Alight"
-flags         = "Workers", "Cant_Fortify", "NonMil", "HasNoZOC", "Fortress",
+flags         = "Workers", "ArkBuilder", "Cant_Fortify", "NonMil", "HasNoZOC", "Fortress",
                 "ShieldToGold"
 ; No veteran levels (level name is never displayed)
 veteran_names = _("green")
