@@ -5,7 +5,8 @@ Based on civ2civ3. A work in progress: a game of scheduled catastrophes
 (the Fall, the Flood, resource dumps) in the spirit of Velikovsky.
 
 Stage 1 - the Adamic age: no technology, money, or buildings except the
-Fruit of the Tree of Knowledge. Settlers may found cities or build an Ark.
+Fruit of the Tree of Knowledge. Women found cities, and a city cannot grow
+without a man in it.
 
 --- civ2civ3 README follows ---
 
@@ -78,7 +79,7 @@ CORE CHANGES:
 - No Rapture Growth (celebration only causes additional Trade per tile,
   same as civ3). Foodbox readjusted to keep a constant city growth.
 
-- Settlers cost 2 population (as in civ3). This way, the number of tiles
+- Women cost 2 population (as in civ3). This way, the number of tiles
   worked in the original city are reduced by 2, equal to the number of
   tiles worked in the newly created city.
 
@@ -88,7 +89,7 @@ CORE CHANGES:
   maximum of 2 trade routes. Removed the one time revenues, and reduced
   the ongoing revenues.
 
-- Every unit (except Settlers, Migrants, and Fanatics, which cost
+- Every unit (except Women, Migrants, and Fanatics, which cost
   population to build) pays some kind of upkeep cost. Some governments
   pay shields as upkeep, and others pay coins (similar to civ3), but not
   both.
@@ -171,7 +172,7 @@ CORE CHANGES:
 OPTIONAL RULES:
 ---------------
 
-- Every player starts with 1 Settler, 1 Worker, 1 Explorer, 1 Diplomat,
+- Every player starts with 1 Woman, 1 Slave, 1 Explorer, 1 Diplomat,
   and 1 free tech. ('startunits', 'techlevel')
 
 - Minimum distance between cities set to 3. ('citymindist')
@@ -203,13 +204,13 @@ FOODBOX:
 --------
 
 - Foodbox size uniformed to even the population wasted when you build
-  Settlers at larger cities (similar to civ3).
+  Women at larger cities (similar to civ3).
 
 - Granary size is fixed to 10 Food for every city size.
 
 - Cities with Pop <= 4 receive this granary effect for free, so they
-  can create Settlers at best rate even without Granary. (This free
-  granary effect helps the AI to build Settlers optimally).
+  can create Women at best rate even without Granary. (This free
+  granary effect helps the AI to build Women optimally).
 
 CITY   FOODBOX   SETTLER    FOODBOX   SETTLER
 SIZE    NEW       NEW        OLD       OLD
@@ -231,14 +232,14 @@ SIZE    NEW       NEW        OLD       OLD
 
 # Granary effect for free when city grows to this city level.
 FOODBOX = Foodbox size at that city level. (In brackets = Granary size).
-SETTLER = Food needed to recover the population if you create a Settler
+WOMAN = Food needed to recover the population if you create a Woman
           at that city size. (In brackets = The same but with Granary).
 NEW = This ruleset. OLD = civ2 ruleset
 
 TIP: In order to keep max growth, you should build the Granary before
      city grows larger than Pop 4 (same as Aqueduct at Pop 8, and Sewer
      System at Pop 16).
-TIP: Optimal production of Settlers occurs at any city with Pop <= 4,
+TIP: Optimal production of Women occurs at any city with Pop <= 4,
      or cities with Granary and Pop <= 6.
 
 
@@ -641,11 +642,11 @@ Recycling Center 140   2      -50%/-25%
 UNITS:
 ------
 
-- Population cost of Settlers increased to 2, and removed the upkeep.
+- Population cost of Women increased to 2, and removed the upkeep.
   New unit Migrants available to work, or to migrate 1 population; they
   can't create cities and can be captured. Costs more similar to civ3:
 
-Settlers:  pop 2, cost 30, upkeep 0, food 1
+Women:  pop 2, cost 30, upkeep 0, food 1
 Migrants:  pop 1, cost 10, upkeep 0, food 1
 Slaves:   pop 0, cost 20, upkeep 1, food 0
 

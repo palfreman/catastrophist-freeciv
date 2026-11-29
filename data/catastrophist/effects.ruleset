@@ -4735,7 +4735,7 @@ reqs    =
       "Building", "Fruit of the Tree of Knowledge", "World", FALSE, TRUE
     }
 
-; Settlers cost nothing to keep in the Garden.
+; Women cost nothing to keep in the Garden.
 [effect_adamic_free_upkeep_food]
 type    = "Unit_Upkeep_Free_Per_City"
 value   = 99

@@ -1154,7 +1154,7 @@ local function ai_board_arks()
       if #arks > 0 then
         local dest = arks[1]
         -- Pre-Fall peoples have no units, only cities: half of each city
-        -- takes ship as Settlers, up to a limit.
+        -- takes ship as Women, up to a limit.
         local passengers = 0
         for city in p:cities_iterate() do
           local n = math.max(1, city.size // 2)

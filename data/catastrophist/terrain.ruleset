@@ -1405,7 +1405,7 @@ It halves all output from its tile, and contributes to the risk of \
 global warming.\
 "), _("\
 The pollution can only be cleared by dispatching Slaves, Migrants, \
-Settlers, Engineers, or a Transport with the \"clean pollution\" order.\
+Women, Engineers, or a Transport with the \"clean pollution\" order.\
 "), _("\
 Pollution from production is likely to start becoming important as \
 your civilization becomes more industrialized, giving you buildings \
@@ -1538,7 +1538,7 @@ Every tile with nuclear fallout also increases the risk of global \
 nuclear winter. If nuclear winter occurs, land across the globe \
 changes into desert, tundra, and ice, and lakes and oceans freeze.\
 "), _("\
-Settlers, Slaves, Migrants, Engineers, and Transport units can all \
+Women, Slaves, Migrants, Engineers, and Transport units can all \
 clean up nuclear fallout.\
 ")
 
@@ -1650,7 +1650,7 @@ native_to      = "Land", "Small Land", "Merchant", "Big Land"
 conflicts      = "Fort", "Fortress", "Airstrip", "Airbase"
 flags          = "NativeTile"
 helptext       = _("\
-An Ark is a great vessel built on dry land by Settlers, long before the\
+An Ark is a great vessel built on dry land by Women, long before the\
  waters come. It cannot move. When the Flood rises, an Ark floats free and\
  carries every unit that was standing on its tile.\
 ")

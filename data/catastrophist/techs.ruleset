@@ -127,7 +127,7 @@ flags    = ""
 graphic     = "a.pottery"
 graphic_alt = "-"
 helptext = _("\
-Allows Settlers to build an Ark, a great vessel that will carry its\
+Allows Women to build an Ark, a great vessel that will carry its\
  passengers through the Flood.\
 ")
 
@@ -277,7 +277,7 @@ flags    = ""
 graphic     = "a.construction"
 graphic_alt = "-"
 helptext = _("\
-Allows Settlers, Migrants, Slaves, Engineers, and military infantry \
+Allows Women, Migrants, Slaves, Engineers, and military infantry \
 units to build forts and fortresses.\
 ")
 
@@ -546,7 +546,7 @@ flags    = ""
 graphic     = "a.miniaturization"
 graphic_alt = "-"
 helptext = _("\
-Allows Settlers, Migrants, Slaves, Engineers, and Transports to build \
+Allows Women, Migrants, Slaves, Engineers, and Transports to build \
 oil platforms on Deep Ocean, required to get the bonus from \
 Offshore Platforms.\
 ")
@@ -659,7 +659,7 @@ flags    = ""
 graphic     = "a.radio"
 graphic_alt = "-"
 helptext = _("\
-Allows Settlers, Migrants, Slaves and Engineers to build airstrips, \
+Allows Women, Migrants, Slaves and Engineers to build airstrips, \
 airbases and buoys. Allows Transports to build buoys.\
 ")
 
@@ -671,7 +671,7 @@ flags    = ""
 graphic     = "a.railroad"
 graphic_alt = "-"
 helptext = _("\
-Allows Settlers, Migrants, Slaves and Engineers to upgrade roads to \
+Allows Women, Migrants, Slaves and Engineers to upgrade roads to \
 railroads.\
 "), _("\
 For Despotism or Tribal governments, cancels the penalty to worked \
@@ -695,7 +695,7 @@ flags    = ""
 graphic     = "a.refining"
 graphic_alt = "-"
 helptext = _("\
-Allows Settlers, Migrants, Slaves and Engineers to upgrade \
+Allows Women, Migrants, Slaves and Engineers to upgrade \
 mines to oil wells on Desert and Glacier tiles, for an extra production \
 point.\
 ")
@@ -708,7 +708,7 @@ flags    = ""
 graphic     = "a.refrigeration"
 graphic_alt = "-"
 helptext = _("\
-Allows Settlers, Migrants, Slaves and Engineers to upgrade \
+Allows Women, Migrants, Slaves and Engineers to upgrade \
 irrigation systems to farmland.\
 ")
 
@@ -785,7 +785,7 @@ flags    = ""
 graphic     = "a.superconductors"
 graphic_alt = "-"
 helptext = _("\
-Allows Settlers, Migrants, Slaves and Engineers to upgrade railroads \
+Allows Women, Migrants, Slaves and Engineers to upgrade railroads \
 with maglev.\
 ")
 

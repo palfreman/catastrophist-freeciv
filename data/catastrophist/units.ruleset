@@ -567,12 +567,12 @@ veteran_power_fact = 100
 veteran_move_bonus = 0
 roles         = "CitiesStartUnit"
 helptext      = _("\
-Settlers are one of the key units in the game, as they are your main \
+Women are one of the key units in the game, as they are your main \
 means of founding new cities.\
 "), _("\
-Settlers can also perform the same terrain alterations as Slaves.\
+Women can also perform the same terrain alterations as Slaves.\
 "), _("\
-TIP: optimal production of Settlers occurs in cities of at most \
+TIP: optimal production of Women occurs in cities of at most \
 size 4, or cities with a Granary of at most size 6.\
 ")
 
@@ -712,7 +712,7 @@ move twice as fast, and may gain experience from work enabling \
 them to work even faster.\
 "), _("\
 With knowledge of Fusion Power, Engineers may also perform more \
-radical terrain transformations than Slaves, Settlers, or Migrants, \
+radical terrain transformations than Slaves, Women, or Migrants, \
 with the \"transform\" order. Examples include conversion of \
 Tundra into Plains, or even Ocean into Swamp in some circumstances \
 (when on board an ocean-going vessel, on a tile surrounded by \
