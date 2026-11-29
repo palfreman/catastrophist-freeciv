@@ -4707,10 +4707,10 @@ reqs    =
 type    = "Output_Add_Tile"
 value   = 1
 reqs    =
-    { "type", "name", "range", "present", "survives"
-      "Extra", "River", "Tile", TRUE, FALSE
-      "OutputType", "Trade", "Local", TRUE, FALSE
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Extra", "River", "Tile", TRUE, FALSE, FALSE
+      "OutputType", "Trade", "Local", TRUE, FALSE, FALSE
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
     }
 
 ; In the Garden every worked tile is generous with food...
@@ -4718,10 +4718,10 @@ reqs    =
 type    = "Output_Add_Tile"
 value   = 2
 reqs    =
-    { "type", "name", "range", "present", "survives"
-      "Gov", "Adamic", "Player", TRUE, FALSE
-      "OutputType", "Food", "Local", TRUE, FALSE
-      "Building", "Fruit of the Tree of Knowledge", "World", FALSE, TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Gov", "Adamic", "Player", TRUE, FALSE, FALSE
+      "OutputType", "Food", "Local", TRUE, FALSE, FALSE
+      "Building", "Fruit of the Tree of Knowledge", "World", FALSE, TRUE, TRUE
     }
 
 ; ...and gives enough shields to build the one thing there is to build.
@@ -4729,10 +4729,10 @@ reqs    =
 type    = "Output_Add_Tile"
 value   = 1
 reqs    =
-    { "type", "name", "range", "present", "survives"
-      "Gov", "Adamic", "Player", TRUE, FALSE
-      "OutputType", "Shield", "Local", TRUE, FALSE
-      "Building", "Fruit of the Tree of Knowledge", "World", FALSE, TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Gov", "Adamic", "Player", TRUE, FALSE, FALSE
+      "OutputType", "Shield", "Local", TRUE, FALSE, FALSE
+      "Building", "Fruit of the Tree of Knowledge", "World", FALSE, TRUE, TRUE
     }
 
 ; Women cost nothing to keep in the Garden.
@@ -4740,20 +4740,20 @@ reqs    =
 type    = "Unit_Upkeep_Free_Per_City"
 value   = 99
 reqs    =
-    { "type", "name", "range", "present", "survives"
-      "Gov", "Adamic", "Player", TRUE, FALSE
-      "OutputType", "Food", "Local", TRUE, FALSE
-      "Building", "Fruit of the Tree of Knowledge", "World", FALSE, TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Gov", "Adamic", "Player", TRUE, FALSE, FALSE
+      "OutputType", "Food", "Local", TRUE, FALSE, FALSE
+      "Building", "Fruit of the Tree of Knowledge", "World", FALSE, TRUE, TRUE
     }
 
 [effect_adamic_free_upkeep_shield]
 type    = "Unit_Upkeep_Free_Per_City"
 value   = 99
 reqs    =
-    { "type", "name", "range", "present", "survives"
-      "Gov", "Adamic", "Player", TRUE, FALSE
-      "OutputType", "Shield", "Local", TRUE, FALSE
-      "Building", "Fruit of the Tree of Knowledge", "World", FALSE, TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Gov", "Adamic", "Player", TRUE, FALSE, FALSE
+      "OutputType", "Shield", "Local", TRUE, FALSE, FALSE
+      "Building", "Fruit of the Tree of Knowledge", "World", FALSE, TRUE, TRUE
     }
 
 ;------------------------------------------------------------------------

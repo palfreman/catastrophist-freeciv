@@ -120,8 +120,8 @@ _("\
 [government_adamic]
 
 name        = _("Adamic")
-reqs = { "type", "name", "range", "present", "survives"
-         "Building", "Fruit of the Tree of Knowledge", "World", FALSE, FALSE
+reqs = { "type", "name", "range", "present", "survives", "quiet"
+         "Building", "Fruit of the Tree of Knowledge", "World", FALSE, FALSE, TRUE
        }
 graphic     = "gov.despotism"
 graphic_alt = "-"
@@ -149,8 +149,8 @@ This is the government of the Garden, before the Fall. There is no money,\
 [government_tribal]
 
 name        = _("Tribal")
-reqs = { "type", "name", "range", "present", "survives"
-         "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
+reqs = { "type", "name", "range", "present", "survives", "quiet"
+         "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
        }
 graphic     = "gov.tribal"
 graphic_alt = "s.tax_luxury"
@@ -193,9 +193,9 @@ _("\
 [government_despotism]
 
 name        = _("Despotism")
-reqs = { "type", "name", "range", "present", "survives"
-         "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-         "Tech", "Bronze Working", "Player", TRUE, FALSE
+reqs = { "type", "name", "range", "present", "survives", "quiet"
+         "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+         "Tech", "Bronze Working", "Player", TRUE, FALSE, FALSE
        }
 graphic     = "gov.despotism"
 graphic_alt = "-"

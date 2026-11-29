@@ -87,9 +87,9 @@ building_flags =
 name		= _("Airport")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Radio", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Radio", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.airport"
 graphic_alt     = "-"
@@ -120,11 +120,11 @@ Two cities with Airports can airlift one unit per turn (including\
 name		= _("Aqueduct")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Construction", "Player", TRUE, FALSE
-      "Extra", "River", "Adjacent", FALSE, FALSE
-      "Terrain", "Lake", "Adjacent", FALSE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Construction", "Player", TRUE, FALSE, FALSE
+      "Extra", "River", "Adjacent", FALSE, FALSE, FALSE
+      "Terrain", "Lake", "Adjacent", FALSE, FALSE, FALSE
     }
 graphic         = "b.aqueduct"
 graphic_alt     = "-"
@@ -161,9 +161,9 @@ knowledge of Construction, and it costs more to build and maintain.\
 name		= _("Aqueduct, Lake")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Terrain", "Lake", "Adjacent", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Terrain", "Lake", "Adjacent", TRUE, FALSE, FALSE
     }
 graphic         = "b.aqueduct"
 graphic_alt     = "-"
@@ -200,10 +200,10 @@ are cheap to build and maintain.\
 name		= _("Aqueduct, River")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Extra", "River", "Adjacent", TRUE, FALSE
-      "Terrain", "Lake", "Adjacent", FALSE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Extra", "River", "Adjacent", TRUE, FALSE, FALSE
+      "Terrain", "Lake", "Adjacent", FALSE, FALSE, FALSE
     }
 graphic         = "b.aqueduct"
 graphic_alt     = "-"
@@ -240,10 +240,10 @@ are cheap to build and maintain.\
 name		= _("Bank")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Banking", "Player", TRUE, FALSE
-      "Building", "Marketplace", "City", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Banking", "Player", TRUE, FALSE, FALSE
+      "Building", "Marketplace", "City", TRUE, FALSE, FALSE
     }
 graphic         = "b.bank"
 graphic_alt     = "-"
@@ -267,8 +267,8 @@ With both a Bank and a Marketplace in a city, the total bonus is 100%.\
 name		= _("Barracks")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
     }
 graphic         = "b.barracks_i"
 graphic_alt     = "-"
@@ -300,9 +300,9 @@ Also, damaged land units which stay in town for one full turn\
 name		= _("Barracks II")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Gunpowder", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Gunpowder", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.barracks_ii"
 graphic_alt     = "b.barracks_i"
@@ -333,9 +333,9 @@ Also, damaged land units which stay in town for one full turn\
 name		= _("Barracks III")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Mobile Warfare", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Mobile Warfare", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.barracks_iii"
 graphic_alt     = "b.barracks_i"
@@ -364,10 +364,10 @@ Also, damaged land units which stay in town for one full turn\
 name		= _("Cathedral")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Monotheism", "Player", TRUE, FALSE
-      "Building", "Temple", "City", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Monotheism", "Player", TRUE, FALSE, FALSE
+      "Building", "Temple", "City", TRUE, FALSE, FALSE
     }
 graphic         = "b.cathedral"
 graphic_alt     = "-"
@@ -394,9 +394,9 @@ name		= _("City Walls")
 genus		= "Improvement"
 flags		= "VisibleByOthers"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Masonry", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Masonry", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.city_walls"
 graphic_alt     = "-"
@@ -424,10 +424,10 @@ when a defending unit is defeated by a land unit.\
 name		= _("Coastal Defense")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Navigation", "Player", TRUE, FALSE
-      "TerrainClass", "Oceanic", "Adjacent", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Navigation", "Player", TRUE, FALSE, FALSE
+      "TerrainClass", "Oceanic", "Adjacent", TRUE, FALSE, FALSE
     }
 graphic         = "b.coastal_defense"
 graphic_alt     = "-"
@@ -454,9 +454,9 @@ name            = _("Amphitheater")
 rule_name	= "Colosseum"
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Construction", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Construction", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.colosseum"
 graphic_alt     = "-"
@@ -480,9 +480,9 @@ Entertains the citizens of a city, making 3 unhappy citizens content. \
 name		= _("Courthouse")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Code of Laws", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Code of Laws", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.courthouse"
 graphic_alt     = "-"
@@ -512,9 +512,9 @@ A city with a Courthouse cannot be incited to revolt.\
 name		= _("Factory")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Industrialization", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Industrialization", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.factory"
 graphic_alt     = "-"
@@ -542,9 +542,9 @@ population of the city.\
 name		= _("Granary")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Pottery", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Pottery", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.granary"
 graphic_alt     = "-"
@@ -577,10 +577,10 @@ name            = _("Harbor")
 rule_name       = "Harbour"     ; en_GB spelling used originally
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Seafaring", "Player", TRUE, FALSE
-      "TerrainFlag", "Sea", "Adjacent", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Seafaring", "Player", TRUE, FALSE, FALSE
+      "TerrainFlag", "Sea", "Adjacent", TRUE, FALSE, FALSE
     }
 graphic         = "b.harbor"
 graphic_alt     = "b.harbour"
@@ -604,11 +604,11 @@ to build this improvement.\
 name		= _("Hydro Plant")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Electronics", "Player", TRUE, FALSE
-      "Building", "Factory", "City", TRUE, FALSE
-      "Extra", "River", "Adjacent", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Electronics", "Player", TRUE, FALSE, FALSE
+      "Building", "Factory", "City", TRUE, FALSE, FALSE
+      "Extra", "River", "Adjacent", TRUE, FALSE, FALSE
     }
 graphic         = "b.hydro_plant"
 graphic_alt     = "-"
@@ -650,9 +650,9 @@ Solar Plant can take effect at any one time.\
 name		= _("Library")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Writing", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Writing", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.library"
 graphic_alt     = "-"
@@ -676,9 +676,9 @@ Great Library has been built by any player.\
 name		= _("Marketplace")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Currency", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Currency", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.marketplace"
 graphic_alt     = "-"
@@ -701,9 +701,9 @@ Increases the luxury and tax output in a city by 50%.\
 name		= _("Mass Transit")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Mass Production", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Mass Production", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.mass_transit"
 graphic_alt     = "-"
@@ -727,10 +727,10 @@ two other buildings.\
 name		= _("Mfg. Plant")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Plastics", "Player", TRUE, FALSE
-      "Building", "Factory", "City", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Plastics", "Player", TRUE, FALSE, FALSE
+      "Building", "Factory", "City", TRUE, FALSE, FALSE
     }
 graphic         = "b.mfg_plant"
 graphic_alt     = "-"
@@ -766,10 +766,10 @@ accident, which can lead to pollution and reduce the city's population.\
 name		= _("Nuclear Plant")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Nuclear Power", "Player", TRUE, FALSE
-      "Building", "Factory", "City", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Nuclear Power", "Player", TRUE, FALSE, FALSE
+      "Building", "Factory", "City", TRUE, FALSE, FALSE
     }
 graphic         = "b.nuclear_plant"
 graphic_alt     = "-"
@@ -811,10 +811,10 @@ Solar Plant can take effect at any one time.\
 name		= _("Offshore Platform")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Miniaturization", "Player", TRUE, FALSE
-      "TerrainClass", "Oceanic", "Adjacent", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Miniaturization", "Player", TRUE, FALSE, FALSE
+      "TerrainClass", "Oceanic", "Adjacent", TRUE, FALSE, FALSE
     }
 graphic         = "b.offshore_platform"
 graphic_alt     = "-"
@@ -842,8 +842,8 @@ name		= _("Palace")
 genus		= "SmallWonder"
 flags		= "SaveSmallWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
     }
 graphic         = "b.palace"
 graphic_alt     = "-"
@@ -890,9 +890,9 @@ gold bonus, and under Monarchy a +50% gold bonus.\
 name		= _("Ecclesiastical Palace")
 genus		= "SmallWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Theology", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Theology", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.ecclesiastical_palace"
 graphic_alt     = "b.palace"
@@ -930,9 +930,9 @@ gold bonus, and under Monarchy a +50% gold bonus.\
 name		= _("Police Station")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Communism", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Communism", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.police_station"
 graphic_alt     = "-"
@@ -956,10 +956,10 @@ provided they are not unhappy about aggression.\
 name		= _("Port Facility")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Amphibious Warfare", "Player", TRUE, FALSE
-      "TerrainClass", "Oceanic", "Adjacent", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Amphibious Warfare", "Player", TRUE, FALSE, FALSE
+      "TerrainClass", "Oceanic", "Adjacent", TRUE, FALSE, FALSE
     }
 graphic         = "b.port_facility"
 graphic_alt     = "-"
@@ -985,10 +985,10 @@ Allows a city to build veteran sea units. Also, damaged sea units\
 name		= _("Power Plant")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Refining", "Player", TRUE, FALSE
-      "Building", "Factory", "City", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Refining", "Player", TRUE, FALSE, FALSE
+      "Building", "Factory", "City", TRUE, FALSE, FALSE
     }
 graphic         = "b.power_plant"
 graphic_alt     = "-"
@@ -1021,9 +1021,9 @@ Solar Plant can take effect at any one time.\
 name		= _("Recycling Center")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Recycling", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Recycling", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.recycling_center"
 graphic_alt     = "-"
@@ -1049,10 +1049,10 @@ generated by shield production in a city by 50%, or by an additional \
 name		= _("Research Lab")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Computers", "Player", TRUE, FALSE
-      "Building", "University", "City", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Computers", "Player", TRUE, FALSE, FALSE
+      "Building", "University", "City", TRUE, FALSE, FALSE
     }
 graphic         = "b.research_lab"
 graphic_alt     = "-"
@@ -1083,9 +1083,9 @@ all been built.\
 name		= _("SAM Battery")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Rocketry", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Rocketry", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.sam_battery"
 graphic_alt     = "-"
@@ -1108,9 +1108,9 @@ when defending against aircraft (including helicopters).\
 name		= _("SDI Defense")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Laser", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Laser", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.sdi_defense"
 graphic_alt     = "-"
@@ -1137,10 +1137,10 @@ defending against conventional missiles.\
 name		= _("Sewer System")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Sanitation", "Player", TRUE, FALSE
-      "MinSize", "9", "City", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Sanitation", "Player", TRUE, FALSE, FALSE
+      "MinSize", "9", "City", TRUE, FALSE, FALSE
     }
 graphic         = "b.sewer_system"
 graphic_alt     = "-"
@@ -1164,10 +1164,10 @@ and further reduces the chance of a plague (by 30% of the base chance).\
 name		= _("Solar Plant")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Environmentalism", "Player", TRUE, FALSE
-      "Building", "Factory", "City", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Environmentalism", "Player", TRUE, FALSE, FALSE
+      "Building", "Factory", "City", TRUE, FALSE, FALSE
     }
 graphic         = "b.solar_plant"
 graphic_alt     = "-"
@@ -1206,13 +1206,13 @@ Solar Plant can take effect at any one time.\
 name		= _("Space Component")
 genus		= "Special"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Superconductors", "Player", TRUE, FALSE
-      "Building", "Factory", "City", TRUE, FALSE
-      "Building", "Library", "City", TRUE, FALSE
-      "Building", "University", "City", TRUE, FALSE
-      "Building", "Research Lab", "City", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Superconductors", "Player", TRUE, FALSE, FALSE
+      "Building", "Factory", "City", TRUE, FALSE, FALSE
+      "Building", "Library", "City", TRUE, FALSE, FALSE
+      "Building", "University", "City", TRUE, FALSE, FALSE
+      "Building", "Research Lab", "City", TRUE, FALSE, FALSE
     }
 graphic         = "b.space_component"
 graphic_alt     = "-"
@@ -1239,13 +1239,13 @@ Before you can build any spaceship parts, the Apollo Program wonder\
 name		= _("Space Module")
 genus		= "Special"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Environmentalism", "Player", TRUE, FALSE
-      "Building", "Factory", "City", TRUE, FALSE
-      "Building", "Library", "City", TRUE, FALSE
-      "Building", "University", "City", TRUE, FALSE
-      "Building", "Research Lab", "City", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Environmentalism", "Player", TRUE, FALSE, FALSE
+      "Building", "Factory", "City", TRUE, FALSE, FALSE
+      "Building", "Library", "City", TRUE, FALSE, FALSE
+      "Building", "University", "City", TRUE, FALSE, FALSE
+      "Building", "Research Lab", "City", TRUE, FALSE, FALSE
     }
 graphic         = "b.space_modules"
 graphic_alt     = "-"
@@ -1281,13 +1281,13 @@ Before you can build any spaceship parts, the Apollo Program wonder\
 name		= _("Space Structural")
 genus		= "Special"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Space Flight", "Player", TRUE, FALSE
-      "Building", "Factory", "City", TRUE, FALSE
-      "Building", "Library", "City", TRUE, FALSE
-      "Building", "University", "City", TRUE, FALSE
-      "Building", "Research Lab", "City", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Space Flight", "Player", TRUE, FALSE, FALSE
+      "Building", "Factory", "City", TRUE, FALSE, FALSE
+      "Building", "Library", "City", TRUE, FALSE, FALSE
+      "Building", "University", "City", TRUE, FALSE, FALSE
+      "Building", "Research Lab", "City", TRUE, FALSE, FALSE
     }
 graphic         = "b.space_structural"
 graphic_alt     = "-"
@@ -1314,10 +1314,10 @@ Before you can build any spaceship parts, the Apollo Program wonder\
 name		= _("Stock Exchange")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Economics", "Player", TRUE, FALSE
-      "Building", "Bank", "City", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Economics", "Player", TRUE, FALSE, FALSE
+      "Building", "Bank", "City", TRUE, FALSE, FALSE
     }
 graphic         = "b.stock_exchange"
 graphic_alt     = "-"
@@ -1343,9 +1343,9 @@ adding Super Highways yields a total of 200%.\
 name		= _("Super Highways")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Automobile", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Automobile", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.super_highways"
 graphic_alt     = "-"
@@ -1378,9 +1378,9 @@ Super Highways also increase the pollution caused by the population\
 name		= _("Supermarket")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Refrigeration", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Refrigeration", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.supermarket"
 graphic_alt     = "-"
@@ -1405,9 +1405,9 @@ Increases the food resources by 50% on each farmland tile which\
 name		= _("Temple")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Ceremonial Burial", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Ceremonial Burial", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.temple"
 graphic_alt     = "-"
@@ -1432,10 +1432,10 @@ Communism). Does not affect citizens made unhappy by aggression.\
 name		= _("University")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "University", "Player", TRUE, FALSE
-      "Building", "Library", "City", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "University", "Player", TRUE, FALSE, FALSE
+      "Building", "Library", "City", TRUE, FALSE, FALSE
     }
 graphic         = "b.university"
 graphic_alt     = "-"
@@ -1465,9 +1465,9 @@ Isaac Newton's College have both been built.\
 name		= _("Apollo Program")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Space Flight", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Space Flight", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.apollo_program"
 graphic_alt     = "-"
@@ -1498,10 +1498,10 @@ owner of the United Nations or the Eiffel Tower.\
 name		= _("A.Smith's Trading Co.")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Economics", "Player", TRUE, FALSE
-      "Building", "Stock Exchange", "City", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Economics", "Player", TRUE, FALSE, FALSE
+      "Building", "Stock Exchange", "City", TRUE, FALSE, FALSE
     }
 graphic         = "b.asmiths_trading_co"
 graphic_alt     = "-"
@@ -1529,9 +1529,9 @@ increases to 3 permanently for every nation.\
 name		= _("Colossus")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Bronze Working", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Bronze Working", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.colossus"
 graphic_alt     = "-"
@@ -1555,9 +1555,9 @@ Each tile around the city where this wonder is built that is already\
 name		= _("Copernicus' Observatory")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Astronomy", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Astronomy", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.copernicus_observatory"
 graphic_alt     = "-"
@@ -1581,9 +1581,9 @@ one extra research point.\
 name		= _("Cure For Cancer")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Genetic Engineering", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Genetic Engineering", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.cure_for_cancer"
 graphic_alt     = "-"
@@ -1610,9 +1610,9 @@ Sewer System will be entirely free of plague.\
 name		= _("Darwin's Voyage")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Steam Engine", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Steam Engine", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.darwins_voyage"
 graphic_alt     = "-"
@@ -1639,9 +1639,9 @@ increases to 3 permanently for every nation.\
 name		= _("Eiffel Tower")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Railroad", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Railroad", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.eiffel_tower"
 graphic_alt     = "-"
@@ -1666,10 +1666,10 @@ pollution associated with a single building in each of your cities.\
 name		= _("Great Library")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Literacy", "Player", TRUE, FALSE
-      "Building", "Library", "City", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Literacy", "Player", TRUE, FALSE, FALSE
+      "Building", "Library", "City", TRUE, FALSE, FALSE
     }
 graphic         = "b.great_library"
 graphic_alt     = "-"
@@ -1695,9 +1695,9 @@ for every player.\
 name		= _("Great Wall")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Construction", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Construction", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.great_wall"
 graphic_alt     = "-"
@@ -1724,9 +1724,9 @@ when a defending unit is defeated by a land unit.\
 name		= _("Hanging Gardens")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Pottery", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Pottery", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.hanging_gardens"
 graphic_alt     = "-"
@@ -1752,11 +1752,11 @@ also makes two content citizens happy in the city where it is located \
 name		= _("Hoover Dam")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Electronics", "Player", TRUE, FALSE
-      "Extra", "River", "Adjacent", TRUE, FALSE
-      "Building", "Factory", "City", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Electronics", "Player", TRUE, FALSE, FALSE
+      "Extra", "River", "Adjacent", TRUE, FALSE, FALSE
+      "Building", "Factory", "City", TRUE, FALSE, FALSE
     }
 graphic         = "b.hoover_dam"
 graphic_alt     = "-"
@@ -1781,10 +1781,10 @@ with Hydro Plants, making them equivalent to Solar Plants.\
 name		= _("Isaac Newton's College")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Theory of Gravity", "Player", TRUE, FALSE
-      "Building", "University", "City", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Theory of Gravity", "Player", TRUE, FALSE, FALSE
+      "Building", "University", "City", TRUE, FALSE, FALSE
     }
 graphic         = "b.isaac_newtons_college"
 graphic_alt     = "-"
@@ -1810,9 +1810,9 @@ Universities for every player.\
 name		= _("J.S. Bach's Cathedral")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Theology", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Theology", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.js_bachs_cathedral"
 graphic_alt     = "-"
@@ -1835,9 +1835,9 @@ it (2 extra luxury points per city).\
 name		= _("King Richard's Crusade")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Chivalry", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Chivalry", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.king_richards_crusade"
 graphic_alt     = "-"
@@ -1865,9 +1865,9 @@ towards upkeep every turn.\
 name		= _("Leonardo's Workshop")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Invention", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Invention", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.leonardos_workshop"
 graphic_alt     = "-"
@@ -1890,10 +1890,10 @@ Upgrades one obsolete unit per game turn.\
 name		= _("Lighthouse")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Map Making", "Player", TRUE, FALSE
-      "TerrainFlag", "Sea", "Adjacent", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Map Making", "Player", TRUE, FALSE, FALSE
+      "TerrainFlag", "Sea", "Adjacent", TRUE, FALSE, FALSE
     }
 graphic         = "b.lighthouse"
 graphic_alt     = "-"
@@ -1918,10 +1918,10 @@ your cities).\
 name		= _("Magellan's Expedition")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Magnetism", "Player", TRUE, FALSE
-      "TerrainFlag", "Sea", "Adjacent", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Magnetism", "Player", TRUE, FALSE, FALSE
+      "TerrainFlag", "Sea", "Adjacent", TRUE, FALSE, FALSE
     }
 graphic         = "b.magellans_expedition"
 graphic_alt     = "-"
@@ -1946,9 +1946,9 @@ Gives all your sea units 1 additional movement point. The chance\
 name		= _("Manhattan Project")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Nuclear Fission", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Nuclear Fission", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.manhattan_project"
 graphic_alt     = "-"
@@ -1969,9 +1969,9 @@ sound_alt2      = "-"
 name		= _("Marco Polo's Embassy")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Trade", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Trade", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.marco_polos_embassy"
 graphic_alt     = "-"
@@ -1997,10 +1997,10 @@ reducing the cost of technologies that other players already know.\
 name		= _("Michelangelo's Chapel")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Monotheism", "Player", TRUE, FALSE
-      "Building", "Cathedral", "City", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Monotheism", "Player", TRUE, FALSE, FALSE
+      "Building", "Cathedral", "City", TRUE, FALSE, FALSE
     }
 graphic         = "b.michelangelos_chapel"
 graphic_alt     = "-"
@@ -2024,9 +2024,9 @@ not affect citizens made unhappy by aggression.\
 name		= _("Mausoleum of Mausolos")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Ceremonial Burial", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Ceremonial Burial", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.mausoleum"
 graphic_alt     = "b.oracle"
@@ -2051,9 +2051,9 @@ aggression. Also, none of the owner's cities can be incited to revolt.\
 name		= _("Statue of Zeus")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Polytheism", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Polytheism", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.statue_of_zeus"
 graphic_alt     = "b.oracle"
@@ -2080,10 +2080,10 @@ Each city also avoids one shield of upkeep for units.\
 name		= _("Temple of Artemis")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Mysticism", "Player", TRUE, FALSE
-      "Building", "Temple", "City", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Mysticism", "Player", TRUE, FALSE, FALSE
+      "Building", "Temple", "City", TRUE, FALSE, FALSE
     }
 graphic         = "b.temple_of_artemis"
 graphic_alt     = "b.oracle"
@@ -2107,9 +2107,9 @@ a Temple. Does not affect citizens made unhappy by aggression.\
 name		= _("Pyramids")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Masonry", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Masonry", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.pyramids"
 graphic_alt     = "-"
@@ -2136,10 +2136,10 @@ as if all your cities were always celebrating.\
 name		= _("Internet")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Computers", "Player", TRUE, FALSE
-      "Building", "Research Lab", "City", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Computers", "Player", TRUE, FALSE, FALSE
+      "Building", "Research Lab", "City", TRUE, FALSE, FALSE
     }
 graphic		= "b.internet"
 graphic_alt	= "b.seti_program"
@@ -2167,9 +2167,9 @@ name		= _("Shakespeare's Theater")
 rule_name	= "Shakespeare's Theatre"  ; en_GB spelling used originally
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Sanitation", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Sanitation", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.shakespeares_theatre"
 graphic_alt     = "-"
@@ -2195,9 +2195,9 @@ output increases to 3 permanently for every nation.\
 name		= _("Statue of Liberty")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Democracy", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Democracy", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.statue_of_liberty"
 graphic_alt     = "-"
@@ -2223,9 +2223,9 @@ government or by the United Nations.\
 name		= _("Sun Tzu's War Academy")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Feudalism", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Feudalism", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.sun_tzus_war_academy"
 graphic_alt     = "-"
@@ -2250,9 +2250,9 @@ are created as Hardened).\
 name		= _("United Nations")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Communism", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Communism", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.united_nations"
 graphic_alt     = "-"
@@ -2283,9 +2283,9 @@ Republic and Democracy).\
 name		= _("Women's Suffrage")
 genus		= "GreatWonder"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Conscription", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Conscription", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.womens_suffrage"
 graphic_alt     = "-"
@@ -2311,8 +2311,8 @@ name		= _("Coinage")
 genus		= "Convert"
 flags		= "Gold"
 reqs	=
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
 
     }
 graphic         = "b.capitalization"

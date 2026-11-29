@@ -581,9 +581,9 @@ size 4, or cities with a Granary of at most size 6.\
 name          = _("Migrants")
 class         = "Small Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Pottery", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Pottery", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.migrants"
@@ -630,8 +630,8 @@ name          = _("Slaves")
 rule_name     = "Workers"
 class         = "Small Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
     }
 obsolete_by   = "Engineers"
 graphic       = "u.worker"
@@ -673,9 +673,9 @@ Terrain and Terrain Alterations for the effects of their actions.\
 name          = _("Engineers")
 class         = "Small Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Explosives", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Explosives", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.engineers"
@@ -725,8 +725,8 @@ for more details.\
 name          = _("Warriors")
 class         = "Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
     }
 obsolete_by   = "Musketeers"
 graphic       = "u.warriors"
@@ -761,9 +761,9 @@ This unit may be built from the start of the game. It is the\
 name          = _("Phalanx")
 class         = "Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Bronze Working", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Bronze Working", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Pikemen"
 graphic       = "u.phalanx"
@@ -797,9 +797,9 @@ The Phalanx is armored infantry, suitable for defending your cities.\
 name          = _("Archers")
 class         = "Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Warrior Code", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Warrior Code", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Musketeers"
 graphic       = "u.archers"
@@ -834,9 +834,9 @@ Archers fight with bows and arrows and have a good offensive\
 name          = _("Legion")
 class         = "Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Iron Working", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Iron Working", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Musketeers"
 graphic       = "u.legion"
@@ -871,9 +871,9 @@ Legions are heavily armed and well disciplined infantry\
 name          = _("Pikemen")
 class         = "Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Feudalism", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Feudalism", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Musketeers"
 graphic       = "u.pikemen"
@@ -908,9 +908,9 @@ Equipped with long pikes, Pikemen replaces Phalanx\
 name          = _("Musketeers")
 class         = "Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Gunpowder", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Gunpowder", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Riflemen"
 graphic       = "u.musketeers"
@@ -947,9 +947,9 @@ Musketeers are infantry equipped with early\
 name          = _("Riflemen")
 class         = "Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Conscription", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Conscription", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Marines"
 graphic       = "u.riflemen"
@@ -984,9 +984,9 @@ Riflemen are World War-era infantry, very good\
 name          = _("Alpine Troops")
 class         = "Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Tactics", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Tactics", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.alpine_troops"
@@ -1023,9 +1023,9 @@ Alpine Troops are highly mobile units as well as\
 name          = _("Partisan")
 class         = "Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Guerilla Warfare", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Guerilla Warfare", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.partisan"
@@ -1070,10 +1070,10 @@ A number of Partisans are granted free when an enemy conquers your\
 name          = _("Fanatics")
 class         = "Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Guerilla Warfare", "Player", TRUE, FALSE
-      "Gov", "Fundamentalism", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Guerilla Warfare", "Player", TRUE, FALSE, FALSE
+      "Gov", "Fundamentalism", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.fanatics"
@@ -1113,9 +1113,9 @@ Fundamentalist nations can maintain Fanatic units without\
 name          = _("Marines")
 class         = "Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Amphibious Warfare", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Amphibious Warfare", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.marines"
@@ -1151,9 +1151,9 @@ Marines are infantry who are experts at marine warfare.\
 name          = _("Paratroopers")
 class         = "Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Combined Arms", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Combined Arms", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.paratroopers"
@@ -1195,9 +1195,9 @@ paratroopers_range = 10
 name          = _("Mech. Inf.")
 class         = "Big Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Labor Union", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Labor Union", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.mech_inf"
@@ -1235,9 +1235,9 @@ of the technology tree.\
 name          = _("Horsemen")
 class         = "Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Horseback Riding", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Horseback Riding", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Knights"
 graphic       = "u.horsemen"
@@ -1273,9 +1273,9 @@ Horsemen are mounted warriors and an early\
 name          = _("Chariot")
 class         = "Big Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "The Wheel", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "The Wheel", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Dragoons"
 graphic       = "u.chariot"
@@ -1314,9 +1314,9 @@ without roads, and they cannot be transported by sea using early ships \
 name          = _("Elephants")
 class         = "Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Polytheism", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Polytheism", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Dragoons"
 graphic       = "u.elephants"
@@ -1351,9 +1351,9 @@ Elephants are towering animals trained for war that are often used as\
 name          = _("Crusaders")
 class         = "Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Monotheism", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Monotheism", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Dragoons"
 graphic       = "u.crusaders"
@@ -1388,9 +1388,9 @@ Crusaders are highly disciplined mounted\
 name          = _("Knights")
 class         = "Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Chivalry", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Chivalry", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Dragoons"
 graphic       = "u.knights"
@@ -1425,9 +1425,9 @@ Knights are mounted and heavily armored warriors.\
 name          = _("Dragoons")
 class         = "Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Leadership", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Leadership", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Cavalry"
 graphic       = "u.dragoons"
@@ -1461,9 +1461,9 @@ Dragoons are mounted warriors carrying early firearms.\
 name          = _("Cavalry")
 class         = "Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Tactics", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Tactics", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Armor"
 graphic       = "u.cavalry"
@@ -1497,9 +1497,9 @@ Cavalry are mounted and highly trained soldiers.\
 name          = _("Armor")
 class         = "Big Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Mobile Warfare", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Mobile Warfare", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.armor"
@@ -1537,9 +1537,9 @@ defense.\
 name          = _("Catapult")
 class         = "Big Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Mathematics", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Mathematics", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Cannon"
 graphic       = "u.catapult"
@@ -1580,9 +1580,9 @@ jungles), are difficult to defend, and are too big for early ships \
 name          = _("Cannon")
 class         = "Big Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Metallurgy", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Metallurgy", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Artillery"
 graphic       = "u.cannon"
@@ -1619,9 +1619,9 @@ effective, and have limited mobility.\
 name          = _("Artillery")
 class         = "Big Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Machine Tools", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Machine Tools", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Howitzer"
 graphic       = "u.artillery"
@@ -1657,9 +1657,9 @@ to be effective, and has limited mobility.\
 name          = _("Howitzer")
 class         = "Big Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Robotics", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Robotics", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.howitzer"
@@ -1695,9 +1695,9 @@ of their predecessors.\
 name          = _("Fighter")
 class         = "Air"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Flight", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Flight", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Stealth Fighter"
 graphic       = "u.fighter"
@@ -1738,9 +1738,9 @@ turn not spent in a city, airstrip, or airbase, or on a Carrier.\
 name          = _("Bomber")
 class         = "Air"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Advanced Flight", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Advanced Flight", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Stealth Bomber"
 graphic       = "u.bomber"
@@ -1786,9 +1786,9 @@ bombard_rate = 3
 name          = _("Helicopter")
 class         = "Helicopter"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Combined Arms", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Combined Arms", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.helicopter"
@@ -1836,9 +1836,9 @@ bombard_rate = 2
 name          = _("Stealth Fighter")
 class         = "Air"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Stealth", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Stealth", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.stealth_fighter"
@@ -1875,9 +1875,9 @@ An improved Fighter, with improved attack and a higher movement\
 name          = _("Stealth Bomber")
 class         = "Air"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Stealth", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Stealth", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.stealth_bomber"
@@ -1915,9 +1915,9 @@ bombard_rate = 4
 name          = _("Trireme")
 class         = "Trireme"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Map Making", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Map Making", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Transport"
 graphic       = "u.trireme"
@@ -1957,9 +1957,9 @@ The Trireme is your first boat unit. It can act\
 name          = _("Caravel")
 class         = "Sea"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Magnetism", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Magnetism", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Galleon"
 graphic       = "u.caravel"
@@ -1996,9 +1996,9 @@ The Caravel is a sailing ship that can enter\
 name          = _("Galleon")
 class         = "Sea"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Navigation", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Navigation", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Transport"
 graphic       = "u.galleon"
@@ -2035,9 +2035,9 @@ The Galleon is a big transport ship, the first which can\
 name          = _("Frigate")
 class         = "Sea"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Navigation", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Navigation", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Ironclad"
 graphic       = "u.frigate"
@@ -2072,9 +2072,9 @@ The Frigate is a specialized ship with a strong offensive value,\
 name          = _("Ironclad")
 class         = "Sea"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Steam Engine", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Steam Engine", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Destroyer"
 graphic       = "u.ironclad"
@@ -2109,9 +2109,9 @@ The Ironclad is an armored ship,\
 name          = _("Destroyer")
 class         = "Sea"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Engineering", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Engineering", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.destroyer"
@@ -2153,9 +2153,9 @@ TIP:  A very fast unit, which is very useful for hunting down enemy\
 name          = _("Cruiser")
 class         = "Sea"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Steel", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Steel", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "AEGIS Cruiser"
 graphic       = "u.cruiser"
@@ -2189,9 +2189,9 @@ The Cruiser is a strong offensive boat unit.\
 name          = _("AEGIS Cruiser")
 class         = "Sea"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Rocketry", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Rocketry", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.aegis_cruiser"
@@ -2230,9 +2230,9 @@ The AEGIS Cruiser is equipped with an advanced\
 name          = _("Battleship")
 class         = "Sea"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Mass Production", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Mass Production", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.battleship"
@@ -2267,9 +2267,9 @@ The Battleship is the supreme naval unit with\
 name          = _("Submarine")
 class         = "Sea"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Combustion", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Combustion", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.submarine"
@@ -2308,9 +2308,9 @@ Traveling under the surface of the ocean, Submarines have\
 name          = _("Carrier")
 class         = "Sea"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Advanced Flight", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Advanced Flight", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.carrier"
@@ -2353,9 +2353,9 @@ TIP:  Guard Carriers with a handful of fast-moving ships and a\
 name          = _("Transport")
 class         = "Sea"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Engineering", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Engineering", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.transport"
@@ -2403,9 +2403,9 @@ tiles (for use by Offshore Platforms).\
 name          = _("Cruise Missile")
 class         = "Missile"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Rocketry", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Rocketry", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.cruise_missile"
@@ -2445,9 +2445,9 @@ TIP:  A handful of these can successfully keep the waters around\
 name          = _("Nuclear")
 class         = "Missile"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Nuclear Fission", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Nuclear Fission", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.nuclear"
@@ -2508,9 +2508,9 @@ TIP:  You may be involved in a situation where you've invaded an\
 name          = _("Diplomat")
 class         = "Small Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Alphabet", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Alphabet", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Spy"
 graphic       = "u.diplomat"
@@ -2638,9 +2638,9 @@ points.\
 name          = _("Spy")
 class         = "Small Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Espionage", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Espionage", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.spy"
@@ -2714,9 +2714,9 @@ Spies built under Communist or Federation governments will start\
 name          = _("Caravan")
 class         = "Merchant"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Trade", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Trade", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Freight"
 graphic       = "u.caravan"
@@ -2768,9 +2768,9 @@ TIP:  You can stockpile a stack of Caravans in advance and bring\
 name          = _("Freight")
 class         = "Merchant"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "The Corporation", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "The Corporation", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.freight"
@@ -2806,9 +2806,9 @@ The Freight unit replaces the Caravan, and moves at twice the speed.\
 name          = _("Explorer")
 class         = "Small Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Seafaring", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Seafaring", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.explorer"
@@ -2857,8 +2857,8 @@ Explorers can also perform some actions in another player's city:\
 name          = _("?unit:Leader")
 class         = "Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
     }
 obsolete_by   = "None"
 graphic       = "u.leader"
@@ -2902,8 +2902,8 @@ Won't unleash barbarians from huts.\
 name          = _("Barbarian Leader")
 class         = "Land"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
     }
 obsolete_by   = "None"
 graphic       = "u.barbarian_leader"
@@ -2950,9 +2950,9 @@ When a Barbarian Leader is killed on a tile without any defending units,\
 name          = _("AWACS")
 class         = "Air"
 reqs          =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE
-      "Tech", "Advanced Flight", "Player", TRUE, FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Advanced Flight", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "None"
 graphic       = "u.awacs"

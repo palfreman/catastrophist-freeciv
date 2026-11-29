@@ -1636,13 +1636,13 @@ rmact_gfx      = "None"
 rmact_gfx_alt  = "-"
 rmact_gfx_alt2 = "-"
 reqs           =
-    { "type",         "name",         "range",  "present", "quiet", "survives"
-      "Tech",         "Woodworking",  "Player", TRUE,      FALSE,   FALSE
-      "Building",     "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
-      "TerrainClass", "Land",         "Tile",   TRUE,      FALSE,   FALSE
-      "UnitTypeFlag", "ArkBuilder",   "Local",  TRUE,      FALSE,   FALSE
-      "UnitTypeFlag", "Male",         "Tile",   TRUE,      FALSE,   FALSE
-      "CityTile",     "Center",       "Tile",   FALSE,     TRUE,    FALSE
+    { "type", "name", "range", "present", "quiet", "survives"
+      "Tech", "Woodworking", "Player", TRUE, FALSE, FALSE
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "TerrainClass", "Land", "Tile", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "ArkBuilder", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Male", "Tile", TRUE, FALSE, FALSE
+      "CityTile", "Center", "Tile", FALSE, TRUE, FALSE
     }
 build_time     = 0
 build_time_factor = 4
@@ -1812,11 +1812,11 @@ rmact_gfx      = "None"
 rmact_gfx_alt  = "-"
 rmact_gfx_alt2 = "-"
 reqs           =
-    { "type",         "name",    "range", "present", "quiet", "survives"
-      "Building",     "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
-      "UnitTypeFlag", "Workers", "Local", TRUE,      FALSE, FALSE
-      "UnitClass",    "Sea",     "Local", FALSE,     TRUE, FALSE
-      "TerrainClass", "Land",    "Tile",  TRUE,      FALSE, FALSE
+    { "type", "name", "range", "present", "quiet", "survives"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
+      "UnitClass", "Sea", "Local", FALSE, TRUE, FALSE
+      "TerrainClass", "Land", "Tile", TRUE, FALSE, FALSE
     }
 build_time     = 0
 removal_time   = 0
