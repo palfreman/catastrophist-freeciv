@@ -1375,7 +1375,7 @@ helptext       = _("\
 Oil platforms allow cities with Offshore Platforms to get an extra \
 production point from Deep Ocean tiles.\
 "), _("\
-Oil platforms can be built by Workers and similar units on board ships, \
+Oil platforms can be built by Slaves and similar units on board ships, \
 or directly by Transport units.\
 ")
 
@@ -1404,7 +1404,7 @@ population, or when a Mfg. Plant suffers an industrial accident. \
 It halves all output from its tile, and contributes to the risk of \
 global warming.\
 "), _("\
-The pollution can only be cleared by dispatching Workers, Migrants, \
+The pollution can only be cleared by dispatching Slaves, Migrants, \
 Settlers, Engineers, or a Transport with the \"clean pollution\" order.\
 "), _("\
 Pollution from production is likely to start becoming important as \
@@ -1538,7 +1538,7 @@ Every tile with nuclear fallout also increases the risk of global \
 nuclear winter. If nuclear winter occurs, land across the globe \
 changes into desert, tundra, and ice, and lakes and oceans freeze.\
 "), _("\
-Settlers, Workers, Migrants, Engineers, and Transport units can all \
+Settlers, Slaves, Migrants, Engineers, and Transport units can all \
 clean up nuclear fallout.\
 ")
 

@@ -93,7 +93,7 @@ CORE CHANGES:
   pay shields as upkeep, and others pay coins (similar to civ3), but not
   both.
 
-- Most units also require upkeep in Food, except for Workers/Engineers,
+- Most units also require upkeep in Food, except for Slaves/Engineers,
   Diplomat/Spy, Caravan/Freight, Explorer/AWACS, and Cruise
   Missile/Nuclear.
 
@@ -275,7 +275,7 @@ TERRAIN:
   order to take advantage of the production bonus from Offshore Platforms.
 
 - Pollution may appear in Ocean tiles, and Transports can clean it
-  without the need of Workers/Engineers. Oceans, Jungles and Forests are
+  without the need of Slaves/Engineers. Oceans, Jungles and Forests are
   less affected by global warming.
 
 - Cities on rivers always get roads, even before Bridge Building is
@@ -647,7 +647,7 @@ UNITS:
 
 Settlers:  pop 2, cost 30, upkeep 0, food 1
 Migrants:  pop 1, cost 10, upkeep 0, food 1
-Workers:   pop 0, cost 20, upkeep 1, food 0
+Slaves:   pop 0, cost 20, upkeep 1, food 0
 
 - Non-military units now belongs to a new unit class ("Small Land")
   that can not pillage, nor capture cities, and does not create Zones of

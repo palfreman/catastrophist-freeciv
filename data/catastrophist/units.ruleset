@@ -570,7 +570,7 @@ helptext      = _("\
 Settlers are one of the key units in the game, as they are your main \
 means of founding new cities.\
 "), _("\
-Settlers can also perform the same terrain alterations as Workers.\
+Settlers can also perform the same terrain alterations as Slaves.\
 "), _("\
 TIP: optimal production of Settlers occurs in cities of at most \
 size 4, or cities with a Granary of at most size 6.\
@@ -618,14 +618,15 @@ roles         = "Settlers"
 helptext      = _("\
 Migrants can be used to transfer population to other cities, but \
 may not found new cities. They can also perform the same terrain \
-alterations as Workers.\
+alterations as Slaves.\
 "), _("\
-TIP: Migrants can be a good alternative to Workers in overpopulated \
+TIP: Migrants can be a good alternative to Slaves in overpopulated \
 cities, as they benefit from free food upkeep.\
 ")
 
 [unit_worker]
-name          = _("?unit:Workers")
+name          = _("Slaves")
+rule_name     = "Workers"
 class         = "Small Land"
 reqs          =
     { "type", "name", "range", "present", "survives"
@@ -663,7 +664,7 @@ veteran_power_fact = 100
 veteran_move_bonus = 0
 roles         = "Settlers", "WorkerStartUnit"
 helptext      = _("\
-Workers have the ability to improve terrain tiles. See the help on \
+Slaves have the ability to improve terrain tiles. See the help on \
 Terrain and Terrain Alterations for the effects of their actions.\
 ")
 
@@ -706,12 +707,12 @@ veteran_power_fact        = 100, 150, 175, 200
 veteran_move_bonus        = 0, 0, 0, 0
 roles         = "Settlers", "WorkerStartUnit"
 helptext      = _("\
-Engineers are similar to Workers, but they work twice as fast, \
+Engineers are similar to Slaves, but they work twice as fast, \
 move twice as fast, and may gain experience from work enabling \
 them to work even faster.\
 "), _("\
 With knowledge of Fusion Power, Engineers may also perform more \
-radical terrain transformations than Workers, Settlers, or Migrants, \
+radical terrain transformations than Slaves, Settlers, or Migrants, \
 with the \"transform\" order. Examples include conversion of \
 Tundra into Plains, or even Ocean into Swamp in some circumstances \
 (when on board an ocean-going vessel, on a tile surrounded by \
