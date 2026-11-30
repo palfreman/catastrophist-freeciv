@@ -656,8 +656,9 @@ actor_reqs    =
       "MinMoveFrags", "1",          "Local", TRUE
     }
 target_reqs   =
-    { "type",   "name", "range"
-      "BuildingGenus", "GreatWonder", "Local"
+    { "type",   "name", "range", "present", "quiet"
+      "BuildingGenus", "GreatWonder", "Local", TRUE, FALSE
+      "BuildingFlag", "NoHelp", "Local", FALSE, TRUE
     }
 
 [enabler_disband_unit_recover]

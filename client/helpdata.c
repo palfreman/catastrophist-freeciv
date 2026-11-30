@@ -1716,6 +1716,8 @@ char *helptext_building(char *buf, size_t bufsz, struct player *pplayer,
       continue;
     }
 
+    bool shown_reason = FALSE;
+
     /* Must be immune in all cases. */
     action_enabler_list_iterate(action_enablers_for_action(act), enabler) {
       if (requirement_fulfilled_by_improvement(pimprove,
@@ -1736,6 +1738,11 @@ char *helptext_building(char *buf, size_t bufsz, struct player *pplayer,
             continue;
           }
 
+          if (!preq->quiet) {
+            /* A reason the ruleset lets the help mention. */
+            shown_reason = TRUE;
+          }
+
           if (preq->range > vector_max_range) {
             /* Found a larger range. */
             vector_max_range = preq->range;
@@ -1749,7 +1756,7 @@ char *helptext_building(char *buf, size_t bufsz, struct player *pplayer,
       }
     } action_enabler_list_iterate_end;
 
-    if (!vulnerable) {
+    if (!vulnerable && shown_reason) {
       switch (min_range) {
       case REQ_RANGE_LOCAL:
         cat_snprintf(buf, bufsz,
