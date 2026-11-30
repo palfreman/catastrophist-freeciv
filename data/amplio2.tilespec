@@ -164,6 +164,7 @@ files =
   "amplio2/worker_unit.spec",
   "amplio2/extra_units.spec",
   "amplio2/man.spec",
+  "amplio2/giants.spec",
   "amplio2/animals.spec",
   "amplio2/veterancy.spec",
   "misc/buildings-large.spec",
