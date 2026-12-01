@@ -497,7 +497,7 @@ flags         = "Unreachable", "DoesntOccupyTile", "CanPillage",
 name          = _("Man")
 class         = "Land"
 ; reqs          =
-obsolete_by   = "Warriors"
+obsolete_by   = "Phalanx"
 graphic       = "u.man"
 graphic_alt   = "u.warriors"
 sound_move    = "m_warriors"
@@ -526,9 +526,9 @@ A man, who can be built from the beginning of the world. He defends the\
  city against the beasts. A city cannot grow unless at least one man (or\
  any later military unit) is in it.\
 "), _("\
-After the Fall men take up specialised work and are replaced by Warriors:\
- a Man can no longer be built, and one who is upgraded to Warriors takes\
- on the costs of a Warriors.\
+Men need no upkeep. Once Bronze Working is known, men give way to Phalanxes:\
+ a Man can no longer be built, and one who is upgraded to a Phalanx takes\
+ on the costs of a Phalanx.\
 ")
 
 [unit_settlers]
