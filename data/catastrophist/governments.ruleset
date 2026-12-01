@@ -121,7 +121,7 @@ _("\
 
 name        = _("Adamic")
 reqs = { "type", "name", "range", "present", "survives", "quiet"
-         "Building", "Fruit of the Tree of Knowledge", "World", FALSE, FALSE, TRUE
+         "Building", "Fruit of the Tree of Knowledge", "World", FALSE, TRUE, TRUE
        }
 graphic     = "gov.despotism"
 graphic_alt = "-"
