@@ -496,7 +496,10 @@ flags         = "Unreachable", "DoesntOccupyTile", "CanPillage",
 [unit_man]
 name          = _("Man")
 class         = "Land"
-; reqs          =
+reqs          =
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", FALSE, TRUE, TRUE
+    }
 obsolete_by   = "Phalanx"
 graphic       = "u.man"
 graphic_alt   = "u.warriors"
@@ -526,8 +529,9 @@ A man, who can be built from the beginning of the world. He defends the\
  city against the beasts. A city cannot grow unless at least one man (or\
  any later military unit) is in it.\
 "), _("\
-Men need no upkeep. Once Bronze Working is known, men give way to Phalanxes:\
- a Man can no longer be built, and one who is upgraded to a Phalanx takes\
+Men need no upkeep, but after the Fall no more can be built: the soldiers\
+ of the later world are Warriors, who do. Men already living remain. Once\
+ Bronze Working is known a Man can be upgraded to a Phalanx, and then takes\
  on the costs of a Phalanx.\
 ")
 

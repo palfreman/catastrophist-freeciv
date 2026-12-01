@@ -1270,7 +1270,8 @@ signal.connect("turn_begin", "flood_turn")
 -- effect_no_men_no_growth effect). The AI would never think to build one,
 -- so an AI city with no male unit is given one.
 function ai_cities_get_men(turn, year)
-  local man = find.unit_type("Man")
+  -- Men can no longer be built after the Fall; the soldier is then Warriors.
+  local man = find.unit_type(fall_done and "Warriors" or "Man")
   for p in players_iterate() do
     if not p:is_human() and p.nation:rule_name() ~= "Animal Kingdom" then
       for city in p:cities_iterate() do
