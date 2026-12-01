@@ -813,6 +813,38 @@ void api_edit_unit_make_homeless(lua_State *L, Unit *punit)
 }
 
 /**********************************************************************//**
+  Change what a city is producing, to the unit type or building with the
+  given rule name. Returns whether there was such an item.
+**************************************************************************/
+bool api_edit_city_change_production(lua_State *L, City *pcity,
+                                     const char *name)
+{
+  struct universal target;
+  struct unit_type *putype;
+  struct impr_type *pimpr;
+
+  LUASCRIPT_CHECK_STATE(L, FALSE);
+  LUASCRIPT_CHECK_ARG_NIL(L, pcity, 2, City, FALSE);
+  LUASCRIPT_CHECK_ARG_NIL(L, name, 3, string, FALSE);
+
+  putype = unit_type_by_rule_name(name);
+  pimpr = improvement_by_rule_name(name);
+  if (putype != nullptr) {
+    target.kind = VUT_UTYPE;
+    target.value.utype = putype;
+  } else if (pimpr != nullptr) {
+    target.kind = VUT_IMPROVEMENT;
+    target.value.building = pimpr;
+  } else {
+    return FALSE;
+  }
+
+  change_build_target(city_owner(pcity), pcity, &target, E_IMP_AUTO);
+
+  return TRUE;
+}
+
+/**********************************************************************//**
   Does 'dependent' directly require 'tech'?
 **************************************************************************/
 static bool tech_directly_requires(Tech_type_id dependent, Tech_type_id tech)

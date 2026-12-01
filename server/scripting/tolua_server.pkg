@@ -147,6 +147,8 @@ module edit {
     @ flatten_map(lua_State *L, Terrain *pterr);
   void api_edit_unit_make_homeless
     @ unit_make_homeless(lua_State *L, Unit *punit);
+  bool api_edit_city_change_production
+    @ city_change_production(lua_State *L, City *pcity, const char *name);
   int api_edit_lose_tech
     @ lose_tech(lua_State *L, Player *pplayer, Tech_Type *ptech);
   int api_edit_lose_techs

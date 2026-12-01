@@ -3044,6 +3044,22 @@ static bool city_build_unit(struct player *pplayer, struct city *pcity)
                 city_name_get(pcity), utype_rule_name(utype));
     script_server_signal_emit("unit_cant_be_built", utype, pcity,
                               "unavailable");
+
+    if (city_exist(saved_city_id)) {
+      /* Rather than leave the city piling up shields on a unit it can no
+       * longer build, switch it to the best first-build unit it can. */
+      const struct unit_type *repl = best_role_unit(pcity, L_FIRSTBUILD);
+
+      if (repl != nullptr && repl != utype) {
+        struct universal target = {
+          .kind = VUT_UTYPE,
+          .value = {.utype = repl}
+        };
+
+        change_build_target(pplayer, pcity, &target, E_IMP_AUTO);
+      }
+    }
+
     return city_exist(saved_city_id);
   }
 
