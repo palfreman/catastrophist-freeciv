@@ -2370,7 +2370,8 @@ governments become possible. The Adamic government ends for everyone.\
 name		= _("Pack Up")
 genus		= "Improvement"
 reqs	=
-    { "type", "name", "range"
+    { "type", "name", "range", "present", "quiet"
+      "PlayerFlag", "AI", "Player", FALSE, TRUE
     }
 graphic         = "b.coinage"
 graphic_alt     = "-"

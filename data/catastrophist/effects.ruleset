@@ -4769,3 +4769,28 @@ reqs    =
     { "type", "name", "range", "present"
       "UnitTypeFlag", "Male", "Tile", FALSE
     }
+
+;------------------------------------------------------------------------
+; Catastrophist: knowledge after the Fall, and the Adamic alliance
+;------------------------------------------------------------------------
+
+; Once the fruit is eaten, knowledge spreads between peoples: anything known
+; by two other peoples is soon learned (one advance a turn). The beasts learn
+; nothing.
+[effect_tree_spreads_knowledge]
+type    = "Tech_Parasite"
+value   = 2
+reqs    =
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Nation", "Animal Kingdom", "Player", FALSE, FALSE, TRUE
+    }
+
+; Before the Fall the peoples of the Garden cannot break their alliance.
+[effect_adamic_alliance_unbreakable]
+type    = "Has_Senate"
+value   = 1
+reqs    =
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", FALSE, TRUE, TRUE
+    }
