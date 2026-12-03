@@ -461,12 +461,14 @@ function the_fall(building, city)
   -- The Flood waits for the world's grief to fill (see the grief meter).
   flood_state = "waiting"
   flood_start_turn = flood_never
-  notify.all(_("The fruit is eaten. The eyes of all peoples are opened, and the land turns dry."))
   pole_flipped = random(1, 100) <= pole_flip_percent
+  local fall_message = _("The fruit is eaten. The eyes of all peoples are opened, and the land turns dry.")
   if pole_flipped then
-    notify.all(_("The sun stands still above the southern pole, and the stars wheel about it. The south is warm and green; the north grows cold."))
+    notify.all("%s\n\n%s", fall_message,
+               _("The sun stands still above the southern pole, and the stars wheel about it. The south is warm and green; the north grows cold."))
   else
-    notify.all(_("The sun stands still above the northern pole, and the stars wheel about it. The north is warm and green; the south grows cold."))
+    notify.all("%s\n\n%s", fall_message,
+               _("The sun stands still above the northern pole, and the stars wheel about it. The north is warm and green; the south grows cold."))
   end
   local jungle = find.terrain("Jungle")
   for tile in whole_map_iterate() do
