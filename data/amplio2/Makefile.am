@@ -15,6 +15,8 @@ pkgdata_DATA =          	\
 	explosions.png		\
 	explosions.spec		\
 	extra_units.png		\
+	horse.png		\
+	horse.spec		\
 	beasts.png		\
 	beasts.spec		\
 	giants.png		\

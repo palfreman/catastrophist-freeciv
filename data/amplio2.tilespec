@@ -166,6 +166,7 @@ files =
   "amplio2/man.spec",
   "amplio2/giants.spec",
   "amplio2/beasts.spec",
+  "amplio2/horse.spec",
   "amplio2/animals.spec",
   "amplio2/veterancy.spec",
   "misc/buildings-large.spec",

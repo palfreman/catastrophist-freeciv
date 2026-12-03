@@ -502,6 +502,7 @@ predator_homes = {
                    Hills = true, Mountains = true, Tundra = true },
   ["Fallen Giant"] = { Forest = true, Grassland = true, Plains = true,
                        Hills = true, Mountains = true, Tundra = true },
+  ["Horsemen"] = { Grassland = true, Plains = true },     -- wild horses
   ["Dinosaur"] = { Jungle = true, Swamp = true },
   ["Griffin"]  = { Hills = true, Mountains = true, Desert = true },
 }
@@ -509,9 +510,9 @@ predator_homes = {
 local function active_predators()
   if flood_state == "rising" or flood_state == "flooded"
      or flood_state == "receding" or flood_state == "done" then
-    return { "Sabre-tooth Tiger", "Fallen Giant", "Griffin" }
+    return { "Sabre-tooth Tiger", "Fallen Giant", "Griffin", "Horsemen" }
   end
-  return { "Sabre-tooth Tiger", "Giant", "Dinosaur", "Griffin" }
+  return { "Sabre-tooth Tiger", "Giant", "Dinosaur", "Griffin", "Horsemen" }
 end
 
 -- Hunted species thin out. Each species has a "vigour" from 0 to 100: it
@@ -524,6 +525,7 @@ vigour_giant = 100
 vigour_dinosaur = 100
 vigour_griffin = 100
 vigour_fallen = 100
+vigour_horse = 100
 
 local vigour_loss_per_kill = 2
 local vigour_recovery = 0.3
@@ -532,7 +534,7 @@ local vigour_viable = 25
 local species_plural = {
   ["Sabre-tooth Tiger"] = "sabre-toothed tigers", ["Giant"] = "giants",
   ["Dinosaur"] = "dinosaurs", ["Griffin"] = "griffins",
-  ["Fallen Giant"] = "the fallen giants",
+  ["Fallen Giant"] = "the fallen giants", ["Horsemen"] = "wild horses",
 }
 
 function get_vigour(name)
@@ -540,7 +542,8 @@ function get_vigour(name)
   elseif name == "Giant" then return vigour_giant
   elseif name == "Dinosaur" then return vigour_dinosaur
   elseif name == "Griffin" then return vigour_griffin
-  elseif name == "Fallen Giant" then return vigour_fallen end
+  elseif name == "Fallen Giant" then return vigour_fallen
+  elseif name == "Horsemen" then return vigour_horse end
   return 100
 end
 
@@ -549,7 +552,8 @@ function set_vigour(name, v)
   elseif name == "Giant" then vigour_giant = v
   elseif name == "Dinosaur" then vigour_dinosaur = v
   elseif name == "Griffin" then vigour_griffin = v
-  elseif name == "Fallen Giant" then vigour_fallen = v end
+  elseif name == "Fallen Giant" then vigour_fallen = v
+  elseif name == "Horsemen" then vigour_horse = v end
 end
 
 -- A civilization has killed (or taken) one of the species.
@@ -570,7 +574,7 @@ end
 
 function predator_recovery(turn, year)
   for _n, name in ipairs({ "Sabre-tooth Tiger", "Giant", "Dinosaur", "Griffin",
-                           "Fallen Giant" }) do
+                           "Fallen Giant", "Horsemen" }) do
     local v = get_vigour(name)
     if v > vigour_viable and v < 100 then
       set_vigour(name, math.min(100, v + vigour_recovery))
@@ -1298,13 +1302,22 @@ local weight_beast_killed = 0.1       -- a wild animal killed
 local weight_city_destroyed = 8
 local weight_giant_in_city = 2        -- per giant, per turn
 local weight_giant_recruited = 3
-recruit_chance = 40             -- percent that a beaten giant joins
+recruit_chance = 40             -- percent that a beaten giant or horse joins
 fallback_turn = 200
 fallback_chance = 150           -- out of 1000, per kill by a human
 
 local function is_giant(name)
   return name == "Giant" or name == "Fallen Giant"
 end
+
+-- Beasts that may come over to the side that beat them, with the health
+-- they are left with and what their new owner is told. Only giants add to
+-- the grief.
+local recruits = {
+  ["Giant"] = { hp = 10, msg = "The beaten giant bows his head and offers you his service." },
+  ["Fallen Giant"] = { hp = 5, msg = "The beaten giant bows his head and offers you his service." },
+  ["Horsemen"] = { hp = 5, msg = "A wild horse is beaten, broken in, and becomes yours." },
+}
 
 local function is_animal_player(player)
   return player.nation:rule_name() == "Animal Kingdom"
@@ -1320,7 +1333,7 @@ end
 
 pending_recruits = {}
 
--- Giants who yielded in combat take service with their conquerors.
+-- Giants and horses who yielded in combat take service with their conquerors.
 function giants_join(turn, year)
   local queue = pending_recruits
   pending_recruits = {}
@@ -1333,18 +1346,26 @@ function giants_join(turn, year)
     end
     local origin = find.tile(job.tile)
     if owner ~= nil and origin ~= nil and owner.is_alive then
-      local wounded = (job.type == "Giant") and 10 or 5
+      local how = recruits[job.type]
+      local wounded = how.hp
       local utype = find.unit_type(job.type)
       local joined
       for tile in origin:square_iterate(1) do
-        if joined == nil and tile.terrain:class_name() ~= "Oceanic" then
+        local foreign = false
+        for u in tile:units_iterate() do
+          if u.owner ~= owner then
+            foreign = true
+          end
+        end
+        if joined == nil and not foreign
+           and tile.terrain:class_name() ~= "Oceanic" then
           joined = edit.create_unit_full(owner, tile, utype, 0, nil, -1,
                                          wounded, nil)
         end
       end
       if joined ~= nil then
-        notify.player(owner, _("The beaten giant bows his head and offers you his service."))
-        if flood_state == "waiting" then
+        notify.player(owner, _(how.msg))
+        if flood_state == "waiting" and is_giant(job.type) then
           grief = grief + weight_giant_recruited
         end
       end
@@ -1352,7 +1373,8 @@ function giants_join(turn, year)
   end
 end
 
--- A giant beaten in combat sometimes yields to the victor and joins his side.
+-- A giant or wild horse beaten in combat sometimes yields to the victor and
+-- joins his side.
 -- A giant that wins has only contempt for the loser and offers nothing.
 function giants_unit_lost(unit, owner, reason, killer)
   if reason ~= "killed" then
@@ -1365,7 +1387,7 @@ function giants_unit_lost(unit, owner, reason, killer)
     species_hunted(name)
   end
 
-  if is_giant(name) and is_animal_player(owner) and killer_is_civ
+  if recruits[name] ~= nil and is_animal_player(owner) and killer_is_civ
      and random(1, 100) <= recruit_chance then
     -- The giant is still standing on its tile while it dies, and a unit
     -- cannot be placed beside an enemy; so the recruiting is queued and

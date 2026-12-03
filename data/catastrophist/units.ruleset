@@ -1236,7 +1236,8 @@ of the technology tree.\
 ")
 
 [unit_horsemen]
-name          = _("Horsemen")
+name          = _("Horse")
+rule_name     = "Horsemen"
 class         = "Land"
 reqs          =
     { "type", "name", "range", "present", "survives", "quiet"
@@ -1244,8 +1245,8 @@ reqs          =
       "Tech", "Horseback Riding", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Knights"
-graphic       = "u.horsemen"
-graphic_alt   = "-"
+graphic       = "u.horse"
+graphic_alt   = "u.horsemen"
 sound_move    = "m_horsemen"
 sound_move_alt = "m_generic"
 sound_fight   = "f_horsemen"
@@ -1268,9 +1269,13 @@ tp_defense    = "Alight"
 flags         = "Male", "Capturer", "ShieldToGold"
 roles         = "AttackFastStartUnit", "Hut", "Barbarian", "Hunter"
 helptext      = _("\
-Horsemen are mounted warriors and an early\
- shock-troop that can penetrate deep into\
- enemy territory.\
+A horse, broken in and ridden to war. Horses are fast and eat meat as\
+ readily as grass.\
+"), _("\
+Wild horses roam the grasslands and plains and attack people like any\
+ other beast. A wild horse that is beaten in a fight is sometimes broken\
+ in and joins the side that beat it. Once Horseback Riding is known,\
+ horses can also be raised in cities.\
 ")
 
 [unit_chariot]
@@ -1307,7 +1312,7 @@ flags         = "Male", "Capturer", "ShieldToGold"
 roles         = "AttackFastStartUnit"
 helptext      = _("\
 Chariots are horse-pulled war wagons. They have a stronger attack than \
-Horsemen, but their speed comes at a cost: they are more expensive \
+Horses, but their speed comes at a cost: they are more expensive \
 to build, they cannot take advantage of terrain to defend themselves, \
 they cannot move in rough terrain (mountains, swamps, and jungles) \
 without roads, and they cannot be transported by sea using early ships \

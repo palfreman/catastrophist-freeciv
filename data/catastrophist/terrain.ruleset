@@ -616,7 +616,7 @@ extra_settings       =
       "Pollution", 3
       "Fallout",   3
     }
-animals              = "Sabre-tooth Tiger", "Giant", "Fallen Giant"
+animals              = "Sabre-tooth Tiger", "Giant", "Fallen Giant", "Horsemen"
 warmer_wetter_result = "Swamp"
 warmer_drier_result  = "Swamp"
 cooler_wetter_result = "Swamp"
@@ -832,7 +832,7 @@ extra_settings       =
       "Pollution", 3
       "Fallout",   3
     }
-animals              = "Sabre-tooth Tiger", "Giant", "Fallen Giant"
+animals              = "Sabre-tooth Tiger", "Giant", "Fallen Giant", "Horsemen"
 warmer_wetter_result = "Swamp"
 warmer_drier_result  = "Desert"
 cooler_wetter_result = "Desert"
