@@ -1562,7 +1562,8 @@ local function count_peoples()
   return n
 end
 
-local function spawn_site()
+local function spawn_site(terrains)
+  terrains = terrains or spawn_terrains
   local cities = {}
   for p in players_iterate() do
     for c in p:cities_iterate() do
@@ -1571,7 +1572,7 @@ local function spawn_site()
   end
   local candidates = {}
   for tile in whole_map_iterate() do
-    if spawn_terrains[tile.terrain:rule_name()] and tile.owner == nil
+    if terrains[tile.terrain:rule_name()] and tile.owner == nil
        and tile:num_units() == 0 then
       local ok = true
       for _i, ct in ipairs(cities) do
@@ -1617,3 +1618,27 @@ function spawn_people(turn, year)
              people.nation:plural_translation())
 end
 signal.connect("turn_begin", "spawn_people")
+
+
+-- Catastrophist: newcomers in the Garden. A human who joins a network game
+-- before the Fall is given a people of their own: a woman and a man, set
+-- down somewhere empty. (After the Fall a newcomer takes over one of the AI
+-- peoples instead, with the "take" command.)
+function newcomer_joined(username)
+  if fall_done then
+    return
+  end
+  local site = spawn_site({ Jungle = true })
+  if site == nil then
+    return
+  end
+  local people = edit.create_player(username, nil, nil)
+  if people == nil then
+    return
+  end
+  edit.create_unit(people, site, find.unit_type("Settlers"), 0, nil, -1)
+  edit.create_unit(people, site, find.unit_type("Man"), 0, nil, -1)
+  notify.all(_("A man and a woman are seen walking in the Garden: the %s have come."),
+             people.nation:plural_translation())
+end
+signal.connect("newcomer", "newcomer_joined")
