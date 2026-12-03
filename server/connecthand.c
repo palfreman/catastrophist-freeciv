@@ -54,6 +54,7 @@
 
 /* server/scripting */
 #include "script_fcdb.h"
+#include "script_server.h"
 
 #include "connecthand.h"
 
@@ -278,6 +279,23 @@ void establish_new_connection(struct connection *pconn)
           notify_conn(dest, nullptr, E_CONNECTION, ftc_server,
                       _("Couldn't attach your connection to new player."));
           log_verbose("%s is not attached to a player", pconn->username);
+        }
+      } else {
+        /* The game is under way. A script may create a player for the
+         * newcomer, named after the user; if it does, the newcomer takes
+         * it over as a human player. */
+        struct player *created;
+
+        pplayer = nullptr;
+        script_server_signal_emit("newcomer", pconn->username);
+        created = player_by_name(pconn->username);
+        if (created != nullptr && created->is_alive
+            && !created->is_connected
+            && connection_attach_real(pconn, created, FALSE, TRUE)) {
+          pplayer = created;
+          if (is_ai(pplayer)) {
+            toggle_ai_player_direct(nullptr, pplayer);
+          }
         }
       }
       send_player_info_c(nullptr, dest);

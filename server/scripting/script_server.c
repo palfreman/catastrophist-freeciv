@@ -527,6 +527,10 @@ static void script_server_signals_create(void)
 
   luascript_signal_create(fcl_main, "map_generated", 0);
 
+  /* A user has connected to a game that is under way and is not anyone's
+   * player. A script may create a player with the user's name for them. */
+  luascript_signal_create(fcl_main, "newcomer", 1, API_TYPE_STRING);
+
   luascript_signal_create(fcl_main, "pulse", 0);
 
   luascript_signal_create(fcl_main, "unit_transferred", 2,
