@@ -845,6 +845,57 @@ bool api_edit_city_change_production(lua_State *L, City *pcity,
 }
 
 /**********************************************************************//**
+  Set the diplomatic state that two players start in when they first make
+  contact: "War", "Peace" or "Alliance", or "Default" for the normal rules.
+  Not saved with the game: scripts should set it again after loading.
+**************************************************************************/
+bool api_edit_set_contact_diplstate(lua_State *L, const char *state)
+{
+  LUASCRIPT_CHECK_STATE(L, FALSE);
+  LUASCRIPT_CHECK_ARG_NIL(L, state, 2, string, FALSE);
+
+  if (!fc_strcasecmp(state, "War")) {
+    set_contact_diplstate(DS_WAR);
+  } else if (!fc_strcasecmp(state, "Peace")) {
+    set_contact_diplstate(DS_PEACE);
+  } else if (!fc_strcasecmp(state, "Alliance")) {
+    set_contact_diplstate(DS_ALLIANCE);
+  } else if (!fc_strcasecmp(state, "Default")) {
+    set_contact_diplstate(DS_NO_CONTACT);
+  } else {
+    return FALSE;
+  }
+
+  return TRUE;
+}
+
+/**********************************************************************//**
+  Put a player under the given government at once, with no revolution.
+**************************************************************************/
+void api_edit_change_government(lua_State *L, Player *pplayer,
+                                Government *pgov)
+{
+  LUASCRIPT_CHECK_STATE(L);
+  LUASCRIPT_CHECK_ARG_NIL(L, pplayer, 2, Player);
+  LUASCRIPT_CHECK_ARG_NIL(L, pgov, 3, Government);
+
+  pplayer->revolution_finishes = -1;
+  government_change(pplayer, pgov, FALSE);
+  send_player_info_c(pplayer, nullptr);
+}
+
+/**********************************************************************//**
+  Set whether the last people standing wins the game by conquest. Not saved
+  with the game: scripts should set it again after loading.
+**************************************************************************/
+void api_edit_set_conquest_victory(lua_State *L, bool enabled)
+{
+  LUASCRIPT_CHECK_STATE(L);
+
+  set_conquest_victory(enabled);
+}
+
+/**********************************************************************//**
   Does 'dependent' directly require 'tech'?
 **************************************************************************/
 static bool tech_directly_requires(Tech_type_id dependent, Tech_type_id tech)

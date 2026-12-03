@@ -99,6 +99,7 @@ enum server_states server_state(void);
 void set_server_state(enum server_states newstate);
 
 void check_for_full_turn_done(void);
+void set_conquest_victory(bool enabled);
 bool check_for_game_over(void);
 bool game_was_started(void);
 

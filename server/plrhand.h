@@ -75,6 +75,7 @@ void fit_nationset_to_players(void);
   } nations_iterate_end
 
 void check_player_max_rates(struct player *pplayer);
+void set_contact_diplstate(enum diplstate_type state);
 void make_contact(struct player *pplayer1, struct player *pplayer2,
                   struct tile *ptile);
 void maybe_make_contact(struct tile *ptile, struct player *pplayer);

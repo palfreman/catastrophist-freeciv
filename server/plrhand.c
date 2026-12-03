@@ -2284,10 +2284,29 @@ void server_player_set_name(struct player *pplayer, const char *name)
   Mainly, this returns DS_WAR, but it can also return DS_PEACE if both
   players are allied with the same third player.
 **************************************************************************/
+/* Diplomatic state that two players are put in when they first meet, set by
+ * scripts; DS_NO_CONTACT means "use the normal rules". Barbarians are never
+ * affected. */
+static enum diplstate_type contact_diplstate = DS_NO_CONTACT;
+
+/**********************************************************************//**
+  Set the diplomatic state two (non-barbarian) players start in when they
+  make contact. DS_NO_CONTACT restores the normal rules.
+**************************************************************************/
+void set_contact_diplstate(enum diplstate_type state)
+{
+  contact_diplstate = state;
+}
+
 static enum diplstate_type
 get_default_diplstate(const struct player *pplayer1,
                       const struct player *pplayer2)
 {
+  if (contact_diplstate != DS_NO_CONTACT
+      && !is_barbarian(pplayer1) && !is_barbarian(pplayer2)) {
+    return contact_diplstate;
+  }
+
   players_iterate_alive(pplayer3) {
     if (pplayer3 != pplayer1
         && pplayer3 != pplayer2
@@ -2327,6 +2346,10 @@ void make_contact(struct player *pplayer1, struct player *pplayer2,
                                                           pplayer2);
 
     set_diplstate_type(ds_plr1plr2, ds_plr2plr1, new_state);
+    if (new_state == DS_ALLIANCE) {
+      give_allied_visibility(pplayer1, pplayer2);
+      give_allied_visibility(pplayer2, pplayer1);
+    }
     ds_plr1plr2->first_contact_turn = game.info.turn;
     ds_plr2plr1->first_contact_turn = game.info.turn;
     notify_player(pplayer1, ptile, E_FIRST_CONTACT, ftc_server,

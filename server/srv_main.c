@@ -359,6 +359,18 @@ bool game_was_started(void)
   return (!game.info.is_new_game || S_S_INITIAL != server_state());
 }
 
+/* Whether the last people standing wins by conquest. Scripts may turn this
+ * off, for worlds where new peoples keep arising. Not saved with the game. */
+static bool conquest_victory = TRUE;
+
+/**********************************************************************//**
+  Set whether a conquest victory ends the game.
+**************************************************************************/
+void set_conquest_victory(bool enabled)
+{
+  conquest_victory = enabled;
+}
+
 /**********************************************************************//**
   Returns TRUE if any one game end condition is fulfilled, FALSE otherwise.
 
@@ -562,7 +574,7 @@ bool check_for_game_over(void)
     }
 
     /* Check for single player victory. */
-    if (1 == candidates && victor != nullptr) {
+    if (1 == candidates && victor != nullptr && conquest_victory) {
       bool found = FALSE; /* We need at least one enemy defeated. */
 
       players_iterate(pplayer) {
