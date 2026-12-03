@@ -470,6 +470,15 @@ function the_fall(building, city)
     notify.all("%s\n\n%s", fall_message,
                _("The sun stands still above the northern pole, and the stars wheel about it. The north is warm and green; the south grows cold."))
   end
+  -- The Garden's government is gone for good: everyone becomes Tribal at
+  -- once, rather than lingering in it or passing through anarchy.
+  set_contact_rule()      -- peoples who meet from now on are at peace
+  local adamic, tribal = find.government("Adamic"), find.government("Tribal")
+  for p in players_iterate() do
+    if p.government == adamic then
+      edit.change_government(p, tribal)
+    end
+  end
   local jungle = find.terrain("Jungle")
   for tile in whole_map_iterate() do
     if tile.terrain == jungle then
@@ -814,50 +823,21 @@ local function launch_ark(job)
 end
 
 -- Land goes under: the city is destroyed and all units on it drown.
--- The first Ark afloat for each AI player, by player name. The AI's people
--- scramble back aboard it when the land under them is about to drown.
-local ai_arks = {}
-
-local function find_ai_arks()
-  ai_arks = {}
-  for p in players_iterate() do
-    if not p:is_human() and p.nation:rule_name() ~= "Animal Kingdom" then
-      for unit in p:units_iterate() do
-        if unit.utype:rule_name() == "Ark" then
-          ai_arks[p.name] = unit
-          break
-        end
-      end
-    end
-  end
-end
-
 local function drown_tile(tile)
   local city = tile:city()
   if city ~= nil then
     edit.remove_city(city)
   end
   for unit in tile:units_iterate() do
-    local name = unit.utype:rule_name()
-    local ark = ai_arks[unit.owner.name]
-    if name == "Griffin" then
-      -- Griffins fly above the waters.
-    else
-      if ark ~= nil and name ~= "Ark" and ark:exists() then
-        -- Taken aboard in time, if there is room.
-        edit.unit_teleport(unit, ark.tile, ark, true, false, false, false,
-                           false)
-      end
-      if unit:exists() and unit:transporter() == nil then
-        edit.unit_kill(unit, "nonnative_terr", nil)
-      end
+    -- Griffins fly above the waters.
+    if unit.utype:rule_name() ~= "Griffin" then
+      edit.unit_kill(unit, "nonnative_terr", nil)
     end
   end
   edit.change_terrain_deferred(tile, find.terrain("Ocean"))
 end
 
 local function flood_rise(first_turn)
-  find_ai_arks()
   local ark_jobs = {}
   local to_drown = {}
   local chosen = {}
@@ -1115,86 +1095,11 @@ end
 
 -- The Flood is announced a few turns ahead, like Noah's warning.
 local flood_warning_turns = 3
-local ai_ark_passenger_limit = 6
 flood_warned = false
-
--- The Ark tiles a player owns.
-local function ark_tiles_of(player)
-  local list = {}
-  for tile in whole_map_iterate() do
-    if tile:has_extra("Ark") and tile:extra_owner("Ark") == player then
-      table.insert(list, tile)
-    end
-  end
-  return list
-end
-
--- AI players know nothing of Arks, so the script does it for them: an Ark
--- is raised at their capital if they have none, and when the waters rise
--- all their units are brought aboard.
-local function ai_build_arks()
-  for p in players_iterate() do
-    if not p:is_human() and p.nation:rule_name() ~= "Animal Kingdom"
-       and p.is_alive and #ark_tiles_of(p) == 0 then
-      for city in p:cities_iterate() do
-        city.tile:create_owned_extra("Ark", p)
-        break
-      end
-    end
-  end
-end
-
--- The AI would sail its Ark about and put its people ashore on land that
--- is about to drown, so AI Arks and what they carry stay put until they
--- run aground (see beach_arks()).
-local function freeze_ai_arks()
-  for p in players_iterate() do
-    if not p:is_human() and p.nation:rule_name() ~= "Animal Kingdom" then
-      for unit in p:units_iterate() do
-        if unit.utype:rule_name() == "Ark" or unit:transporter() ~= nil then
-          edit.unit_add_movepoints(unit, -1000)
-        end
-      end
-    end
-  end
-end
 
 local function flood_warning()
   flood_warned = true
   notify.all(_("The sky darkens and the springs of the deep tremble. Build an Ark and bring your people aboard: the waters are coming!"))
-  ai_build_arks()
-end
-
-local function ai_board_arks()
-  for p in players_iterate() do
-    if not p:is_human() and p.nation:rule_name() ~= "Animal Kingdom" then
-      local arks = ark_tiles_of(p)
-      if #arks > 0 then
-        local dest = arks[1]
-        -- Pre-Fall peoples have no units, only cities: half of each city
-        -- takes ship as Women, up to a limit.
-        local passengers = 0
-        for city in p:cities_iterate() do
-          local n = math.max(1, city.size // 2)
-          for _i = 1, n do
-            if passengers < ai_ark_passenger_limit then
-              edit.create_unit(p, dest, find.unit_type("Settlers"), 0, nil, -1)
-              passengers = passengers + 1
-            end
-          end
-        end
-        local boarding = {}
-        for unit in p:units_iterate() do
-          if unit.tile ~= dest then
-            table.insert(boarding, unit)
-          end
-        end
-        for _i, unit in ipairs(boarding) do
-          edit.unit_teleport(unit, dest, nil, true, false, false, false, false)
-        end
-      end
-    end
-  end
 end
 
 function flood_turn(turn, year)
@@ -1209,7 +1114,6 @@ function flood_turn(turn, year)
       return
     end
     flood_state = "rising"
-    ai_board_arks()
     end_of_the_ancients()
     notify.all(_("The fountains of the deep are broken up. The Flood begins!"))
     flood_forget(flood_rise(true))
@@ -1247,10 +1151,6 @@ function flood_turn(turn, year)
       flood_finish()
       notify.all(_("The waters have settled. A new world lies before you."))
     end
-  end
-  if flood_state == "rising" or flood_state == "flooded"
-     or flood_state == "receding" then
-    freeze_ai_arks()
   end
   if flood_state == "receding" or flood_state == "done" then
     beach_arks()
@@ -1588,3 +1488,132 @@ function pack_up_city(building, city)
 end
 
 signal.connect("building_built", "pack_up_city")
+
+-- Catastrophist: diplomacy between peoples.
+--
+-- Before the Fall, peoples who meet are bound in an alliance they cannot
+-- break (see effect_adamic_alliance_unbreakable). After the Fall, those who
+-- meet start at peace - until the first blood of man is shed by man, like
+-- Cain's. From then on new meetings start at war, as in standard Freeciv.
+first_blood = false
+
+function set_contact_rule()
+  if not fall_done then
+    edit.set_contact_diplstate("Alliance")
+  elseif not first_blood then
+    edit.set_contact_diplstate("Peace")
+  else
+    edit.set_contact_diplstate("Default")
+  end
+end
+
+-- New peoples keep arising, so the last one standing has not won the world.
+-- (Allied victory is turned off in game.ruleset for the same reason.)
+local function set_world_rules()
+  set_contact_rule()
+  edit.set_conquest_victory(false)
+end
+
+-- These rules are not saved with the game, so set them again every turn.
+function world_rules_turn(turn, year)
+  set_world_rules()
+end
+signal.connect("turn_begin", "world_rules_turn")
+set_world_rules()
+
+local function is_beast_player(player)
+  return player.nation:rule_name() == "Animal Kingdom"
+end
+
+function first_blood_unit_lost(unit, owner, reason, killer)
+  if first_blood or reason ~= "killed" or killer == nil or killer == owner
+     or is_beast_player(owner) or is_beast_player(killer) then
+    return
+  end
+  first_blood = true
+  set_contact_rule()
+  notify.all(_("Where is Abel thy brother? What hast thou done? The voice of thy brother's blood crieth unto me from the ground."))
+end
+signal.connect("unit_lost", "first_blood_unit_lost")
+
+-- Catastrophist: new peoples. From the Fall onwards new AI peoples appear
+-- now and then on empty land, up to a limit. They can be taken over by
+-- human players who join a network game (with the "take" command).
+-- Peoples lost in the Flood are replaced the same way.
+spawn_cap = 6               -- most peoples (human and AI) in the world
+spawn_chance = 7            -- percent chance each turn, below the cap
+spawn_min_sq_dist = 64      -- squared distance kept from any city
+spawned_count = 0
+
+local spawn_terrains = { Grassland = true, Plains = true, Forest = true,
+                         Hills = true }
+
+-- The embedded nations of this ruleset that are not peoples.
+local not_peoples = { ["Animal Kingdom"] = true, ["Barbarian"] = true,
+                      ["Pirate"] = true }
+
+local function count_peoples()
+  local n = 0
+  for p in players_iterate() do
+    if p.is_alive and not not_peoples[p.nation:rule_name()] then
+      n = n + 1
+    end
+  end
+  return n
+end
+
+local function spawn_site()
+  local cities = {}
+  for p in players_iterate() do
+    for c in p:cities_iterate() do
+      table.insert(cities, c.tile)
+    end
+  end
+  local candidates = {}
+  for tile in whole_map_iterate() do
+    if spawn_terrains[tile.terrain:rule_name()] and tile.owner == nil
+       and tile:num_units() == 0 then
+      local ok = true
+      for _i, ct in ipairs(cities) do
+        if tile:sq_distance(ct) < spawn_min_sq_dist then
+          ok = false
+          break
+        end
+      end
+      if ok then
+        table.insert(candidates, tile)
+      end
+    end
+  end
+  if #candidates == 0 then
+    return nil
+  end
+  return candidates[random(1, #candidates)]
+end
+
+function spawn_people(turn, year)
+  if not fall_done or flood_state == "rising" or flood_state == "flooded" then
+    return
+  end
+  if count_peoples() >= spawn_cap or random(1, 100) > spawn_chance then
+    return
+  end
+  local site = spawn_site()
+  if site == nil then
+    return
+  end
+  spawned_count = spawned_count + 1
+  local people = edit.create_player(string.format("People%d", spawned_count),
+                                    nil, nil)
+  if people == nil then
+    return
+  end
+  edit.change_government(people, find.government("Tribal"))
+  local woman = find.unit_type("Settlers")
+  edit.create_unit(people, site, woman, 0, nil, -1)
+  edit.create_unit(people, site, woman, 0, nil, -1)
+  edit.create_unit(people, site, find.unit_type("Warriors"), 0, nil, -1)
+  notify.all(_("Travellers tell of a new people, the %s, in a far land."),
+             people.nation:plural_translation())
+end
+signal.connect("turn_begin", "spawn_people")
