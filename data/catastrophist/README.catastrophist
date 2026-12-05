@@ -442,7 +442,7 @@ By Distance *    +1%      +1%      +1%      +1%      +1%      +1%      +1%      
 + Partisans appear around conquered cities (democratic or communist) if
   Guerilla Warfare has been researched by any player.
 
-- Added Fundamentalism (available with Theology), Tribal (available at
+- Added Fundamentalism (available with Apostolic Christianity), Tribal (available at
   start) and Federation (available with Economics).
 
 - "Base Corruption/Waste": Modern governments cause less Corruption in
@@ -478,7 +478,7 @@ By Distance *    +1%      +1%      +1%      +1%      +1%      +1%      +1%      
   the first veteran level. Federation gets +2 Luxury points in every city.
 
 - Under Communism you do not pay upkeep for buildings that cost 1 coin.
-  Communism cancels the bonus from Mysticism and Theology (to Temples and
+  Communism cancels the bonus from Mysticism and Apostolic Christianity (to Temples and
   Cathedrals).
 
 - Under Fundamentalism, your cities receive extra Gold from tithes
@@ -503,7 +503,7 @@ TECHS:
 ------
 
 - Added new wonders: Mausoleum of Mausolos (available with Ceremonial
-  Burial), and Statue of Zeus (available with Polytheism). Oracle of
+  Burial), and Statue of Zeus (available with Saturn Worship). Oracle of
   Delphi renamed to Temple of Artemis (in order to allow all 7 wonders).
 
 - Moved Great Wall to Construction (was Masonry). Moved King Richard's
@@ -533,7 +533,7 @@ TECHS:
   Mfg Plant available with Plastics instead of Robotics.
 
 - Nuclear Fission requires Refrigeration, in order to delay the atomic
-  age, and to force the AI to research farms. Communism requires Theology
+  age, and to force the AI to research farms. Communism requires Apostolic Christianity
   (Fundamentalism) instead of Philosophy, to encourage AI to research all
   governments.
 
@@ -582,7 +582,7 @@ BUILDINGS:
   grow larger than pop 16 (instead of 12). Each one reduces the chances
   of plague by -30%.
 
-- Added new building: Ecclesiastical Palace (available with Theology),
+- Added new building: Ecclesiastical Palace (available with Apostolic Christianity),
   that acts as a second center of government that lowers corruption and
   waste.
 
@@ -674,10 +674,10 @@ Slaves:   pop 0, cost 20, upkeep 1, food 0
   Diplomats. Increased vision range of Explorers and Partisans.
 
 
-- Added Elephants from civ2, available with Polytheism:
+- Added Elephants from civ2, available with Saturn Worship:
   (att/def/mov-hp,cost) = (3/2/2-10,30). Obsolete by Dragoons.
 
-- Added Crusaders from civ2, available with Monotheism: (5/1/2-10,40).
+- Added Crusaders from civ2, available with Christianity: (5/1/2-10,40).
   Obsolete by Dragoons. They do not cause unhappiness due to military
   activity.
 
@@ -862,7 +862,7 @@ FULL LIST OF WONDERS
   wonder with similar effect):
   +1 Content in your cities with Walls, and +1 extra content in your
   cities with Courthouse. Your cities cannot be incited to revolt.
-- "Temple of Artemis" 200. Requires Temple. Obsolete by Theology (that
+- "Temple of Artemis" 200. Requires Temple. Obsolete by Apostolic Christianity (that
   increases Cathedral effect):
   +2 Content in your cities with Temple.
 - "Michelangelo's Chapel" 400. Requires Cathedral:

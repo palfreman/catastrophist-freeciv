@@ -385,7 +385,7 @@ sound_alt2      = "-"
 helptext	= _("\
 A Cathedral makes 3 unhappy citizens content in a city, making it \
 easier to maintain order in that city; however, it does not affect \
-citizens made unhappy by aggression. Knowledge of Theology \
+citizens made unhappy by aggression. Knowledge of Apostolic Christianity \
 increases the effect of a Cathedral, making an additional unhappy \
 citizen content, except under Communism.\
 ")

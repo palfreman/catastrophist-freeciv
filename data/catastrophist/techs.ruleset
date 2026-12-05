@@ -119,6 +119,21 @@ graphic     = "a.advanced_flight"
 graphic_alt = "-"
 helptext = _("Enables movement of nuclear units.")
 
+[advance_the_covenant]
+name     = _("The Covenant")
+req1     = "None"
+req2     = "None"
+root_req = "The Covenant"
+flags    = ""
+graphic     = "a.ceremonial_burial"
+graphic_alt = "-"
+helptext = _("\
+The covenant made with Noah and his sons after the Flood, sealed by the\
+ rainbow in the cloud. It cannot be researched: every people comes to know\
+ it once the waters have settled. Christianity cannot be discovered until\
+ then.\
+")
+
 [advance_woodworking]
 name     = _("Woodworking")
 req1     = "None"
@@ -570,9 +585,11 @@ graphic     = "a.monarchy"
 graphic_alt = "-"
 
 [advance_monotheism]
-name     = _("Monotheism")
+name     = _("Christianity")
+rule_name = "Monotheism"
 req1     = "Astronomy"
 req2     = "Polytheism"
+root_req = "The Covenant"
 flags    = ""
 graphic     = "a.monotheism"
 graphic_alt = "-"
@@ -638,7 +655,8 @@ graphic     = "a.plastics"
 graphic_alt = "-"
 
 [advance_polytheism]
-name     = _("Polytheism")
+name     = _("Saturn Worship")
+rule_name = "Polytheism"
 req1     = "Horseback Riding"
 req2     = "Ceremonial Burial"
 flags    = ""
@@ -828,7 +846,8 @@ graphic     = "a.the_wheel"
 graphic_alt = "-"
 
 [advance_theology]
-name     = _("Theology")
+name     = _("Apostolic Christianity")
+rule_name = "Theology"
 req1     = "Philosophy"
 req2     = "Monotheism"
 flags    = ""
