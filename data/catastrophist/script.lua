@@ -530,6 +530,7 @@ vigour_horse = 100
 local vigour_loss_per_kill = 2
 local vigour_recovery = 0.3
 local vigour_viable = 25
+local adamic_vigour_floor = 50   -- before the Fall no species can be hunted lower
 
 local species_plural = {
   ["Sabre-tooth Tiger"] = "sabre-toothed tigers", ["Giant"] = "giants",
@@ -559,7 +560,9 @@ end
 -- A civilization has killed (or taken) one of the species.
 function species_hunted(name)
   local old = get_vigour(name)
-  local new = math.max(0, old - vigour_loss_per_kill)
+  -- In the Garden the beasts cannot be wiped out, only thinned.
+  local floor = fall_done and 0 or adamic_vigour_floor
+  local new = math.max(math.min(old, floor), old - vigour_loss_per_kill)
   set_vigour(name, new)
   local plural = species_plural[name]
   if plural == nil then
@@ -595,7 +598,8 @@ end
 
 -- One predator per this many citizens, and at most this many spawned a turn.
 local citizens_per_predator = 4
-local max_spawn_per_turn = 3
+local max_spawn_per_turn = 3   -- and one more for every spawn_per_cities cities
+local spawn_per_cities = 10
 
 local function find_animal_player()
   for p in players_iterate() do
@@ -653,7 +657,8 @@ function spawn_predators(turn, year)
     have = have + 1
   end
   local spawned = 0
-  while have < wanted and spawned < max_spawn_per_turn do
+  local spawn_limit = max_spawn_per_turn + #cities // spawn_per_cities
+  while have < wanted and spawned < spawn_limit do
     local site = predator_site(cities[random(1, #cities)])
     if site ~= nil then
       -- Pick a species that can live here, in proportion to its vigour.
@@ -1079,6 +1084,7 @@ end
 
 local function flood_finish()
   giants_return()
+  give_covenant(true)
   local ocean, deep = find.terrain("Ocean"), find.terrain("Deep Ocean")
   for tile in whole_map_iterate() do
     if tile.terrain == ocean then
@@ -1664,3 +1670,29 @@ function newcomer_joined(username)
              people.nation:plural_translation())
 end
 signal.connect("newcomer", "newcomer_joined")
+
+
+-- Catastrophist: the Covenant. Once the waters have settled every people
+-- knows "The Covenant" (which cannot be researched), and only then can
+-- Christianity be discovered. Peoples who arise later, or lose it in some
+-- later catastrophe, are given it again.
+function give_covenant(announce)
+  if flood_state ~= "done" then
+    return
+  end
+  local covenant = find.tech_type("The Covenant")
+  for p in players_iterate() do
+    if p.is_alive and p.nation:rule_name() ~= "Animal Kingdom"
+       and not p:knows_tech(covenant) then
+      edit.give_tech(p, covenant, 0, false, "covenant")
+    end
+  end
+  if announce then
+    notify.all(_("A rainbow is set in the cloud: a token of the covenant between God and every living creature."))
+  end
+end
+
+function covenant_turn(turn, year)
+  give_covenant(false)
+end
+signal.connect("turn_begin", "covenant_turn")
