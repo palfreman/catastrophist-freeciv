@@ -896,6 +896,32 @@ void api_edit_set_conquest_victory(lua_State *L, bool enabled)
 }
 
 /**********************************************************************//**
+  Give a player one of its nation's leader names that nobody uses yet
+  (and that leader's sex). Returns whether a free name was found.
+**************************************************************************/
+bool api_edit_player_take_leader_name(lua_State *L, Player *pplayer)
+{
+  const char *name;
+  struct nation_leader *pleader;
+
+  LUASCRIPT_CHECK_STATE(L, FALSE);
+  LUASCRIPT_CHECK_ARG_NIL(L, pplayer, 2, Player, FALSE);
+
+  name = pick_random_player_name(nation_of_player(pplayer));
+  if (name == nullptr) {
+    return FALSE;
+  }
+  pleader = nation_leader_by_name(nation_of_player(pplayer), name);
+  if (pleader != nullptr) {
+    pplayer->is_male = nation_leader_is_male(pleader);
+  }
+  server_player_set_name(pplayer, name);
+  send_player_info_c(pplayer, nullptr);
+
+  return TRUE;
+}
+
+/**********************************************************************//**
   Does 'dependent' directly require 'tech'?
 **************************************************************************/
 static bool tech_directly_requires(Tech_type_id dependent, Tech_type_id tech)

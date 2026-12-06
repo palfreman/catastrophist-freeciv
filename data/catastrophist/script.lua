@@ -2012,6 +2012,7 @@ function spawn_people(turn, year)
   if people == nil then
     return
   end
+  edit.player_take_leader_name(people)
   edit.change_government(people, find.government("Tribal"))
   local woman = find.unit_type("Settlers")
   edit.create_unit(people, site, woman, 0, nil, -1)
@@ -2081,6 +2082,17 @@ function leave_the_garden(turn, year)
   end
 end
 signal.connect("turn_begin", "leave_the_garden")
+
+-- Peoples that arose before they were given proper leader names (named
+-- "People1", "People2", ...) take one of their nation's leader names.
+function name_new_peoples(turn, year)
+  for p in players_iterate() do
+    if p.name:match("^People%d+$") then
+      edit.player_take_leader_name(p)
+    end
+  end
+end
+signal.connect("turn_begin", "name_new_peoples")
 
 function covenant_turn(turn, year)
   give_covenant(false)
