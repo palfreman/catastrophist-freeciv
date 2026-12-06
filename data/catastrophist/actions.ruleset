@@ -1534,20 +1534,17 @@ actor_reqs    =
 [enabler_civil_war]
 action        = "Civil War"
 actor_reqs    =
-    { "type", "name", "range", "present", "survives", "quiet"
-      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
+    { "type", "name", "range", "present"
     }
 
 [enabler_finish_unit]
 action        = "Finish Unit"
 actor_reqs    =
-    { "type", "name", "range", "present", "survives", "quiet"
-      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
+    { "type", "name", "range", "present"
     }
 
 [enabler_finish_building]
 action        = "Finish Building"
 actor_reqs    =
-    { "type", "name", "range", "present", "survives", "quiet"
-      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
+    { "type", "name", "range", "present"
     }
