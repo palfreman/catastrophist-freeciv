@@ -635,7 +635,36 @@ local function predator_site(city)
   return candidates[random(1, #candidates)]
 end
 
+-- A species that can live on this terrain, picked in proportion to its
+-- vigour and to how much at home it is there; nil if none can.
+local function pick_species(terrain)
+  local choices, total = {}, 0
+  for _, name in ipairs(active_predators()) do
+    local v = get_vigour(name) * (predator_homes[name][terrain] or 0)
+    if v > 0 then
+      table.insert(choices, { name, v })
+      total = total + v
+    end
+  end
+  if total <= 0 then
+    return nil
+  end
+  local roll = random(1, math.max(1, math.floor(total)))
+  for _, c in ipairs(choices) do
+    roll = roll - c[2]
+    if roll <= 0 then
+      return c[1]
+    end
+  end
+  return choices[1][1]
+end
+
+-- After the Fall wild animals multiply with the human population. (Before
+-- it, the balance of the Garden below governs them.)
 function spawn_predators(turn, year)
+  if not fall_done then
+    return
+  end
   local animals = find_animal_player()
   if animals == nil then
     return
@@ -665,25 +694,8 @@ function spawn_predators(turn, year)
   while have < wanted and spawned < spawn_limit do
     local site = predator_site(cities[random(1, #cities)])
     if site ~= nil then
-      -- Pick a species that can live here, in proportion to its vigour and
-      -- to how much at home it is on this terrain.
-      local choices, total = {}, 0
-      for _, name in ipairs(active_predators()) do
-        local v = get_vigour(name) * (predator_homes[name][site.terrain] or 0)
-        if v > 0 then
-          table.insert(choices, { name, v })
-          total = total + v
-        end
-      end
-      if total > 0 then
-        local roll, picked = random(1, math.max(1, math.floor(total))), nil
-        for _, c in ipairs(choices) do
-          roll = roll - c[2]
-          if roll <= 0 and picked == nil then
-            picked = c[1]
-          end
-        end
-        picked = picked or choices[1][1]
+      local picked = pick_species(site.terrain)
+      if picked ~= nil then
         edit.create_unit(animals, site.tile, find.unit_type(picked), 0, nil, -1)
       end
     end
@@ -693,6 +705,359 @@ function spawn_predators(turn, year)
 end
 
 signal.connect("turn_begin", "spawn_predators")
+
+-- Catastrophist: the balance of the Garden.
+--
+-- Before the Fall man is one more animal, and the beasts keep his numbers
+-- in check as foxes keep down the rabbits (a Lotka-Volterra cycle):
+-- * The beasts live on what they kill. Every person they take goes into a
+--   common larder and every beast eats from it each turn. While there is
+--   food to spare cubs are born near the people; when it runs out the
+--   hungriest beasts (those farthest from any people) die off.
+-- * A few people spread thinly through the endless jungle are seldom found;
+--   many are hunted hard. The chance that a beast beside its prey attacks
+--   rises steeply with that people's number of cities (an S-shaped curve,
+--   half its full strength at garden_notice cities), and where people are
+--   many more beasts are drawn in from the wild. A people down to its last
+--   few cities is not hunted in them at all.
+-- So men multiply, the beasts follow, men are thinned out, the beasts
+-- starve, and men multiply again; only the Fall breaks the cycle. A few of
+-- every kind always roam the Garden. The beasts move only as this script
+-- leads them (the Animal Kingdom AI is held still), and fights are decided
+-- here by Freeciv's combat odds. All this stops at the Fall, when the old
+-- rules (spawn_predators, predators_hunt_cities) take over.
+garden_larder = 0                -- food taken by the beasts and not yet eaten
+local garden_appetite = 0.12     -- food one beast eats a turn
+local garden_cub_cost = 1.5      -- food that raises one more beast
+local garden_max_cubs = 2        -- most beasts born in a turn, and one more
+local garden_cubs_per_cities = 3 -- for every this many cities
+local garden_notice = 9          -- cities at which half the hunts find prey
+local garden_hill = 4            -- how sharply hunting grows with the cities
+local garden_pounce = 0.6        -- chance a beast beside its prey attacks (at most)
+local garden_refuge = 3          -- a people with no more cities is not hunted in them
+local garden_draw = 0.1          -- beasts drawn in a turn per city, when hunting is best
+local garden_reach_sq = 36       -- how far (squared distance) beasts scent prey
+-- The fewest of each kind that always roam the Garden (they neither starve
+-- nor stay away for long).
+local garden_min = { ["Sabre-tooth Tiger"] = 2, ["Dinosaur"] = 2,
+                     ["Giant"] = 2, ["Griffin"] = 2, ["Horsemen"] = 2 }
+
+-- Combat strength, mirroring units.ruleset: attack (or defense), hit
+-- points, firepower; for beasts also the tiles they cover in a turn.
+local beast_stats = {
+  ["Sabre-tooth Tiger"] = { 3, 10, 1, 2 },
+  ["Dinosaur"] = { 6, 30, 1, 1 },
+  ["Giant"] = { 5, 20, 1, 1 },
+  ["Griffin"] = { 4, 10, 1, 3 },
+  ["Horsemen"] = { 2, 10, 1, 2 },
+}
+local defender_stats = {
+  ["Man"] = { 1, 10, 1 },
+  ["Settlers"] = { 1, 20, 1 },
+  ["Giant"] = { 4, 20, 1 },
+  ["Horsemen"] = { 1, 10, 1 },
+}
+local terrain_defense = { Jungle = 1.25, Forest = 1.25, Swamp = 1.25,
+                          Hills = 1.5, Mountains = 2 }
+
+-- Chance that an attacker wins, by Freeciv's rules of combat rounds.
+local function win_chance(a, ahp, afp, d, dhp, dfp)
+  local p = a / (a + d)
+  local need = math.ceil(dhp / afp)     -- rounds the attacker must win
+  local spare = math.ceil(ahp / dfp)    -- rounds it may lose
+  local total, comb, pn = 0, 1, p ^ need
+  for k = 0, spare - 1 do
+    if k > 0 then
+      comb = comb * (need - 1 + k) / k
+    end
+    total = total + comb * pn * (1 - p) ^ k
+  end
+  return total
+end
+
+-- Each person the beasts kill feeds them.
+function garden_unit_lost(unit, owner, reason, killer)
+  if not fall_done and killer ~= nil and owner ~= killer
+     and killer.nation:rule_name() == "Animal Kingdom" then
+    garden_larder = garden_larder + 1
+  end
+end
+signal.connect("unit_lost", "garden_unit_lost")
+
+local function garden_can_stand(name, tile)
+  local homes = predator_homes[name]
+  return homes ~= nil and homes[tile.terrain:rule_name()] ~= nil
+         and tile:num_units() == 0 and tile:city() == nil
+end
+
+-- How likely a beast beside a people's prey is to attack it.
+local function garden_hunt_chance(cities)
+  local c = cities ^ garden_hill
+  return garden_pounce * c / (c + garden_notice ^ garden_hill)
+end
+
+-- A random empty tile where the beast can live, at a squared distance from
+-- the city between near_sq and far_sq.
+local function garden_site(city, name, near_sq, far_sq)
+  local candidates = {}
+  for tile in city.tile:circle_iterate(far_sq) do
+    if tile:sq_distance(city.tile) >= near_sq and garden_can_stand(name, tile) then
+      table.insert(candidates, tile)
+    end
+  end
+  if #candidates == 0 then
+    return nil
+  end
+  return candidates[random(1, #candidates)]
+end
+
+-- A beast attacks the people on a tile.
+local function garden_pounce_on(beast, tile, animals, ncities)
+  local name = beast.utype:rule_name()
+  local st = beast_stats[name] or { 3, 10, 1, 1 }
+  local city = tile:city()
+  local best, best_d, best_hp, best_fp, best_v = nil, 0, 0, 0, -1
+  for u in tile:units_iterate() do
+    if u.owner ~= animals then
+      local ds = defender_stats[u.utype:rule_name()] or { 1, 10, 1 }
+      local v = ds[1] * ds[2] * ds[3]
+      if v > best_v then
+        best, best_d, best_hp, best_fp, best_v = u, ds[1], ds[2], ds[3], v
+      end
+    end
+  end
+  local carry_off = city ~= nil
+  if best ~= nil then
+    local d = best_d * (terrain_defense[tile.terrain:rule_name()] or 1)
+    if city ~= nil then
+      d = d * 1.5      -- fortified within the settlement
+    end
+    if random(1, 1000) > 1000 * win_chance(st[1], st[2], st[3], d, best_hp, best_fp) then
+      -- Driven off and killed.
+      edit.unit_kill(beast, "killed", best.owner)
+      return
+    end
+    local owner = best.owner
+    edit.unit_kill(best, "killed", animals)
+    if city == nil then
+      return
+    end
+    notify.player(owner, _("A wild beast breaks into %s and carries off one of its people!"),
+                  city.name)
+  elseif city ~= nil then
+    notify.player(city.owner, _("A wild beast mauls the people of %s!"), city.name)
+  end
+  if carry_off and city:exists() then
+    if city.size > 1 or ncities > garden_refuge then
+      garden_larder = garden_larder + 1
+      city:change_size(-1, nil)
+    end
+  end
+end
+
+function garden_turn(turn, year)
+  if fall_done then
+    return
+  end
+  local animals = find_animal_player()
+  if animals == nil then
+    return
+  end
+
+  -- The prey: cities, and people out in the open.
+  local ncities = {}
+  local prey = {}
+  local all_cities = {}
+  for p in players_iterate() do
+    if p ~= animals then
+      local n = 0
+      for c in p:cities_iterate() do
+        n = n + 1
+        table.insert(all_cities, c)
+      end
+      ncities[p.name] = n
+      for c in p:cities_iterate() do
+        if n > garden_refuge then
+          table.insert(prey, { tile = c.tile, owner = p })
+        end
+      end
+    end
+  end
+  for p in players_iterate() do
+    if p ~= animals then
+      for u in p:units_iterate() do
+        local t = u.tile
+        if t:city() == nil and t.terrain:class_name() ~= "Oceanic" then
+          table.insert(prey, { tile = t, owner = p })
+        end
+      end
+    end
+  end
+
+  -- The beasts stalk and attack.
+  local beasts, count = {}, {}
+  for u in animals:units_iterate() do
+    table.insert(beasts, u)
+  end
+  for _i, beast in ipairs(beasts) do
+    if beast:exists() then
+      local here = beast.tile
+      local target, best = nil, garden_reach_sq + 1
+      for _j, pr in ipairs(prey) do
+        local d = here:sq_distance(pr.tile)
+        if d < best then
+          target, best = pr, d
+        end
+      end
+      if target ~= nil then
+        local name = beast.utype:rule_name()
+        local steps = (beast_stats[name] or { 0, 0, 0, 1 })[4]
+        while best > 2 and steps > 0 do
+          local step, step_d = nil, best
+          for adj in here:square_iterate(1) do
+            local d = adj:sq_distance(target.tile)
+            if d < step_d and garden_can_stand(name, adj) then
+              step, step_d = adj, d
+            end
+          end
+          if step == nil then
+            break
+          end
+          edit.unit_teleport(beast, step, nil, false, false, false, false, false)
+          here, best, steps = step, step_d, steps - 1
+        end
+        if best <= 2 and target.owner.is_alive
+           and random(1, 1000) <= 1000 * garden_hunt_chance(ncities[target.owner.name] or 0) then
+          garden_pounce_on(beast, target.tile, animals, ncities[target.owner.name] or 0)
+        end
+      else
+        -- Nothing to hunt: it roams.
+        local name = beast.utype:rule_name()
+        local ways = {}
+        for adj in here:square_iterate(1) do
+          if garden_can_stand(name, adj) then
+            table.insert(ways, adj)
+          end
+        end
+        if #ways > 0 and random(1, 2) == 1 then
+          edit.unit_teleport(beast, ways[random(1, #ways)], nil, false, false, false, false, false)
+        end
+      end
+    end
+  end
+
+  -- The beasts eat, breed and starve. (Some cities may be gone now.)
+  all_cities = {}
+  for p in players_iterate() do
+    if p ~= animals then
+      for c in p:cities_iterate() do
+        table.insert(all_cities, c)
+      end
+    end
+  end
+  beasts = {}
+  for u in animals:units_iterate() do
+    local name = u.utype:rule_name()
+    count[name] = (count[name] or 0) + 1
+    table.insert(beasts, u)
+  end
+  garden_larder = garden_larder - garden_appetite * #beasts
+  if garden_larder < 0 then
+    -- The hungriest die: those farthest from any people.
+    local starving = math.floor(-garden_larder)
+    if random(1, 1000) <= 1000 * (-garden_larder - starving) then
+      starving = starving + 1
+    end
+    garden_larder = 0
+    local far = {}
+    for _i, u in ipairs(beasts) do
+      local nearest = 1000000
+      for _j, c in ipairs(all_cities) do
+        local d = u.tile:sq_distance(c.tile)
+        if d < nearest then
+          nearest = d
+        end
+      end
+      table.insert(far, { u = u, d = nearest + random(0, 9) })
+    end
+    table.sort(far, function(x, y) return x.d > y.d end)
+    for _i, f in ipairs(far) do
+      if starving <= 0 then
+        break
+      end
+      local name = f.u.utype:rule_name()
+      if f.u:exists() and (count[name] or 0) > (garden_min[name] or 0) then
+        count[name] = count[name] - 1
+        edit.unit_kill(f.u, "disbanded", nil)
+        starving = starving - 1
+      end
+    end
+  elseif #all_cities > 0 then
+    local cubs = math.min(garden_max_cubs + #all_cities // garden_cubs_per_cities,
+                          math.floor(garden_larder / garden_cub_cost))
+    for _i = 1, cubs do
+      local site = predator_site(all_cities[random(1, #all_cities)])
+      local picked = site and pick_species(site.terrain)
+      if picked ~= nil then
+        edit.create_unit(animals, site.tile, find.unit_type(picked), 0, nil, -1)
+        count[picked] = (count[picked] or 0) + 1
+        garden_larder = garden_larder - garden_cub_cost
+      end
+    end
+  end
+
+  -- Where people are many, more beasts are drawn in from the wild.
+  for p in players_iterate() do
+    local n = ncities[p.name] or 0
+    if p ~= animals and n > 0 then
+      local drawn = n * garden_draw * garden_hunt_chance(n) / garden_pounce
+      local whole = math.floor(drawn)
+      if random(1, 1000) <= 1000 * (drawn - whole) then
+        whole = whole + 1
+      end
+      local list = {}
+      for c in p:cities_iterate() do
+        table.insert(list, c)
+      end
+      for _i = 1, whole do
+        if #list > 0 then
+          local site = predator_site(list[random(1, #list)])
+          local picked = site and pick_species(site.terrain)
+          if picked ~= nil then
+            edit.create_unit(animals, site.tile, find.unit_type(picked), 0, nil, -1)
+            count[picked] = (count[picked] or 0) + 1
+          end
+        end
+      end
+    end
+  end
+
+  -- A few of every kind always wander in from the far jungle.
+  if #all_cities > 0 then
+    for name, least in pairs(garden_min) do
+      if (count[name] or 0) < least then
+        local site = garden_site(all_cities[random(1, #all_cities)], name,
+                                 garden_reach_sq + 13, 4 * garden_reach_sq)
+        if site ~= nil then
+          edit.create_unit(animals, site, find.unit_type(name), 0, nil, -1)
+        end
+      end
+    end
+  end
+end
+signal.connect("turn_begin", "garden_turn")
+
+-- In the Garden the beasts go only where the balance above leads them: the
+-- Animal Kingdom's own wandering and fighting is held back.
+function garden_hold_beasts(player, is_new_phase)
+  if fall_done or player.nation:rule_name() ~= "Animal Kingdom" then
+    return
+  end
+  for u in player:units_iterate() do
+    edit.unit_add_movepoints(u, -1000000)
+  end
+end
+signal.connect("player_phase_begin", "garden_hold_beasts")
 
 
 -- Catastrophist: the Flood.
@@ -1231,6 +1596,9 @@ local function predator_can_stand_on(unit, tile)
 end
 
 function predators_hunt_cities(turn, year)
+  if not fall_done then
+    return    -- before the Fall see garden_turn
+  end
   local animals = find_animal_player()
   if animals == nil then
     return
