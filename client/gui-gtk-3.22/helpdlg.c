@@ -993,7 +993,12 @@ static void help_update_unit_type(const struct help_item *pitem,
   struct unit_type *utype = unit_type_by_translated_name(title);
 
   if (utype) {
-    sprintf(buf, "%d", utype_build_shield_cost_base(utype));
+    if (utype_has_flag(utype, UTYF_NOBUILD)) {
+      /* It can't be built, so it has no cost to show. */
+      sprintf(buf, "-");
+    } else {
+      sprintf(buf, "%d", utype_build_shield_cost_base(utype));
+    }
     gtk_label_set_text(GTK_LABEL(help_ulabel[0][1]), buf);
     sprintf(buf, "%d", utype->attack_strength);
     gtk_label_set_text(GTK_LABEL(help_ulabel[0][4]), buf);

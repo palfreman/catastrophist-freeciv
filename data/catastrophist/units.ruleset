@@ -29,6 +29,7 @@ flags =
   { "name", "helptxt"
     _("Male"), _("A man: a city needs at least one male unit in it to grow.")
     _("ArkBuilder"), _("Can build an Ark, while a male unit supervises on the same tile.")
+    _("Beast"), _("A wild beast: it lives in the wild and cannot be built or controlled.")
     _("Fortress"), _("Can build Forts and Fortresses.")
     _("Transform")
     _("AirAttacker"), _("Very bad at attacking AEGIS.")
@@ -1272,8 +1273,8 @@ helptext      = _("\
 A horse, broken in and ridden to war. Horses are fast and eat meat as\
  readily as grass.\
 "), _("\
-Wild horses roam the grasslands and plains and attack people like any\
- other beast. A wild horse that is beaten in a fight is sometimes broken\
+Wild horses roam the grasslands and plains, and are sometimes found in\
+ the jungle; they attack people like any other beast. A wild horse that is beaten in a fight is sometimes broken\
  in and joins the side that beat it. Once Horseback Riding is known,\
  horses can also be raised in cities.\
 ")
@@ -3055,11 +3056,23 @@ uk_shield     = 0
 uk_food       = 0
 uk_gold       = 0
 tp_defense    = "Alight"
-flags         = "Male", "NoBuild", "Cant_Fortify", "Unbribable", "HasNoZOC",
+flags         = "Beast", "NoBuild", "Cant_Fortify", "Unbribable", "HasNoZOC",
                 "NoVeteran", "Flagless"
+; No veteran levels (level name is never displayed)
+veteran_names = _("green")
+veteran_base_raise_chance = 0
+veteran_work_raise_chance = 0
+veteran_power_fact = 100
+veteran_move_bonus = 0
 roles         = ""
 helptext      = _("\
-A wild predator of forest and grassland.\
+A wild predator, at home in the jungle that covers the world before the\
+ Fall, and afterwards in forest, grassland and plains.\
+"), _("\
+Sabre-tooth tigers cannot be built or tamed: they live wild and multiply\
+ as people do. Before the Fall they can be thinned by hunting but never\
+ wiped out; after it, a people that hunts them hard enough can drive them\
+ to extinction.\
 ")
 
 [unit_griffin]
@@ -3088,12 +3101,22 @@ uk_shield     = 0
 uk_food       = 0
 uk_gold       = 0
 tp_defense    = "Alight"
-flags         = "Male", "NoBuild", "Cant_Fortify", "Unbribable", "HasNoZOC",
+flags         = "Beast", "NoBuild", "Cant_Fortify", "Unbribable", "HasNoZOC",
                 "NoVeteran", "Flagless"
+; No veteran levels (level name is never displayed)
+veteran_names = _("green")
+veteran_base_raise_chance = 0
+veteran_work_raise_chance = 0
+veteran_power_fact = 100
+veteran_move_bonus = 0
 roles         = ""
 helptext      = _("\
-A great winged predator of the hills, mountains and deserts. It flies, so\
- it can cross the sea, attack ships, and ignore City Walls.\
+A great winged predator of the hills, mountains and deserts, and seldom\
+ seen in the jungle. It flies, so it can cross the sea, attack ships, and\
+ ignore City Walls.\
+"), _("\
+Griffins cannot be built or tamed. They fly above the Flood, and are\
+ among the first beasts seen after it.\
 ")
 
 [unit_dinosaur]
@@ -3122,11 +3145,20 @@ uk_shield     = 0
 uk_food       = 0
 uk_gold       = 0
 tp_defense    = "Alight"
-flags         = "Male", "NoBuild", "Cant_Fortify", "Unbribable", "HasNoZOC",
+flags         = "Beast", "NoBuild", "Cant_Fortify", "Unbribable", "HasNoZOC",
                 "NoVeteran", "Flagless"
+; No veteran levels (level name is never displayed)
+veteran_names = _("green")
+veteran_base_raise_chance = 0
+veteran_work_raise_chance = 0
+veteran_power_fact = 100
+veteran_move_bonus = 0
 roles         = ""
 helptext      = _("\
-A huge predator of jungle and swamp.\
+A huge predator, at home in the jungle and the swamps. Dinosaurs cannot be\
+ built or tamed.\
+"), _("\
+The Flood wipes them out: no dinosaur is seen after it.\
 ")
 
 [unit_giant]
@@ -3157,14 +3189,25 @@ uk_gold       = 0
 tp_defense    = "Alight"
 flags         = "Male", "NoBuild", "Cant_Fortify", "Unbribable", "HasNoZOC",
                 "NoVeteran", "Flagless"
+; No veteran levels (level name is never displayed)
+veteran_names = _("green")
+veteran_base_raise_chance = 0
+veteran_work_raise_chance = 0
+veteran_power_fact = 100
+veteran_move_bonus = 0
 roles         = ""
 helptext      = _("\
-A giant of the old world, found on grassland, plains, hills and in the\
- mountains.\
+A giant of the old world, at home on grassland, plains, forest, hills,\
+ mountains and tundra, and sometimes found in the jungle.\
+"), _("\
+Giants cannot be built, but a giant beaten in a fight sometimes bows his\
+ head and takes service with the side that beat him. A giant in your\
+ service counts as a man in a city.\
+"), _("\
+Giants cannot board an Ark. When the Flood comes they walk away into the\
+ waters, and return after it diminished, as Fallen Giants.\
 ")
 
-; The Ark that floats free when the Flood comes. It is never built: the
-; flood script creates it where a land Ark stood.
 [unit_ark]
 name          = _("Ark")
 class         = "Sea"
@@ -3228,8 +3271,19 @@ uk_gold       = 0
 tp_defense    = "Alight"
 flags         = "Male", "NoBuild", "Cant_Fortify", "Unbribable", "HasNoZOC",
                 "NoVeteran", "Flagless"
+; No veteran levels (level name is never displayed)
+veteran_names = _("green")
+veteran_base_raise_chance = 0
+veteran_work_raise_chance = 0
+veteran_power_fact = 100
+veteran_move_bonus = 0
 roles         = ""
 helptext      = _("\
 What the Flood left of the Giants: no longer great in strength or speed,\
- and easily killed.\
+ and easily killed. They are found on grassland, plains, forest, hills,\
+ mountains and tundra.\
+"), _("\
+Fallen giants cannot be built, but one beaten in a fight sometimes takes\
+ service with the side that beat him, and counts as a man in a city.\
 ")
+
