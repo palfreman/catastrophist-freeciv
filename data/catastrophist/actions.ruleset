@@ -379,53 +379,58 @@ ui_name = _("%sKeep moving%s")
 [enabler_sabotage_city]
 action        = "Sabotage City"
 actor_reqs    =
-    { "type",         "name",          "range", "present"
-      "UnitTypeFlag", "Diplomat",      "Local", TRUE
-      "DiplRel",      "War",           "Local", TRUE
-      "UnitState",    "OnLivableTile", "Local", TRUE
-      "MinMoveFrags", "1",             "Local", TRUE
-      "UnitTypeFlag", "Spy",           "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Diplomat", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "War", "Local", TRUE, FALSE, FALSE
+      "UnitState", "OnLivableTile", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Spy", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_sabotage_city_spy]
 action        = "Sabotage City Escape"
 actor_reqs    =
-    { "type",         "name",          "range"
-      "UnitTypeFlag", "Spy",           "Local"
-      "DiplRel",      "War",           "Local"
-      "UnitState",    "OnLivableTile", "Local"
-      "MinMoveFrags", "1",             "Local"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Spy", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "War", "Local", TRUE, FALSE, FALSE
+      "UnitState", "OnLivableTile", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_sabotage_city_target]
 action        = "Targeted Sabotage City Escape"
 actor_reqs    =
-    { "type",         "name",          "range"
-      "DiplRel",      "War",           "Local"
-      "UnitTypeFlag", "Spy",           "Local"
-      "UnitState",    "OnLivableTile", "Local"
-      "MinMoveFrags", "1",             "Local"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "DiplRel", "War", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Spy", "Local", TRUE, FALSE, FALSE
+      "UnitState", "OnLivableTile", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_sabotage_city_production]
 action        = "Sabotage City Production Escape"
 actor_reqs    =
-    { "type",         "name",          "range"
-      "DiplRel",      "War",           "Local"
-      "UnitTypeFlag", "Spy",           "Local"
-      "UnitState",    "OnLivableTile", "Local"
-      "MinMoveFrags", "1",             "Local"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "DiplRel", "War", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Spy", "Local", TRUE, FALSE, FALSE
+      "UnitState", "OnLivableTile", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_establish_embassy]
 action        = "Establish Embassy Stay"
 actor_reqs    =
-    { "type",         "name",             "range", "present"
-      "UnitTypeFlag", "Diplomat",         "Local", TRUE
-      "MinMoveFrags", "1",                "Local", TRUE
-      "DiplRel",      "Foreign",          "Local", TRUE
-      "DiplRel",      "Has real embassy", "Local", FALSE
-      "UnitTypeFlag", "Spy",              "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Diplomat", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Foreign", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Has real embassy", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Spy", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",        "name",      "range", "present"
@@ -435,11 +440,12 @@ target_reqs   =
 [enabler_establish_embassy_spy]
 action        = "Establish Embassy"
 actor_reqs    =
-    { "type",         "name",             "range", "present"
-      "UnitTypeFlag", "Spy",              "Local", TRUE
-      "MinMoveFrags", "1",                "Local", TRUE
-      "DiplRel",      "Foreign",          "Local", TRUE
-      "DiplRel",      "Has real embassy", "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Spy", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Foreign", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Has real embassy", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs  =
     { "type",        "name",      "range", "present"
@@ -449,11 +455,12 @@ target_reqs  =
 [enabler_establish_embassy_explorer]
 action        = "Establish Embassy Stay"
 actor_reqs    =
-    { "type",         "name",             "range", "present"
-      "UnitType",     "Explorer",         "Local", TRUE
-      "MinMoveFrags", "1",                "Local", TRUE
-      "DiplRel",      "Foreign",          "Local", TRUE
-      "DiplRel",      "Has real embassy", "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitType", "Explorer", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Foreign", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Has real embassy", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs  =
     { "type",        "name",      "range", "present"
@@ -463,40 +470,44 @@ target_reqs  =
 [enabler_investigate_city]
 action        = "Investigate City"
 actor_reqs    =
-    { "type",         "name",     "range", "present"
-      "UnitTypeFlag", "Diplomat", "Local", TRUE
-      "MinMoveFrags", "1",        "Local", TRUE
-      "DiplRel",      "Foreign",  "Local", TRUE
-      "UnitTypeFlag", "Spy",      "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Diplomat", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Foreign", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Spy", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_investigate_city_spy]
 action        = "Investigate City"
 actor_reqs    =
-    { "type",         "name",    "range"
-      "UnitTypeFlag", "Spy",     "Local"
-      "MinMoveFrags", "1",       "Local"
-      "DiplRel",      "Foreign", "Local"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Spy", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Foreign", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_investigate_city_explorer]
 action        = "Investigate City"
 actor_reqs    =
-    { "type",   "name", "range"
-      "UnitType", "Explorer", "Local"
-      "MinMoveFrags", "1", "Local"
-      "DiplRel", "Foreign", "Local"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitType", "Explorer", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Foreign", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_steal_tech_random]
 action        = "Steal Tech"
 actor_reqs    =
-    { "type",         "name",          "range", "present"
-      "UnitTypeFlag", "Spy",           "Local", FALSE
-      "UnitTypeFlag", "Diplomat",      "Local", TRUE
-      "UnitState",    "OnLivableTile", "Local", TRUE
-      "MinMoveFrags", "1",             "Local", TRUE
-      "DiplRel",      "Foreign",       "Local", TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Spy", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Diplomat", "Local", TRUE, FALSE, FALSE
+      "UnitState", "OnLivableTile", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Foreign", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",        "name",      "range",  "present"
@@ -506,11 +517,12 @@ target_reqs   =
 [enabler_steal_tech_random_esc]
 action        = "Steal Tech Escape Expected"
 actor_reqs    =
-    { "type",         "name",          "range"
-      "UnitTypeFlag", "Spy",           "Local"
-      "UnitState",    "OnLivableTile", "Local"
-      "MinMoveFrags", "1",             "Local"
-      "DiplRel",      "Foreign",       "Local"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Spy", "Local", TRUE, FALSE, FALSE
+      "UnitState", "OnLivableTile", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Foreign", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",        "name",      "range",  "present"
@@ -520,11 +532,12 @@ target_reqs   =
 [enabler_steal_tech_target]
 action        = "Targeted Steal Tech Escape Expected"
 actor_reqs    =
-    { "type",         "name",          "range"
-      "UnitTypeFlag", "Spy",           "Local"
-      "UnitState",    "OnLivableTile", "Local"
-      "MinMoveFrags", "1",             "Local"
-      "DiplRel",      "Foreign",       "Local"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Spy", "Local", TRUE, FALSE, FALSE
+      "UnitState", "OnLivableTile", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Foreign", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",   "name", "range", "present"
@@ -534,11 +547,12 @@ target_reqs   =
 [enabler_poison_city]
 action        = "Poison City Escape"
 actor_reqs    =
-    { "type",         "name",          "range"
-      "UnitTypeFlag", "Spy",           "Local"
-      "DiplRel",      "War",           "Local"
-      "UnitState",    "OnLivableTile", "Local"
-      "MinMoveFrags", "1",             "Local"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Spy", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "War", "Local", TRUE, FALSE, FALSE
+      "UnitState", "OnLivableTile", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",   "name", "range"
@@ -548,14 +562,15 @@ target_reqs   =
 [enabler_incite_city]
 action        = "Incite City"
 actor_reqs    =
-    { "type",         "name",          "range", "present"
-      "UnitTypeFlag", "Diplomat",      "Local", TRUE
-      "DiplRel",      "Alliance",      "Local", FALSE
-      "DiplRel",      "Team",          "Local", FALSE
-      "UnitState",    "OnLivableTile", "Local", TRUE
-      "MinMoveFrags", "1",             "Local", TRUE
-      "DiplRel",      "Foreign",       "Local", TRUE
-      "UnitTypeFlag", "Spy",           "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Diplomat", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Alliance", "Local", FALSE, FALSE, FALSE
+      "DiplRel", "Team", "Local", FALSE, FALSE, FALSE
+      "UnitState", "OnLivableTile", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Foreign", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Spy", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",     "name",                  "range", "present"
@@ -568,13 +583,14 @@ target_reqs   =
 [enabler_incite_city_spy]
 action        = "Incite City Escape"
 actor_reqs    =
-    { "type",         "name",          "range", "present"
-      "UnitTypeFlag", "Spy",           "Local", TRUE
-      "DiplRel",      "Alliance",      "Local", FALSE
-      "DiplRel",      "Team",          "Local", FALSE
-      "UnitState",    "OnLivableTile", "Local", TRUE
-      "MinMoveFrags", "1",             "Local", TRUE
-      "DiplRel",      "Foreign",       "Local", TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Spy", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Alliance", "Local", FALSE, FALSE, FALSE
+      "DiplRel", "Team", "Local", FALSE, FALSE, FALSE
+      "UnitState", "OnLivableTile", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Foreign", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",     "name",                  "range", "present"
@@ -587,14 +603,15 @@ target_reqs   =
 [enabler_bribe_unit]
 action        = "Bribe Unit"
 actor_reqs    =
-    { "type",         "name",          "range", "present"
-      "UnitTypeFlag", "Diplomat",      "Local", TRUE
-      "UnitState",    "HasHomeCity",   "Local", TRUE
-      "DiplRel",      "Alliance",      "Local", FALSE
-      "DiplRel",      "Team",          "Local", FALSE
-      "UnitState",    "OnLivableTile", "Local", TRUE
-      "MinMoveFrags", "1",             "Local", TRUE
-      "DiplRel",      "Foreign",       "Local", TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Diplomat", "Local", TRUE, FALSE, FALSE
+      "UnitState", "HasHomeCity", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Alliance", "Local", FALSE, FALSE, FALSE
+      "DiplRel", "Team", "Local", FALSE, FALSE, FALSE
+      "UnitState", "OnLivableTile", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Foreign", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",           "name",       "range", "present"
@@ -606,11 +623,12 @@ target_reqs   =
 [enabler_sabotage_unit]
 action        = "Sabotage Unit Escape"
 actor_reqs    =
-    { "type",         "name",          "range"
-      "UnitTypeFlag", "Spy",           "Local"
-      "DiplRel",      "War",           "Local"
-      "UnitState",    "OnLivableTile", "Local"
-      "MinMoveFrags", "1",             "Local"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Spy", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "War", "Local", TRUE, FALSE, FALSE
+      "UnitState", "OnLivableTile", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",   "name", "range", "present"
@@ -622,13 +640,14 @@ target_reqs   =
 [enabler_eliminate_spy]
 action        = "Spy Attack"
 actor_reqs    =
-    { "type",         "name",          "range", "present"
-      "UnitTypeFlag", "Spy",           "Local", TRUE
-      "UnitState",    "OnLivableTile", "Local", TRUE
-      "MinMoveFrags", "1",             "Local", TRUE
-      "DiplRel",      "Alliance",      "Local", FALSE
-      "DiplRel",      "Team",          "Local", FALSE
-      "DiplRel",      "Foreign",       "Local", TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Spy", "Local", TRUE, FALSE, FALSE
+      "UnitState", "OnLivableTile", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Alliance", "Local", FALSE, FALSE, FALSE
+      "DiplRel", "Team", "Local", FALSE, FALSE, FALSE
+      "DiplRel", "Foreign", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",   "name", "range", "present"
@@ -638,22 +657,24 @@ target_reqs   =
 [enabler_trade_route]
 action        = "Establish Trade Route"
 actor_reqs    =
-    { "type",         "name",        "range", "present"
-      "UnitTypeFlag", "TradeRoute",  "Local", TRUE
-      "MinMoveFrags", "1",           "Local", TRUE
-      "UnitState",    "HasHomeCity", "Local", TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "TradeRoute", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "UnitState", "HasHomeCity", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_help_build_wonder]
 action        = "Help Wonder"
 actor_reqs    =
-    { "type",         "name",       "range", "present"
-      "UnitTypeFlag", "HelpWonder", "Local", TRUE
-      "DiplRel",      "Armistice",  "Local", FALSE
-      "DiplRel",      "War",        "Local", FALSE
-      "DiplRel",      "Cease-fire", "Local", FALSE
-      "DiplRel",      "Peace",      "Local", FALSE
-      "MinMoveFrags", "1",          "Local", TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "HelpWonder", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Armistice", "Local", FALSE, FALSE, FALSE
+      "DiplRel", "War", "Local", FALSE, FALSE, FALSE
+      "DiplRel", "Cease-fire", "Local", FALSE, FALSE, FALSE
+      "DiplRel", "Peace", "Local", FALSE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",   "name", "range", "present", "quiet"
@@ -664,29 +685,32 @@ target_reqs   =
 [enabler_disband_unit_recover]
 action        = "Disband Unit Recover"
 actor_reqs    =
-    { "type",         "name",          "range", "present"
-      "UnitTypeFlag", "EvacuateFirst", "Local", FALSE
-      "DiplRel",      "War",           "Local", FALSE
-      "DiplRel",      "Cease-fire",    "Local", FALSE
-      "DiplRel",      "Armistice",     "Local", FALSE
-      "DiplRel",      "Peace",         "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "EvacuateFirst", "Local", FALSE, FALSE, FALSE
+      "DiplRel", "War", "Local", FALSE, FALSE, FALSE
+      "DiplRel", "Cease-fire", "Local", FALSE, FALSE, FALSE
+      "DiplRel", "Armistice", "Local", FALSE, FALSE, FALSE
+      "DiplRel", "Peace", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_disband_unit]
 action        = "Disband Unit"
 actor_reqs    =
-    { "type",         "name",          "range", "present"
-      "UnitTypeFlag", "EvacuateFirst", "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "EvacuateFirst", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_capture]
 action        = "Capture Units"
 actor_reqs    =
-    { "type",         "name",     "range", "present"
-      "UnitTypeFlag", "Capturer", "Local", TRUE
-      "DiplRel",      "War",      "Local", TRUE
-      "MinMoveFrags", "1",        "Local", TRUE
-      "DiplRel",      "Foreign",  "Local", TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Capturer", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "War", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Foreign", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",         "name",         "range", "present"
@@ -698,11 +722,12 @@ target_reqs   =
 [enabler_bombard_city]
 action        = "Bombard"
 actor_reqs    =
-    { "type",         "name",        "range", "present"
-      "UnitTypeFlag", "Bombarder",   "Local", TRUE
-      "UnitState",    "Transported", "Local", FALSE
-      "MinMoveFrags", "1",           "Local", TRUE
-      "DiplRel",      "War",         "Local", TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Bombarder", "Local", TRUE, FALSE, FALSE
+      "UnitState", "Transported", "Local", FALSE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "War", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",             "name",    "range", "present"
@@ -713,11 +738,12 @@ target_reqs   =
 [enabler_bombard_no_city]
 action        = "Bombard"
 actor_reqs    =
-    { "type",         "name",        "range", "present"
-      "UnitTypeFlag", "Bombarder",   "Local", TRUE
-      "UnitState",    "Transported", "Local", FALSE
-      "MinMoveFrags", "1",           "Local", TRUE
-      "DiplRel",      "War",         "Local", TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Bombarder", "Local", TRUE, FALSE, FALSE
+      "UnitState", "Transported", "Local", FALSE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "War", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",         "name",    "range", "present"
@@ -728,10 +754,11 @@ target_reqs   =
 [enabler_build_city_pioneer]
 action        = "Found City"
 actor_reqs    =
-    { "type",         "name",          "range"
-      "UnitTypeFlag", "Cities",        "Local"
-      "UnitState",    "OnLivableTile", "Local"
-      "MinMoveFrags", "1",             "Local"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Cities", "Local", TRUE, FALSE, FALSE
+      "UnitState", "OnLivableTile", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",   "name", "range", "present"
@@ -742,11 +769,12 @@ target_reqs   =
 [enabler_build_city_domestic]
 action        = "Found City"
 actor_reqs    =
-    { "type",         "name",          "range", "present"
-      "UnitTypeFlag", "Cities",        "Local", TRUE
-      "UnitState",    "OnLivableTile", "Local", TRUE
-      "MinMoveFrags", "1",             "Local", TRUE
-      "DiplRel",      "Foreign",       "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Cities", "Local", TRUE, FALSE, FALSE
+      "UnitState", "OnLivableTile", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Foreign", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",        "name",     "range", "present"
@@ -757,35 +785,39 @@ target_reqs   =
 [enabler_join_city]
 action        = "Join City"
 actor_reqs    =
-    { "type",         "name",      "range", "present"
-      "UnitTypeFlag", "AddToCity", "Local", TRUE
-      "DiplRel",      "Foreign",   "Local", FALSE
-      "MinMoveFrags", "1",         "Local", TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "AddToCity", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Foreign", "Local", FALSE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_nuke]
 action        = "Explode Nuclear"
 actor_reqs    =
-    { "type",         "name",    "range", "present"
-      "UnitTypeFlag", "Nuclear", "Local", TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Nuclear", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_nuke_city]
 action        = "Nuke City"
 actor_reqs    =
-    { "type",         "name",    "range"
-      "UnitTypeFlag", "Nuclear", "Local"
-      "MinMoveFrags", "1",       "Local"
-      "DiplRel",      "War",     "Local"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Nuclear", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "War", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_nuke_units]
 action        = "Nuke Units"
 actor_reqs    =
-    { "type",         "name",    "range"
-      "UnitTypeFlag", "Nuclear", "Local"
-      "MinMoveFrags", "1",       "Local"
-      "DiplRel",      "War",     "Local"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Nuclear", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "War", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",     "name",   "range", "present"
@@ -828,12 +860,13 @@ actor_reqs    =
 [enabler_ransom_from_native]
 action        = "Collect Ransom"
 actor_reqs    =
-    { "type",          "name",         "range", "present"
-      "UnitTypeFlag",  "NonMil",       "Local", FALSE
-      "UnitClassFlag", "Missile",      "Local", FALSE
-      "MinMoveFrags",  "1",            "Local", TRUE
-      "UnitState",     "OnNativeTile", "Local", TRUE
-      "DiplRel",       "War",          "Local", TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "NonMil", "Local", FALSE, FALSE, FALSE
+      "UnitClassFlag", "Missile", "Local", FALSE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "UnitState", "OnNativeTile", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "War", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",          "name",         "range"
@@ -843,12 +876,13 @@ target_reqs   =
 [enabler_ransom_marines]
 action        = "Collect Ransom"
 actor_reqs    =
-    { "type",          "name",         "range", "present"
-      "UnitTypeFlag",  "NonMil",       "Local", FALSE
-      "UnitClassFlag", "Missile",      "Local", FALSE
-      "MinMoveFrags",  "1",            "Local", TRUE
-      "UnitTypeFlag",  "Marines",      "Local", TRUE
-      "DiplRel",       "War",          "Local", TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "NonMil", "Local", FALSE, FALSE, FALSE
+      "UnitClassFlag", "Missile", "Local", FALSE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Marines", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "War", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",          "name",         "range"
@@ -858,12 +892,13 @@ target_reqs   =
 [enabler_ransom_att_from_non_native]
 action        = "Collect Ransom"
 actor_reqs    =
-    { "type",          "name",             "range", "present"
-      "UnitTypeFlag",  "NonMil",           "Local", FALSE
-      "UnitClassFlag", "Missile",          "Local", FALSE
-      "MinMoveFrags",  "1",                "Local", TRUE
-      "UnitClassFlag", "AttFromNonNative", "Local", TRUE
-      "DiplRel",       "War",              "Local", TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "NonMil", "Local", FALSE, FALSE, FALSE
+      "UnitClassFlag", "Missile", "Local", FALSE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "UnitClassFlag", "AttFromNonNative", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "War", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",          "name",             "range"
@@ -873,23 +908,25 @@ target_reqs   =
 [enabler_explode_missile]
 action        = "Suicide Attack"
 actor_reqs    =
-    { "type",          "name",    "range", "present"
-      "UnitTypeFlag",  "NonMil",  "Local", FALSE
-      "UnitClassFlag", "Missile", "Local", TRUE
-      "MinMoveFrags",  "1",       "Local", TRUE
-      "DiplRel",       "War",     "Local", TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "NonMil", "Local", FALSE, FALSE, FALSE
+      "UnitClassFlag", "Missile", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "War", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_conquer_city_native]
 action        = "Conquer City Shrink"
 actor_reqs    =
-    { "type",           "name",           "range",  "present"
-      "UnitClassFlag",  "CanOccupyCity",  "Local",  TRUE
-      "UnitTypeFlag",   "NonMil",         "Local",  FALSE
-      "DiplRel",        "War",            "Local",  TRUE
-      "MinMoveFrags",   "1",              "Local",  TRUE
-      "UnitState",      "OnLivableTile",  "Local",  TRUE
-      "Nation",         "Animal Kingdom", "Player", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitClassFlag", "CanOccupyCity", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "NonMil", "Local", FALSE, FALSE, FALSE
+      "DiplRel", "War", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "UnitState", "OnLivableTile", "Local", TRUE, FALSE, FALSE
+      "Nation", "Animal Kingdom", "Player", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",           "name",           "range",  "present"
@@ -899,14 +936,15 @@ target_reqs   =
 [enabler_conquer_city_marines]
 action        = "Conquer City Shrink 2"
 actor_reqs    =
-    { "type",           "name",           "range",  "present"
-      "UnitClassFlag",  "CanOccupyCity",  "Local",  TRUE
-      "UnitTypeFlag",   "NonMil",         "Local",  FALSE
-      "DiplRel",        "War",            "Local",  TRUE
-      "MinMoveFrags",   "1",              "Local",  TRUE
-      "UnitTypeFlag",   "Marines",        "Local",  TRUE
-      "UnitState",      "OnLivableTile",  "Local",  FALSE
-      "Nation",         "Animal Kingdom", "Player", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitClassFlag", "CanOccupyCity", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "NonMil", "Local", FALSE, FALSE, FALSE
+      "DiplRel", "War", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Marines", "Local", TRUE, FALSE, FALSE
+      "UnitState", "OnLivableTile", "Local", FALSE, FALSE, FALSE
+      "Nation", "Animal Kingdom", "Player", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",           "name",           "range",  "present"
@@ -916,31 +954,34 @@ target_reqs   =
 [enabler_change_home_city]
 action        = "Home City"
 actor_reqs    =
-    { "type",         "name",        "range", "present"
-      "UnitTypeFlag", "NoHome",      "Local", FALSE
-      "UnitState",    "HasHomeCity", "Local", TRUE
-      "DiplRel",      "Foreign",     "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "NoHome", "Local", FALSE, FALSE, FALSE
+      "UnitState", "HasHomeCity", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Foreign", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_change_home_city_diplo]
 action        = "Home City"
 actor_reqs    =
-    { "type",         "name",     "range", "present"
-      "UnitTypeFlag", "Diplomat", "Local", TRUE
-      "DiplRel",      "Foreign",  "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Diplomat", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Foreign", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_paradrop_base_to_claimed]
 action        = "Paradrop Unit Enter"
 actor_reqs    =
-    { "type",          "name",         "range", "present"
-      "UnitTypeFlag",  "Paratroopers", "Local", TRUE
-      "MinMoveFrags",  "6",            "Local", TRUE
-      "UnitState",     "Transporting", "Local", FALSE
-      "ExtraFlag",     "ParadropFrom", "Tile",  TRUE
-      "DiplRel",       "Peace",        "Local", FALSE
-      "DiplRel",       "War",          "Local", FALSE
-      "UnitClassFlag", "HutFrighten",  "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Paratroopers", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "6", "Local", TRUE, FALSE, FALSE
+      "UnitState", "Transporting", "Local", FALSE, FALSE, FALSE
+      "ExtraFlag", "ParadropFrom", "Tile", TRUE, FALSE, FALSE
+      "DiplRel", "Peace", "Local", FALSE, FALSE, FALSE
+      "DiplRel", "War", "Local", FALSE, FALSE, FALSE
+      "UnitClassFlag", "HutFrighten", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",     "name",    "range", "present"
@@ -950,12 +991,13 @@ target_reqs   =
 [enabler_paradrop_base_to_unclaimed]
 action        = "Paradrop Unit Enter"
 actor_reqs    =
-    { "type",          "name",         "range", "present"
-      "UnitTypeFlag",  "Paratroopers", "Local", TRUE
-      "MinMoveFrags",  "6",            "Local", TRUE
-      "UnitState",     "Transporting", "Local", FALSE
-      "ExtraFlag",     "ParadropFrom", "Tile",  TRUE
-      "UnitClassFlag", "HutFrighten",  "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Paratroopers", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "6", "Local", TRUE, FALSE, FALSE
+      "UnitState", "Transporting", "Local", FALSE, FALSE, FALSE
+      "ExtraFlag", "ParadropFrom", "Tile", TRUE, FALSE, FALSE
+      "UnitClassFlag", "HutFrighten", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",     "name",    "range", "present"
@@ -965,16 +1007,17 @@ target_reqs   =
 [enabler_paradrop_base_to_war_conquer]
 action        = "Paradrop Unit Enter Conquer"
 actor_reqs    =
-    { "type",          "name",           "range",  "present"
-      "UnitTypeFlag",  "Paratroopers",   "Local",  TRUE
-      "MinMoveFrags",  "6",              "Local",  TRUE
-      "UnitState",     "Transporting",   "Local",  FALSE
-      "ExtraFlag",     "ParadropFrom",   "Tile",   TRUE
-      "DiplRel",       "War",            "Local",  TRUE
-      "UnitClassFlag", "CanOccupyCity",  "Local",  TRUE
-      "UnitTypeFlag",  "NonMil",         "Local",  FALSE
-      "UnitClassFlag", "HutFrighten",    "Local",  FALSE
-      "Nation",        "Animal Kingdom", "Player", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Paratroopers", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "6", "Local", TRUE, FALSE, FALSE
+      "UnitState", "Transporting", "Local", FALSE, FALSE, FALSE
+      "ExtraFlag", "ParadropFrom", "Tile", TRUE, FALSE, FALSE
+      "DiplRel", "War", "Local", TRUE, FALSE, FALSE
+      "UnitClassFlag", "CanOccupyCity", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "NonMil", "Local", FALSE, FALSE, FALSE
+      "UnitClassFlag", "HutFrighten", "Local", FALSE, FALSE, FALSE
+      "Nation", "Animal Kingdom", "Player", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",     "name",    "range", "present"
@@ -984,14 +1027,15 @@ target_reqs   =
 [enabler_paradrop_city_to_claimed]
 action        = "Paradrop Unit Enter"
 actor_reqs    =
-    { "type",          "name",         "range", "present"
-      "UnitTypeFlag",  "Paratroopers", "Local", TRUE
-      "MinMoveFrags",  "6",            "Local", TRUE
-      "UnitState",     "Transporting", "Local", FALSE
-      "CityTile",      "Center",       "Tile",  TRUE
-      "DiplRel",       "Peace",        "Local", FALSE
-      "DiplRel",       "War",          "Local", FALSE
-      "UnitClassFlag", "HutFrighten",  "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Paratroopers", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "6", "Local", TRUE, FALSE, FALSE
+      "UnitState", "Transporting", "Local", FALSE, FALSE, FALSE
+      "CityTile", "Center", "Tile", TRUE, FALSE, FALSE
+      "DiplRel", "Peace", "Local", FALSE, FALSE, FALSE
+      "DiplRel", "War", "Local", FALSE, FALSE, FALSE
+      "UnitClassFlag", "HutFrighten", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",     "name",    "range", "present"
@@ -1001,12 +1045,13 @@ target_reqs   =
 [enabler_paradrop_city_to_unclaimed]
 action        = "Paradrop Unit Enter"
 actor_reqs    =
-    { "type",          "name",         "range", "present"
-      "UnitTypeFlag",  "Paratroopers", "Local", TRUE
-      "MinMoveFrags",  "6",            "Local", TRUE
-      "UnitState",     "Transporting", "Local", FALSE
-      "CityTile",      "Center",       "Tile",  TRUE
-      "UnitClassFlag", "HutFrighten",  "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Paratroopers", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "6", "Local", TRUE, FALSE, FALSE
+      "UnitState", "Transporting", "Local", FALSE, FALSE, FALSE
+      "CityTile", "Center", "Tile", TRUE, FALSE, FALSE
+      "UnitClassFlag", "HutFrighten", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",     "name",    "range", "present"
@@ -1016,16 +1061,17 @@ target_reqs   =
 [enabler_paradrop_city_to_war_conquer]
 action        = "Paradrop Unit Enter Conquer"
 actor_reqs    =
-    { "type",          "name",           "range",  "present"
-      "UnitTypeFlag",  "Paratroopers",   "Local",  TRUE
-      "MinMoveFrags",  "6",              "Local",  TRUE
-      "UnitState",     "Transporting",   "Local",  FALSE
-      "CityTile",      "Center",         "Tile",   TRUE
-      "DiplRel",       "War",            "Local",  TRUE
-      "UnitClassFlag", "CanOccupyCity",  "Local",  TRUE
-      "UnitTypeFlag",  "NonMil",         "Local",  FALSE
-      "UnitClassFlag", "HutFrighten",    "Local",  FALSE
-      "Nation",        "Animal Kingdom", "Player", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Paratroopers", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "6", "Local", TRUE, FALSE, FALSE
+      "UnitState", "Transporting", "Local", FALSE, FALSE, FALSE
+      "CityTile", "Center", "Tile", TRUE, FALSE, FALSE
+      "DiplRel", "War", "Local", TRUE, FALSE, FALSE
+      "UnitClassFlag", "CanOccupyCity", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "NonMil", "Local", FALSE, FALSE, FALSE
+      "UnitClassFlag", "HutFrighten", "Local", FALSE, FALSE, FALSE
+      "Nation", "Animal Kingdom", "Player", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",     "name",    "range", "present"
@@ -1035,18 +1081,20 @@ target_reqs   =
 [enabler_upgrade_unit]
 action        = "Upgrade Unit"
 actor_reqs    =
-    { "type",    "name",       "range", "present"
-      "DiplRel", "Foreign", "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "DiplRel", "Foreign", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_airlift_unit]
 action        = "Airlift Unit"
 actor_reqs    =
-    { "type",          "name",         "range", "present"
-      "UnitClassFlag", "Airliftable",  "Local", TRUE
-      "UnitState",     "Transporting", "Local", FALSE
-      "MinMoveFrags",  "1",            "Local", TRUE
-      "CityTile",      "Center",       "Tile",  TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitClassFlag", "Airliftable", "Local", TRUE, FALSE, FALSE
+      "UnitState", "Transporting", "Local", FALSE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "CityTile", "Center", "Tile", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_transform_terrain]
@@ -1057,6 +1105,7 @@ actor_reqs    =
       "Tech", "Fusion Power", "Player", TRUE, FALSE, FALSE
       "UnitTypeFlag", "Transform", "Local", TRUE, FALSE, FALSE
       "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_cultivate]
@@ -1066,6 +1115,7 @@ actor_reqs    =
       "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
       "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
       "UnitClass", "Sea", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_plant]
@@ -1075,47 +1125,53 @@ actor_reqs    =
       "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
       "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
       "UnitClass", "Sea", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_pillage]
 action        = "Pillage"
 actor_reqs    =
-    { "type",          "name",       "range"
-      "UnitClassFlag", "CanPillage", "Local"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitClassFlag", "CanPillage", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_clean]
 action        = "Clean"
 actor_reqs    =
-    { "type",         "name",    "range", "present"
-      "UnitTypeFlag", "Workers", "Local", TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_fortify_terrain]
 action        = "Fortify"
 actor_reqs    =
-    { "type",          "name",         "range", "present"
-      "UnitClassFlag", "CanFortify",   "Local", TRUE
-      "UnitTypeFlag",  "Cant_Fortify", "Local", FALSE
-      "TerrainFlag",   "NoFortify",    "Tile",  FALSE
-      "Activity",      "Fortified",    "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitClassFlag", "CanFortify", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Cant_Fortify", "Local", FALSE, FALSE, FALSE
+      "TerrainFlag", "NoFortify", "Tile", FALSE, FALSE, FALSE
+      "Activity", "Fortified", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_fortify_city]
 action        = "Fortify"
 actor_reqs    =
-    { "type",          "name",         "range", "present"
-      "UnitClassFlag", "CanFortify",   "Local", TRUE
-      "UnitTypeFlag",  "Cant_Fortify", "Local", FALSE
-      "CityTile",      "Center",       "Tile",  TRUE
-      "Activity",      "Fortified",    "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitClassFlag", "CanFortify", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Cant_Fortify", "Local", FALSE, FALSE, FALSE
+      "CityTile", "Center", "Tile", TRUE, FALSE, FALSE
+      "Activity", "Fortified", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_road]
 action        = "Build Road"
 actor_reqs    =
-    { "type",         "name",    "range"
-      "UnitTypeFlag", "Workers", "Local"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",         "name",    "range"
@@ -1125,7 +1181,8 @@ target_reqs   =
 [enabler_base]
 action        = "Build Base"
 actor_reqs    =
-    { "type",         "name",    "range"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",         "name",    "range"
@@ -1139,6 +1196,7 @@ actor_reqs    =
       "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
       "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
       "UnitClass", "Sea", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",         "name",       "range", "present"
@@ -1153,6 +1211,7 @@ actor_reqs    =
       "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
       "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
       "Tech", "Miniaturization", "Player", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",    "name",       "range",  "present"
@@ -1176,6 +1235,7 @@ actor_reqs    =
       "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
       "Tech", "Electricity", "Player", TRUE, FALSE, FALSE
       "UnitClass", "Sea", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",         "name",        "range", "present"
@@ -1190,6 +1250,7 @@ actor_reqs    =
       "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
       "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
       "UnitClass", "Sea", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",         "name",        "range",     "present"
@@ -1205,6 +1266,7 @@ actor_reqs    =
       "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
       "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
       "UnitClass", "Sea", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",         "name",             "range",     "present"
@@ -1221,6 +1283,7 @@ actor_reqs    =
       "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
       "Tech", "Electricity", "Player", TRUE, FALSE, FALSE
       "UnitClass", "Sea", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",         "name",        "range", "present"
@@ -1235,6 +1298,7 @@ actor_reqs    =
       "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
       "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
       "UnitClass", "Sea", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",         "name",        "range",     "present"
@@ -1250,6 +1314,7 @@ actor_reqs    =
       "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
       "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
       "UnitClass", "Sea", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",         "name",             "range",     "present"
@@ -1266,6 +1331,7 @@ actor_reqs    =
       "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
       "Tech", "Electricity", "Player", TRUE, FALSE, FALSE
       "UnitClass", "Sea", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",      "name",                   "range", "present"
@@ -1280,6 +1346,7 @@ actor_reqs    =
       "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
       "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
       "UnitClass", "Sea", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",         "name",                   "range",    "present"
@@ -1295,6 +1362,7 @@ actor_reqs    =
       "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
       "UnitTypeFlag", "Workers", "Local", TRUE, FALSE, FALSE
       "UnitClass", "Sea", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",      "name",                   "range",     "present"
@@ -1306,9 +1374,10 @@ target_reqs   =
 [enabler_deboard]
 action        = "Transport Deboard"
 actor_reqs    =
-    { "type",      "name",          "range"
-      "UnitState", "OnLivableTile", "Local"
-      "UnitState", "Transported",   "Local"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitState", "OnLivableTile", "Local", TRUE, FALSE, FALSE
+      "UnitState", "Transported", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",      "name",         "range"
@@ -1318,19 +1387,21 @@ target_reqs   =
 [enabler_board]
 action        = "Transport Board"
 actor_reqs    =
-    { "type",    "name",       "range", "present"
-      "DiplRel", "Armistice",  "Local", FALSE
-      "DiplRel", "War",        "Local", FALSE
-      "DiplRel", "Cease-fire", "Local", FALSE
-      "DiplRel", "Peace",      "Local", FALSE
-      "DiplRel", "Never met",  "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "DiplRel", "Armistice", "Local", FALSE, FALSE, FALSE
+      "DiplRel", "War", "Local", FALSE, FALSE, FALSE
+      "DiplRel", "Cease-fire", "Local", FALSE, FALSE, FALSE
+      "DiplRel", "Peace", "Local", FALSE, FALSE, FALSE
+      "DiplRel", "Never met", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_unload]
 action        = "Transport Unload"
 actor_reqs    =
-    { "type",      "name",         "range"
-      "UnitState", "Transporting", "Local"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitState", "Transporting", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",      "name",          "range"
@@ -1341,41 +1412,45 @@ target_reqs   =
 [enabler_disembark_from_native_tile]
 action        = "Transport Disembark"
 actor_reqs    =
-    { "type",         "name",         "range"
-      "UnitState",    "Transported",  "Local"
-      "MinMoveFrags", "1",            "Local"
-      "UnitState",    "OnNativeTile", "Local"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitState", "Transported", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "UnitState", "OnNativeTile", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_disembark_from_native_city]
 action        = "Transport Disembark"
 actor_reqs    =
-    { "type",         "name",        "range"
-      "UnitState",    "Transported", "Local"
-      "MinMoveFrags", "1",           "Local"
-      "CityTile",     "Center",      "Tile"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitState", "Transported", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "CityTile", "Center", "Tile", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_disembark_from_non_native]
 action        = "Transport Disembark 2"
 actor_reqs    =
-    { "type",         "name",         "range", "present"
-      "UnitState",    "Transported",  "Local", TRUE
-      "MinMoveFrags", "1",            "Local", TRUE
-      "UnitState",    "OnNativeTile", "Local", FALSE
-      "CityTile",     "Center",       "Tile",  FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitState", "Transported", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "UnitState", "OnNativeTile", "Local", FALSE, FALSE, FALSE
+      "CityTile", "Center", "Tile", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_embark]
 action        = "Transport Embark"
 actor_reqs    =
-    { "type",         "name",       "range", "present"
-      "MinMoveFrags", "1",          "Local", TRUE
-      "DiplRel",      "Armistice",  "Local", FALSE
-      "DiplRel",      "War",        "Local", FALSE
-      "DiplRel",      "Cease-fire", "Local", FALSE
-      "DiplRel",      "Peace",      "Local", FALSE
-      "DiplRel",      "Never met",  "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Armistice", "Local", FALSE, FALSE, FALSE
+      "DiplRel", "War", "Local", FALSE, FALSE, FALSE
+      "DiplRel", "Cease-fire", "Local", FALSE, FALSE, FALSE
+      "DiplRel", "Peace", "Local", FALSE, FALSE, FALSE
+      "DiplRel", "Never met", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_regular_move]
@@ -1389,80 +1464,90 @@ actor_reqs    =
 [enabler_hut_enter_from_native_tile]
 action        = "Enter Hut"
 actor_reqs    =
-    { "type",          "name",         "range", "present"
-      "MinMoveFrags",  "1",            "Local", TRUE
-      "UnitState",     "OnNativeTile", "Local", TRUE
-      "UnitClassFlag", "HutFrighten",  "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "UnitState", "OnNativeTile", "Local", TRUE, FALSE, FALSE
+      "UnitClassFlag", "HutFrighten", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_hut_enter_from_native_city]
 action        = "Enter Hut"
 actor_reqs    =
-    { "type",          "name",        "range", "present"
-      "MinMoveFrags",  "1",           "Local", TRUE
-      "CityTile",      "Center",      "Tile",  TRUE
-      "UnitClassFlag", "HutFrighten", "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "CityTile", "Center", "Tile", TRUE, FALSE, FALSE
+      "UnitClassFlag", "HutFrighten", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_hut_enter_from_non_native]
 action        = "Enter Hut 2"
 actor_reqs    =
-    { "type",          "name",         "range", "present"
-      "MinMoveFrags",  "1",            "Local", TRUE
-      "UnitState",     "OnNativeTile", "Local", FALSE
-      "CityTile",      "Center",       "Tile",  FALSE
-      "UnitClassFlag", "HutFrighten",  "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "UnitState", "OnNativeTile", "Local", FALSE, FALSE, FALSE
+      "CityTile", "Center", "Tile", FALSE, FALSE, FALSE
+      "UnitClassFlag", "HutFrighten", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_hut_frighten_from_native_tile]
 action        = "Frighten Hut"
 actor_reqs    =
-    { "type",          "name",         "range"
-      "MinMoveFrags",  "1",            "Local"
-      "UnitState",     "OnNativeTile", "Local"
-      "UnitClassFlag", "HutFrighten",  "Local"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "UnitState", "OnNativeTile", "Local", TRUE, FALSE, FALSE
+      "UnitClassFlag", "HutFrighten", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_hut_frighten_from_native_city]
 action        = "Frighten Hut"
 actor_reqs    =
-    { "type",          "name",        "range"
-      "MinMoveFrags",  "1",           "Local"
-      "CityTile",      "Center",      "Tile"
-      "UnitClassFlag", "HutFrighten",  "Local"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "CityTile", "Center", "Tile", TRUE, FALSE, FALSE
+      "UnitClassFlag", "HutFrighten", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_hut_frighten_from_non_native]
 action        = "Frighten Hut 2"
 actor_reqs    =
-    { "type",          "name",         "range", "present"
-      "MinMoveFrags",  "1",            "Local", TRUE
-      "UnitState",     "OnNativeTile", "Local", FALSE
-      "CityTile",      "Center",       "Tile",  FALSE
-      "UnitClassFlag", "HutFrighten",  "Local", TRUE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "UnitState", "OnNativeTile", "Local", FALSE, FALSE, FALSE
+      "CityTile", "Center", "Tile", FALSE, FALSE, FALSE
+      "UnitClassFlag", "HutFrighten", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_gain_veterancy]
 action        = "Gain Veterancy"
 actor_reqs    =
-    { "type",         "name",      "range", "present"
-      "UnitTypeFlag", "NoVeteran", "Local", FALSE
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "NoVeteran", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_civil_war]
 action        = "Civil War"
 actor_reqs    =
-    { "type", "name", "range", "present"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_finish_unit]
 action        = "Finish Unit"
 actor_reqs    =
-    { "type", "name", "range", "present"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
 
 [enabler_finish_building]
 action        = "Finish Building"
 actor_reqs    =
-    { "type", "name", "range", "present"
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
     }
