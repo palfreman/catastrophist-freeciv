@@ -495,16 +495,20 @@ signal.connect("building_built", "the_fall")
 -- Catastrophist: predators. Wild animals multiply with human population,
 -- as a brake on growth. Each animal lives only on the terrain listed for it
 -- in terrain.ruleset, so this table mirrors those lists.
+-- How well each predator lives on each terrain: 1 is its true home, a
+-- smaller number a place it can live but where it is seldom found. All of
+-- them can live in the jungle, which covers the world before the Fall, but
+-- only the tigers and dinosaurs are at home there.
+local in_jungle = 0.25
 predator_homes = {
-  ["Sabre-tooth Tiger"] = { Forest = true, Jungle = true, Grassland = true,
-                            Plains = true },
-  ["Giant"]    = { Forest = true, Grassland = true, Plains = true,
-                   Hills = true, Mountains = true, Tundra = true },
-  ["Fallen Giant"] = { Forest = true, Grassland = true, Plains = true,
-                       Hills = true, Mountains = true, Tundra = true },
-  ["Horsemen"] = { Grassland = true, Plains = true },     -- wild horses
-  ["Dinosaur"] = { Jungle = true, Swamp = true },
-  ["Griffin"]  = { Hills = true, Mountains = true, Desert = true },
+  ["Sabre-tooth Tiger"] = { Forest = 1, Jungle = 1, Grassland = 1, Plains = 1 },
+  ["Giant"]    = { Forest = 1, Grassland = 1, Plains = 1, Hills = 1,
+                   Mountains = 1, Tundra = 1, Jungle = in_jungle },
+  ["Fallen Giant"] = { Forest = 1, Grassland = 1, Plains = 1, Hills = 1,
+                       Mountains = 1, Tundra = 1 },
+  ["Horsemen"] = { Grassland = 1, Plains = 1, Jungle = in_jungle }, -- wild horses
+  ["Dinosaur"] = { Jungle = 1, Swamp = 1 },
+  ["Griffin"]  = { Hills = 1, Mountains = 1, Desert = 1, Jungle = in_jungle },
 }
 -- After the Flood the Dinosaurs are gone and the Giants are fallen.
 local function active_predators()
@@ -661,11 +665,12 @@ function spawn_predators(turn, year)
   while have < wanted and spawned < spawn_limit do
     local site = predator_site(cities[random(1, #cities)])
     if site ~= nil then
-      -- Pick a species that can live here, in proportion to its vigour.
+      -- Pick a species that can live here, in proportion to its vigour and
+      -- to how much at home it is on this terrain.
       local choices, total = {}, 0
       for _, name in ipairs(active_predators()) do
-        local v = get_vigour(name)
-        if predator_homes[name][site.terrain] and v > 0 then
+        local v = get_vigour(name) * (predator_homes[name][site.terrain] or 0)
+        if v > 0 then
           table.insert(choices, { name, v })
           total = total + v
         end
@@ -1221,7 +1226,7 @@ end
 
 local function predator_can_stand_on(unit, tile)
   local homes = predator_homes[unit.utype:rule_name()]
-  return homes ~= nil and homes[tile.terrain:rule_name()] == true
+  return homes ~= nil and homes[tile.terrain:rule_name()] ~= nil
          and tile:num_units() == 0 and tile:city() == nil
 end
 
