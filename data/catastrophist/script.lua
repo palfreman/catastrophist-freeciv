@@ -1568,9 +1568,11 @@ signal.connect("unit_lost", "first_blood_unit_lost")
 -- now and then on empty land, up to a limit. They can be taken over by
 -- human players who join a network game (with the "take" command).
 -- Peoples lost in the Flood are replaced the same way.
-spawn_cap = 6               -- most peoples (human and AI) in the world
-spawn_chance = 7            -- percent chance each turn, below the cap
-spawn_min_sq_dist = 64      -- squared distance kept from any city
+-- (Settings are locals so they are not saved: a change here also reaches
+-- games already under way.)
+local spawn_cap = 6         -- most peoples (human and AI) in the world
+local spawn_chance = 15     -- percent chance each turn, below the cap
+local spawn_min_sq_dist = 64 -- squared distance kept from any city
 spawned_count = 0
 
 local spawn_terrains = { Grassland = true, Plains = true, Forest = true,
