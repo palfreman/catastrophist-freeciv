@@ -1692,6 +1692,21 @@ function give_covenant(announce)
   end
 end
 
+-- After the Fall nobody may stay in the Garden's government (a game whose
+-- Fall happened before the Fall moved everyone on is put right here too).
+function leave_the_garden(turn, year)
+  if not fall_done then
+    return
+  end
+  local adamic, tribal = find.government("Adamic"), find.government("Tribal")
+  for p in players_iterate() do
+    if p.government == adamic and p.nation:rule_name() ~= "Animal Kingdom" then
+      edit.change_government(p, tribal)
+    end
+  end
+end
+signal.connect("turn_begin", "leave_the_garden")
+
 function covenant_turn(turn, year)
   give_covenant(false)
 end
