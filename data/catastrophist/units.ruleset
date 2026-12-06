@@ -1267,7 +1267,7 @@ uk_shield     = 1
 uk_food       = 1
 uk_gold       = 0
 tp_defense    = "Alight"
-flags         = "Male", "Capturer", "ShieldToGold"
+flags         = "Capturer", "ShieldToGold"
 roles         = "AttackFastStartUnit", "Hut", "Barbarian", "Hunter"
 helptext      = _("\
 A horse, broken in and ridden to war. Horses are fast and eat meat as\
