@@ -731,12 +731,20 @@ local garden_appetite = 0.12     -- food one beast eats a turn
 local garden_cub_cost = 1.5      -- food that raises one more beast
 local garden_max_cubs = 2        -- most beasts born in a turn, and one more
 local garden_cubs_per_cities = 3 -- for every this many cities
-local garden_notice = 9          -- cities at which half the hunts find prey
+local garden_notice = 8          -- cities at which half the hunts find prey
 local garden_hill = 4            -- how sharply hunting grows with the cities
 local garden_pounce = 0.6        -- chance a beast beside its prey attacks (at most)
 local garden_refuge = 3          -- a people with no more cities is not hunted in them
 local garden_draw = 0.1          -- beasts drawn in a turn per city, when hunting is best
 local garden_reach_sq = 36       -- how far (squared distance) beasts scent prey
+local garden_open_chance = 0.15  -- chance a beast beside people out in the open attacks
+local garden_lose_interest = 0.5 -- chance a beast that held back loses interest,
+                                 -- less the better its chances of a kill
+local garden_bored_turns = { 4, 8 } -- for how many turns it then leaves people be
+
+-- Beasts that have lost interest, by unit id: the turn they hunt again.
+-- (Not saved: after a reload every beast is keen again.)
+local garden_bored = {}
 -- The fewest of each kind that always roam the Garden (they neither starve
 -- nor stay away for long).
 local garden_min = { ["Sabre-tooth Tiger"] = 2, ["Dinosaur"] = 2,
@@ -878,7 +886,7 @@ function garden_turn(turn, year)
       ncities[p.name] = n
       for c in p:cities_iterate() do
         if n > garden_refuge then
-          table.insert(prey, { tile = c.tile, owner = p })
+          table.insert(prey, { tile = c.tile, owner = p, in_open = false })
         end
       end
     end
@@ -888,7 +896,7 @@ function garden_turn(turn, year)
       for u in p:units_iterate() do
         local t = u.tile
         if t:city() == nil and t.terrain:class_name() ~= "Oceanic" then
-          table.insert(prey, { tile = t, owner = p })
+          table.insert(prey, { tile = t, owner = p, in_open = true })
         end
       end
     end
@@ -909,7 +917,26 @@ function garden_turn(turn, year)
           target, best = pr, d
         end
       end
-      if target ~= nil then
+      local bored = (garden_bored[beast.id] or 0) > turn
+      if target ~= nil and bored then
+        -- It has lost interest: it moves away from the people.
+        local name = beast.utype:rule_name()
+        local steps = (beast_stats[name] or { 0, 0, 0, 1 })[4]
+        while steps > 0 do
+          local step, step_d = nil, best
+          for adj in here:square_iterate(1) do
+            local d = adj:sq_distance(target.tile)
+            if d > step_d and garden_can_stand(name, adj) then
+              step, step_d = adj, d
+            end
+          end
+          if step == nil then
+            break
+          end
+          edit.unit_teleport(beast, step, nil, false, false, false, false, false)
+          here, best, steps = step, step_d, steps - 1
+        end
+      elseif target ~= nil then
         local name = beast.utype:rule_name()
         local steps = (beast_stats[name] or { 0, 0, 0, 1 })[4]
         while best > 2 and steps > 0 do
@@ -926,9 +953,20 @@ function garden_turn(turn, year)
           edit.unit_teleport(beast, step, nil, false, false, false, false, false)
           here, best, steps = step, step_d, steps - 1
         end
-        if best <= 2 and target.owner.is_alive
-           and random(1, 1000) <= 1000 * garden_hunt_chance(ncities[target.owner.name] or 0) then
-          garden_pounce_on(beast, target.tile, animals, ncities[target.owner.name] or 0)
+        if best <= 2 and target.owner.is_alive then
+          -- People out in the open are fair game; a settlement of a thin
+          -- people is hard to find.
+          local chance = target.in_open and garden_open_chance
+                         or garden_hunt_chance(ncities[target.owner.name] or 0)
+          if random(1, 1000) <= 1000 * chance then
+            garden_pounce_on(beast, target.tile, animals,
+                             ncities[target.owner.name] or 0)
+          elseif random(1, 1000)
+                 <= 1000 * garden_lose_interest * (1 - chance / garden_pounce) then
+            -- The poorer its chances, the sooner it gives up and goes.
+            garden_bored[beast.id] = turn + random(garden_bored_turns[1],
+                                                   garden_bored_turns[2])
+          end
         end
       else
         -- Nothing to hunt: it roams.
