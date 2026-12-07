@@ -4784,6 +4784,17 @@ static int fill_unit_type_sprite_array(const struct tileset *t,
 }
 
 /************************************************************************//**
+  Whether a unit is drawn without its owner's flag: units of a flagless
+  type (to others) and every unit of the Animal Kingdom, whose beasts are
+  wild and belong to no nation.
+****************************************************************************/
+static bool unit_drawn_flagless(const struct unit *punit)
+{
+  return is_flagless_to_player(punit, client_player())
+    || unit_owner(punit)->ai_common.barbarian_type == ANIMAL_BARBARIAN;
+}
+
+/************************************************************************//**
   Fill in the sprite array for the unit.
 ****************************************************************************/
 static int fill_unit_sprite_array(const struct tileset *t,
@@ -4797,7 +4808,7 @@ static int fill_unit_sprite_array(const struct tileset *t,
 
   if (backdrop) {
     if (!gui_options.solid_color_behind_units) {
-      if (!is_flagless_to_player(punit, client_player())) {
+      if (!unit_drawn_flagless(punit)) {
         ADD_SPRITE(get_unit_nation_flag_sprite(t, punit), TRUE,
                    FULL_TILE_X_OFFSET + t->unit_flag_offset_x,
                    FULL_TILE_Y_OFFSET + t->unit_flag_offset_y);
@@ -6063,7 +6074,7 @@ int fill_sprite_array(struct tileset *t,
                                             || (gui_options.draw_focus_unit
                                                 && unit_is_in_focus(punit))));
   bool flagless = (do_draw_unit
-                   && is_flagless_to_player(punit, client_player()));
+                   && unit_drawn_flagless(punit));
   bool solid_bg = (gui_options.solid_color_behind_units
                    && ((do_draw_unit && !flagless)
                        || (pcity != nullptr && gui_options.draw_cities)
