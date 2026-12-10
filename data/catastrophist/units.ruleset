@@ -3298,3 +3298,55 @@ Fallen giants cannot be built, but one beaten in a fight sometimes takes\
  service with the side that beat him, and counts as a man in a city.\
 ")
 
+
+; The snake: since the Fall there is enmity between the woman and the snake.
+; It hides in the grass (seen only from beside it), strikes hard, and has no
+; defence at all.
+[unit_snake]
+name          = _("Snake")
+class         = "Land"
+; reqs          =
+obsolete_by   = "None"
+graphic       = "u.snake"
+graphic_alt   = "u.dinosaur"
+sound_move    = "m_generic"
+sound_move_alt = "-"
+sound_fight   = "f_generic"
+sound_fight_alt = "-"
+build_cost    = 20
+pop_cost      = 0
+attack        = 8
+defense       = 0
+hitpoints     = 10
+firepower     = 1
+move_rate     = 1
+vision_radius_sq = 2
+transport_cap = 0
+fuel          = 0
+uk_happy      = 0
+uk_shield     = 0
+uk_food       = 0
+uk_gold       = 0
+tp_defense    = "Alight"
+vision_layer  = "Stealth"
+flags         = "Beast", "NoBuild", "Cant_Fortify", "Unbribable", "HasNoZOC",
+                "NoVeteran", "Flagless"
+; No veteran levels (level name is never displayed)
+veteran_names = _("green")
+veteran_base_raise_chance = 0
+veteran_work_raise_chance = 0
+veteran_power_fact = 100
+veteran_move_bonus = 0
+roles         = ""
+helptext      = _("\
+A snake, which came into the world with the Fall: \"I will put enmity\
+ between thee and the woman\". Snakes live in grassland, plains, desert,\
+ swamp, forest and jungle, and less often in the hills.\
+"), _("\
+A snake lies hidden and can only be seen from right beside it. A unit that\
+ wanders next to one unawares will most likely be struck and killed, and a\
+ Woman most of all; but a snake has no defence, so if it misses, or if it\
+ is seen and attacked first, anyone can kill it - even with a hoe.\
+"), _("\
+Snakes cannot be built or tamed.\
+")

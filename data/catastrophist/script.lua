@@ -509,12 +509,20 @@ predator_homes = {
   ["Horsemen"] = { Grassland = 1, Plains = 1, Jungle = in_jungle }, -- wild horses
   ["Dinosaur"] = { Jungle = 1, Swamp = 1 },
   ["Griffin"]  = { Hills = 1, Mountains = 1, Desert = 1, Jungle = in_jungle },
+  -- Snakes came with the Fall, and are never found in the Garden.
+  ["Snake"]    = { Grassland = 1, Plains = 1, Desert = 1, Swamp = 1,
+                   Forest = 1, Jungle = 1, Hills = 0.5 },
 }
 -- After the Flood the Dinosaurs are gone and the Giants are fallen.
+-- Snakes came with the Fall.
 local function active_predators()
   if flood_state == "rising" or flood_state == "flooded"
      or flood_state == "receding" or flood_state == "done" then
-    return { "Sabre-tooth Tiger", "Fallen Giant", "Griffin", "Horsemen" }
+    return { "Sabre-tooth Tiger", "Fallen Giant", "Griffin", "Horsemen", "Snake" }
+  end
+  if fall_done then
+    return { "Sabre-tooth Tiger", "Giant", "Dinosaur", "Griffin", "Horsemen",
+             "Snake" }
   end
   return { "Sabre-tooth Tiger", "Giant", "Dinosaur", "Griffin", "Horsemen" }
 end
@@ -530,6 +538,7 @@ vigour_dinosaur = 100
 vigour_griffin = 100
 vigour_fallen = 100
 vigour_horse = 100
+vigour_snake = 100
 
 local vigour_loss_per_kill = 2
 local vigour_recovery = 0.3
@@ -540,6 +549,7 @@ local species_plural = {
   ["Sabre-tooth Tiger"] = "sabre-toothed tigers", ["Giant"] = "giants",
   ["Dinosaur"] = "dinosaurs", ["Griffin"] = "griffins",
   ["Fallen Giant"] = "the fallen giants", ["Horsemen"] = "wild horses",
+  ["Snake"] = "snakes",
 }
 
 function get_vigour(name)
@@ -548,7 +558,8 @@ function get_vigour(name)
   elseif name == "Dinosaur" then return vigour_dinosaur
   elseif name == "Griffin" then return vigour_griffin
   elseif name == "Fallen Giant" then return vigour_fallen
-  elseif name == "Horsemen" then return vigour_horse end
+  elseif name == "Horsemen" then return vigour_horse
+  elseif name == "Snake" then return vigour_snake end
   return 100
 end
 
@@ -558,7 +569,8 @@ function set_vigour(name, v)
   elseif name == "Dinosaur" then vigour_dinosaur = v
   elseif name == "Griffin" then vigour_griffin = v
   elseif name == "Fallen Giant" then vigour_fallen = v
-  elseif name == "Horsemen" then vigour_horse = v end
+  elseif name == "Horsemen" then vigour_horse = v
+  elseif name == "Snake" then vigour_snake = v end
 end
 
 -- A civilization has killed (or taken) one of the species.
@@ -581,7 +593,7 @@ end
 
 function predator_recovery(turn, year)
   for _n, name in ipairs({ "Sabre-tooth Tiger", "Giant", "Dinosaur", "Griffin",
-                           "Fallen Giant", "Horsemen" }) do
+                           "Fallen Giant", "Horsemen", "Snake" }) do
     local v = get_vigour(name)
     if v > vigour_viable and v < 100 then
       set_vigour(name, math.min(100, v + vigour_recovery))
@@ -1906,3 +1918,78 @@ function covenant_turn(turn, year)
   give_covenant(false)
 end
 signal.connect("turn_begin", "covenant_turn")
+
+
+-- Catastrophist: the snake. "I will put enmity between thee and the woman."
+-- A snake lies hidden (seen only from beside it). When someone moves next to
+-- one unawares, it strikes first, and most likely kills; if it misses, it is
+-- killed, for it has no defence. Snakes came with the Fall: any found in the
+-- Garden (where the game's first animals may put them) are taken away.
+local snake_strike = 0.7        -- chance a snake kills whoever stumbles on it
+local snake_strike_woman = 0.85 -- and a woman, with whom it has enmity
+
+local function animal_kingdom()
+  for p in players_iterate() do
+    if p.nation:rule_name() == "Animal Kingdom" then
+      return p
+    end
+  end
+  return nil
+end
+
+function snake_discovered(unit, src_tile, dst_tile)
+  if not unit:exists() or unit.owner.nation:rule_name() == "Animal Kingdom" then
+    return
+  end
+  local animals = animal_kingdom()
+  if animals == nil then
+    return
+  end
+  local snake
+  for adj in dst_tile:square_iterate(1) do
+    if snake == nil and adj.id ~= dst_tile.id then
+      for u in adj:units_iterate() do
+        if u.owner == animals and u.utype:rule_name() == "Snake" then
+          snake = u
+        end
+      end
+    end
+  end
+  if snake == nil then
+    return
+  end
+  local owner = unit.owner
+  local victim = unit.utype:name_translation()
+  local chance = unit.utype:rule_name() == "Settlers" and snake_strike_woman
+                 or snake_strike
+  if random(1, 1000) <= 1000 * chance then
+    notify.player(owner, _("A snake strikes from hiding and kills your %s."),
+                  victim)
+    edit.unit_kill(unit, "killed", animals)
+  else
+    notify.player(owner, _("Your %s comes upon a snake, and kills it before it can strike."),
+                  victim)
+    edit.unit_kill(snake, "killed", owner)
+  end
+end
+signal.connect("unit_moved", "snake_discovered")
+
+function no_snakes_in_the_garden(turn, year)
+  if fall_done then
+    return
+  end
+  local animals = animal_kingdom()
+  if animals == nil then
+    return
+  end
+  local snakes = {}
+  for u in animals:units_iterate() do
+    if u.utype:rule_name() == "Snake" then
+      table.insert(snakes, u)
+    end
+  end
+  for _i, u in ipairs(snakes) do
+    edit.unit_kill(u, "disbanded", nil)
+  end
+end
+signal.connect("turn_begin", "no_snakes_in_the_garden")

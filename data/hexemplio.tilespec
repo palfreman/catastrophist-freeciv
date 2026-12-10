@@ -172,6 +172,7 @@ files =
   "amplio2/giants.spec",
   "amplio2/beasts.spec",
   "amplio2/horse.spec",
+  "amplio2/snake.spec",
   "amplio2/animals.spec",
   "amplio2/nuke.spec",
   "amplio2/explosions.spec",
