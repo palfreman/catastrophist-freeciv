@@ -170,6 +170,17 @@ flags         = "TerrainSpeed", "DamageSlows", "CanOccupyCity", "BuildAnywhere",
                 "TerrainDefense", "Airliftable", "NonNatBombardTgt",
                 "Barracks", "Ground"
 
+[unitclass_beast]
+; /* TRANS: Unit class: used adjectivally */
+name          = _("?unitclass:Beast")
+min_speed     = 1
+hp_loss_pct   = 0
+; Like Land, but a wild beast cannot be airlifted, trained in barracks,
+; capture cities, collect ransom, build or pillage, and pays no heed to
+; zones of control.
+flags         = "TerrainSpeed", "DamageSlows", "TerrainDefense",
+                "NonNatBombardTgt", "Ground"
+
 [unitclass_land_small]
 ; /* TRANS: Unit class: used adjectivally */
 name          = _("?unitclass:Small Land")
@@ -3032,7 +3043,7 @@ Storms move randomly at seas.\
 ; them in terrain.ruleset and prey on anyone they find.
 [unit_sabre_tooth_tiger]
 name          = _("Sabre-tooth Tiger")
-class         = "Land"
+class         = "Beast"
 ; reqs          =
 obsolete_by   = "None"
 graphic       = "u.tiger"
@@ -3121,7 +3132,7 @@ Griffins cannot be built or tamed. They fly above the Flood, and are\
 
 [unit_dinosaur]
 name          = _("Dinosaur")
-class         = "Land"
+class         = "Beast"
 ; reqs          =
 obsolete_by   = "None"
 graphic       = "u.dinosaur"
