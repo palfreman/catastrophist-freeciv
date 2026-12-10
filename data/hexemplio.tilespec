@@ -178,6 +178,7 @@ files =
   "amplio2/explosions.spec",
   "hexemplio/activities.spec",
   "hexemplio/bases.spec",
+  "hexemplio/monument.spec",
   "hexemplio/cities.spec",
   "hexemplio/grid.spec",
   "hexemplio/embellishments.spec",
@@ -373,6 +374,7 @@ styles =
       "base.airbase",  "3layer"
       "base.buoy",     "3layer"
       "extra.ruins",   "3layer"
+      "extra.monument", "3layer"
       "ts.gold",       "Single1"
       "ts.iron",       "Single1"
       "ts.tundra_game", "Single1"

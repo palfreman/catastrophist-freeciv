@@ -9,6 +9,8 @@ pkgdata_DATA =          	\
 	animals.png		\
 	animals.spec		\
 	bases.png		\
+	monument.png		\
+	monument.spec		\
 	bases.spec		\
 	cities.png		\
 	cities.spec		\

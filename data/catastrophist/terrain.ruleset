@@ -1648,7 +1648,7 @@ build_time     = 0
 build_time_factor = 4
 removal_time   = 0
 native_to      = "Land", "Small Land", "Merchant", "Big Land", "Beast"
-conflicts      = "Fort", "Fortress", "Airstrip", "Airbase"
+conflicts      = "Fort", "Fortress", "Airstrip", "Airbase", "Hill-Top Monument"
 flags          = "NativeTile"
 helptext       = _("\
 An Ark is a great vessel built on dry land by Slaves, long before the\
@@ -1656,6 +1656,47 @@ An Ark is a great vessel built on dry land by Slaves, long before the\
  to supervise the work; if he leaves, the work stops until a man is there\
  again. It cannot move. When the Flood rises, an Ark floats free and\
  carries every unit that was standing on its tile.\
+")
+
+[extra_monument]
+name           = _("Hill-Top Monument")
+category       = "Infra"
+causes         = "Base"
+rmcauses       = "Pillage"
+graphic        = "extra.monument"
+graphic_alt    = "extra.ruins"
+activity_gfx   = "unit.fortress"
+act_gfx_alt    = "-"
+act_gfx_alt2   = "-"
+rmact_gfx      = "None"
+rmact_gfx_alt  = "-"
+rmact_gfx_alt2 = "-"
+reqs           =
+    { "type", "name", "range", "present", "quiet"
+      "Tech", "Polytheism", "Player", TRUE, FALSE
+      "Terrain", "Hills", "Tile", TRUE, FALSE
+      "UnitTypeFlag", "Workers", "Local", TRUE, FALSE
+      "CityTile", "Center", "Tile", FALSE, TRUE
+    }
+build_time     = 0
+build_time_factor = 3
+removal_time   = 0
+native_to      = "Land", "Small Land", "Merchant", "Big Land", "Beast"
+conflicts      = "Fort", "Fortress", "Ark", "Airstrip", "Airbase"
+flags          = "TerrChangeRemoves"
+helptext       = _("\
+A rough stone figure raised on a hill-top by Women and Slaves once Saturn\
+ Worship is known. Through it the will of God is channelled in the natural\
+ electric charge of the sky, and the people learn to use that electricity\
+ in ancient, if not magical, crafts such as electrolysis.\
+"), _("\
+One monument anywhere in a city's area gives +1 trade on every tile the\
+ city works. A second monument in the same area adds nothing. Monuments\
+ can be pillaged, and none survive the Flood; they may be raised again\
+ after it.\
+"), _("\
+The hills of Britain and western Europe are still littered with what may\
+ be piles of stones, or may be the ruins of such monuments.\
 ")
 
 [extra_airstrip]
@@ -2267,6 +2308,11 @@ border_sq      = -1
 
 [base_ark]
 extra          = "Ark"
+gui_type       = "Fortress"
+border_sq      = -1
+
+[base_monument]
+extra          = "Hill-Top Monument"
 gui_type       = "Fortress"
 border_sq      = -1
 

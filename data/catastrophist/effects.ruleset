@@ -4794,3 +4794,17 @@ reqs    =
     { "type", "name", "range", "present", "survives", "quiet"
       "Building", "Fruit of the Tree of Knowledge", "World", FALSE, TRUE, TRUE
     }
+
+;------------------------------------------------------------------------
+; Catastrophist: the Hill-Top Monument
+;------------------------------------------------------------------------
+
+; One monument anywhere in a city's area: +1 trade on every tile it works.
+[effect_hilltop_monument]
+type    = "Output_Add_Tile"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Extra", "Hill-Top Monument", "City"
+      "OutputType", "Trade", "Local"
+    }
