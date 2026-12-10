@@ -3304,7 +3304,7 @@ Fallen giants cannot be built, but one beaten in a fight sometimes takes\
 ; defence at all.
 [unit_snake]
 name          = _("Snake")
-class         = "Land"
+class         = "Beast"
 ; reqs          =
 obsolete_by   = "None"
 graphic       = "u.snake"
