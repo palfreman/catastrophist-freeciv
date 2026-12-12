@@ -499,6 +499,7 @@ graphic_alt = "-"
 name     = _("Map Making")
 req1     = "Alphabet"
 req2     = "Woodworking"
+root_req = "The Covenant"
 flags    = ""
 graphic     = "a.map_making"
 graphic_alt = "-"
@@ -578,6 +579,18 @@ flags    = ""
 graphic     = "a.monarchy"
 graphic_alt = "-"
 
+[advance_monasticism]
+name     = _("Monasticism")
+req1     = "Monotheism"
+req2     = "Literacy"
+flags    = ""
+graphic     = "a.monasticism"
+graphic_alt = "a.monotheism"
+helptext = _("\
+Communities of men and women who withdraw from the world to pray, work the\
+ land and keep learning alive. Allows Monasteries.\
+")
+
 [advance_monotheism]
 name     = _("Christianity")
 rule_name = "Monotheism"
@@ -623,14 +636,24 @@ graphic_alt = "-"
 helptext = _("Gives sea units one extra move.")
 
 [advance_philosophy]
-name     = _("Philosophy")
+name     = _("Subjective Consciousness")
+rule_name = "Philosophy"
 req1     = "Mysticism"
 req2     = "Literacy"
 flags    = "Bonus_Tech"
-bonus_message = _("Great philosophers from all the world join \
-your civilization: you learn %s immediately.")
+bonus_message = _("Your people are the first to hear their own thoughts \
+as their own: looking ahead in their minds, they learn %s immediately.")
 graphic     = "a.philosophy"
 graphic_alt = "-"
+helptext = _("\
+The psychologist Julian Jaynes argued that early humans had a \"bicameral\"\
+ mind: one half of the brain spoke its decisions to the other as a voice,\
+ heard as the voice of a god. Noah did not write or plan; God spoke to him.\
+"), _("\
+Subjective consciousness - an inner self that can rehearse the future and\
+ tell over the past - is, in Jaynes's account, learned: parents teach it to\
+ their children. With it come reasoning and the arts of the mind.\
+")
 
 [advance_physics]
 name     = _("Physics")
@@ -888,6 +911,7 @@ graphic_alt = "-"
 name     = _("Writing")
 req1     = "Alphabet"
 req2     = "None"
+root_req = "The Covenant"
 flags    = ""
 graphic     = "a.writing"
 graphic_alt = "-"

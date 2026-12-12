@@ -673,6 +673,33 @@ Increases the science output in a city by 50%, or by 100% once the \
 Great Library has been built by any player.\
 ")
 
+[building_monastery]
+name		= _("Monastery")
+genus		= "Improvement"
+reqs	=
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Monasticism", "Player", TRUE, FALSE, FALSE
+    }
+graphic         = "b.monastery"
+graphic_alt     = "b.temple"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range"
+    }
+build_cost	= 90
+upkeep		= 2
+sabotage	= 50
+sound		= "b_temple"
+sound_alt	= "b_generic"
+sound_alt2      = "-"
+helptext	= _("\
+A community of monks who work the city's land with patience and skill:\
+ every tile the city works yields +1 food, +1 shield and +1 trade.\
+"), _("\
+Monasteries will lose their place when Protestantism comes.\
+")
+
 [building_marketplace]
 name		= _("Marketplace")
 genus		= "Improvement"

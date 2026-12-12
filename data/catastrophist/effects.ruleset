@@ -4789,3 +4789,30 @@ reqs    =
       "Extra", "Hill-Top Monument", "City"
       "OutputType", "Trade", "Local"
     }
+
+[effect_monastery_food]
+type    = "Output_Add_Tile"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Monastery", "City"
+      "OutputType", "Food", "Local"
+    }
+
+[effect_monastery_shield]
+type    = "Output_Add_Tile"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Monastery", "City"
+      "OutputType", "Shield", "Local"
+    }
+
+[effect_monastery_trade]
+type    = "Output_Add_Tile"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Monastery", "City"
+      "OutputType", "Trade", "Local"
+    }
