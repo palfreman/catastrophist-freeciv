@@ -3487,7 +3487,7 @@ type    = "Make_Content_Mil"
 value   = 1
 reqs    =
     { "type", "name", "range"
-      "Building", "Statue of Zeus", "Player"
+      "Building", "Statue of Zeus", "Continent"
     }
 
 [effect_statue_of_zeus_1]
@@ -3495,7 +3495,7 @@ type    = "Unit_Upkeep_Free_Per_City"
 value   = 1
 reqs    =
     { "type", "name", "range"
-      "Building", "Statue of Zeus", "Player"
+      "Building", "Statue of Zeus", "Continent"
       "OutputType", "Shield", "Local"
     }
 
@@ -3637,25 +3637,6 @@ value	= 4
 reqs	=
     { "type", "name", "range"
       "Building", "Statue of Liberty", "City"
-    }
-
-[effect_sun_tzus_war_academy]
-type    = "Veteran_Build"
-value   = 1
-reqs    =
-    { "type",          "name",                  "range",  "present"
-      "Building",      "Sun Tzu's War Academy", "Player", TRUE
-      "UnitClassFlag", "Barracks",              "Local",  TRUE
-      "UnitTypeFlag",  "NonMil",                "Local",  FALSE
-      "UnitTypeFlag",  "NoVeteran",             "Local",  FALSE
-    }
-
-[effect_sun_tzus_war_academy_culture]
-type    = "History"
-value	= 3
-reqs	=
-    { "type", "name", "range"
-      "Building", "Sun Tzu's War Academy", "City"
     }
 
 [effect_united_nations]

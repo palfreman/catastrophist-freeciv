@@ -2000,7 +2000,7 @@ genus		= "GreatWonder"
 reqs	=
     { "type", "name", "range", "present", "survives", "quiet"
       "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
-      "Tech", "Monotheism", "Player", TRUE, FALSE, FALSE
+      "Tech", "Theology", "Player", TRUE, FALSE, FALSE
       "Building", "Cathedral", "City", TRUE, FALSE, FALSE
     }
 graphic         = "b.michelangelos_chapel"
@@ -2054,14 +2054,14 @@ genus		= "GreatWonder"
 reqs	=
     { "type", "name", "range", "present", "survives", "quiet"
       "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
-      "Tech", "Polytheism", "Player", TRUE, FALSE, FALSE
+      "Tech", "Monotheism", "Player", TRUE, FALSE, FALSE
     }
 graphic         = "b.statue_of_zeus"
 graphic_alt     = "b.oracle"
 graphic_alt2    = "-"
 obsolete_by	=
     { "type", "name", "range", "survives"
-      "Tech", "Conscription", "Player", FALSE
+      "Tech", "Theology", "Player", FALSE
     }
 build_cost	= 200
 upkeep		= 0
@@ -2070,11 +2070,15 @@ sound		= "w_oracle"
 sound_alt	= "w_generic"
 sound_alt2      = "-"
 helptext	= _("\
-Reduces by 1 the unhappiness caused by one aggressively deployed \
-military unit per city -- in other words, in each city it neutralizes \
-the unhappiness caused by a single military unit (except under \
-Democracy, where it just halves the unhappiness from that unit). \
-Each city also avoids one shield of upkeep for units.\
+A great statue of Zeus, raised in the Christianity of the age after the\
+ Flood - the faith that later centuries, after Apostolic Christianity\
+ had overthrown it, would disparage as \"paganism\".\
+"), _("\
+In every city of yours on the same continent as the statue, one\
+ aggressively deployed military unit causes no unhappiness (under\
+ Democracy, its unhappiness is halved), and one unit is supported free\
+ of shield upkeep. Its power ends with the coming of Apostolic\
+ Christianity.\
 ")
 
 [building_temple_of_artemis]
@@ -2218,33 +2222,6 @@ been researched by your civilization, and without the transition \
 period of Anarchy. It also allows unprovoked declaration of war \
 regardless of any senate instituted by a Democracy or Federation \
 government or by the United Nations.\
-")
-
-[building_sun_tzus_war_academy]
-name		= _("Sun Tzu's War Academy")
-genus		= "GreatWonder"
-reqs	=
-    { "type", "name", "range", "present", "survives", "quiet"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
-      "Tech", "Feudalism", "Player", TRUE, FALSE, FALSE
-    }
-graphic         = "b.sun_tzus_war_academy"
-graphic_alt     = "-"
-graphic_alt2    = "-"
-obsolete_by	=
-    { "type", "name", "range", "survives"
-      "Tech", "Mobile Warfare", "Player", FALSE
-    }
-build_cost	= 300
-upkeep		= 0
-sabotage	= 0
-sound		= "w_sun_tzus_war_academy"
-sound_alt	= "w_generic"
-sound_alt2      = "-"
-helptext	= _("\
-All your new military land units start with an additional veteran level \
-(this is cumulative with any Barracks building in a city; with both, units \
-are created as Hardened).\
 ")
 
 [building_united_nations]

@@ -232,8 +232,8 @@ graphic_alt = "-"
 
 [advance_chivalry]
 name     = _("Chivalry")
-req1     = "Feudalism"
-req2     = "Horseback Riding"
+req1     = "Monotheism"
+req2     = "Monarchy"
 flags    = ""
 graphic     = "a.chivalry"
 graphic_alt = "-"
@@ -374,14 +374,6 @@ flags    = ""
 graphic     = "a.explosives"
 graphic_alt = "-"
 
-[advance_feudalism]
-name     = _("Feudalism")
-req1     = "Iron Working"
-req2     = "Monarchy"
-flags    = ""
-graphic     = "a.feudalism"
-graphic_alt = "-"
-
 [advance_flight]
 name     = _("Flight")
 req1     = "Combustion"
@@ -417,8 +409,8 @@ graphic_alt = "-"
 
 [advance_gunpowder]
 name     = _("Gunpowder")
-req1     = "Invention"
-req2     = "Feudalism"
+req1     = "Philosophy"
+req2     = "Chivalry"
 graphic     = "a.gunpowder"
 graphic_alt = "-"
 
@@ -580,6 +572,7 @@ graphic_alt = "-"
 name     = _("Monarchy")
 req1     = "Ceremonial Burial"
 req2     = "Code of Laws"
+root_req = "The Covenant"
 flags    = ""
 graphic     = "a.monarchy"
 graphic_alt = "-"
@@ -587,8 +580,8 @@ graphic_alt = "-"
 [advance_monotheism]
 name     = _("Christianity")
 rule_name = "Monotheism"
-req1     = "Astronomy"
-req2     = "Polytheism"
+req1     = "Polytheism"
+req2     = "The Wheel"
 root_req = "The Covenant"
 flags    = ""
 graphic     = "a.monotheism"
@@ -848,8 +841,8 @@ graphic_alt = "-"
 [advance_theology]
 name     = _("Apostolic Christianity")
 rule_name = "Theology"
-req1     = "Philosophy"
-req2     = "Monotheism"
+req1     = "Gunpowder"
+req2     = "Chivalry"
 flags    = ""
 graphic     = "a.theology"
 graphic_alt = "-"

@@ -889,7 +889,7 @@ class         = "Land"
 reqs          =
     { "type", "name", "range", "present", "survives", "quiet"
       "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
-      "Tech", "Feudalism", "Player", TRUE, FALSE, FALSE
+      "Tech", "Chivalry", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Musketeers"
 graphic       = "u.pikemen"
