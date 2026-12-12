@@ -40,6 +40,8 @@ pkgdata_DATA =          \
 	specialists.png	\
 	specialists.spec \
 	techs.png	\
+	astrology.png		\
+	astrology.spec		\
 	techs.spec	\
 	treaty.png	\
 	treaty.spec	\

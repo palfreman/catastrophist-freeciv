@@ -162,6 +162,7 @@ files =
   "misc/cursors.spec",
   "misc/space.spec",
   "misc/techs.spec",
+  "misc/astrology.spec",
   "misc/treaty.spec",
   "misc/icons.spec",
   "misc/editor.spec",

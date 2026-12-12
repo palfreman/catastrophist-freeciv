@@ -165,12 +165,13 @@ graphic     = "a.amphibious_warfare"
 graphic_alt = "-"
 
 [advance_astronomy]
-name     = _("Astronomy")
+name     = _("Astrology")
+rule_name = "Astronomy"
 req1     = "Mysticism"
 req2     = "Mathematics"
 flags    = ""
-graphic     = "a.astronomy"
-graphic_alt = "-"
+graphic     = "a.astrology"
+graphic_alt = "a.astronomy"
 helptext = _("Increases units' vision when in fortresses.")
 
 [advance_atomic_theory]

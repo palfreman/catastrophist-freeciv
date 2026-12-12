@@ -1618,7 +1618,7 @@ is doubled), and do not count as aggressive if near a friendly city. \
 Any kind of land unit remaining in a fortress for a whole turn without \
 moving recovers a quarter of its hit points.\
 "), _("\
-With Astronomy, fortresses gain watchtowers from which units can see \
+With Astrology, fortresses gain watchtowers from which units can see \
 further afield.\
 ")
 
