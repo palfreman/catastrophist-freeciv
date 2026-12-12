@@ -348,8 +348,10 @@ static void science_report_redraw(struct science_report *preport)
 
   fc_assert_ret(NULL != preport);
 
+  /* The whole tree is shown unless "Show Antediluvian" narrows it to the
+   * techs that can be reached now. */
   science_diagram_data(GTK_WIDGET(preport->drawing_area),
-                       gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(
+                       !gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(
                          preport->button_show_all)));
 
   if (client_has_player()) {
@@ -666,9 +668,9 @@ static void science_report_init(struct science_report *preport)
   gtk_widget_set_size_request(w, -1, 25);
   preport->goal_label = GTK_LABEL(w);
 
-  /* Toggle "Show All" button. */
-  /* TRANS: As in 'Show all (even not reachable) techs'. */
-  show_all_button = gtk_toggle_button_new_with_label(_("Show all"));
+  /* Toggle button: show only the techs that can be reached now (in the
+   * Catastrophist ruleset, those of the Antediluvian age). */
+  show_all_button = gtk_toggle_button_new_with_label(_("Show Antediluvian"));
   gtk_grid_attach(GTK_GRID(table), show_all_button, 5, 0, 1, 1);
   g_signal_connect(show_all_button, "toggled",
                    G_CALLBACK(science_report_show_all_callback), preport);

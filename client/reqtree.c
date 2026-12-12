@@ -1097,6 +1097,23 @@ void draw_reqtree(struct reqtree *tree, struct canvas *pcanvas,
                         FONT_REQTREE_TEXT,
                         get_color(tileset, COLOR_REQTREE_TEXT),
                         text);
+        if (client_has_player()
+            && !research_invention_reachable(research_get(client_player()),
+                                             node->tech)) {
+          /* A small padlock in the top right corner: this tech can't be
+           * reached yet (in the Catastrophist ruleset, not before the
+           * Flood). */
+          struct color *lock_color = get_color(tileset, COLOR_REQTREE_TEXT);
+          int lx = startx + width - 13, ly = starty + 4;
+
+          canvas_put_rectangle(pcanvas, lock_color, lx, ly + 5, 9, 7);
+          canvas_put_line(pcanvas, lock_color, LINE_NORMAL, lx + 1, ly + 1,
+                          0, 4);
+          canvas_put_line(pcanvas, lock_color, LINE_NORMAL, lx + 7, ly + 1,
+                          0, 4);
+          canvas_put_line(pcanvas, lock_color, LINE_NORMAL, lx + 2, ly,
+                          4, 0);
+        }
         icon_startx = startx + 5;
 
         if (gui_options.reqtree_show_icons) {
