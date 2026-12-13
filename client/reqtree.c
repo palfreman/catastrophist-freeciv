@@ -1038,6 +1038,60 @@ static enum color_std edge_color(struct tree_node *node,
   }
 }
 
+/************************************************************************//**
+  Draw a small padlock (9x12 pixels) with its top left corner at (x, y): a
+  steel shackle above a brass body with a keyhole. Marks techs that can't be
+  reached yet (in the Catastrophist ruleset, not before the Flood).
+****************************************************************************/
+static void draw_padlock(struct canvas *pcanvas, int x, int y)
+{
+  static const char *const art[] = {
+    "..DDDDD..",
+    ".DSssSSD.",
+    ".Ds...SD.",
+    ".Ds...SD.",
+    ".Ds...SD.",
+    "DDDDDDDDD",
+    "DhhhhhhbD",
+    "DhBKKKBbD",
+    "DhBKKKBbD",
+    "DhBBKBBbD",
+    "DbbbKbbbD",
+    "DDDDDDDDD",
+  };
+  static const struct {
+    char key;
+    int r, g, b;
+  } palette[] = {
+    { 'D', 52, 38, 22 },     /* outline */
+    { 'S', 150, 152, 164 },  /* steel */
+    { 's', 222, 224, 232 },  /* steel highlight */
+    { 'B', 214, 168, 62 },   /* brass */
+    { 'h', 246, 216, 124 },  /* brass highlight */
+    { 'b', 156, 112, 38 },   /* brass shade */
+    { 'K', 34, 22, 12 },     /* keyhole */
+  };
+  struct color *colors[ARRAY_SIZE(palette)];
+  int i, row, col;
+
+  for (i = 0; i < ARRAY_SIZE(palette); i++) {
+    colors[i] = color_alloc(palette[i].r, palette[i].g, palette[i].b);
+  }
+  for (row = 0; row < ARRAY_SIZE(art); row++) {
+    for (col = 0; art[row][col] != '\0'; col++) {
+      for (i = 0; i < ARRAY_SIZE(palette); i++) {
+        if (palette[i].key == art[row][col]) {
+          canvas_put_rectangle(pcanvas, colors[i], x + col, y + row, 1, 1);
+          break;
+        }
+      }
+    }
+  }
+  for (i = 0; i < ARRAY_SIZE(palette); i++) {
+    color_free(colors[i]);
+  }
+}
+
 /*********************************************************************//**
   Draw the reqtree diagram!
 
@@ -1100,19 +1154,7 @@ void draw_reqtree(struct reqtree *tree, struct canvas *pcanvas,
         if (client_has_player()
             && !research_invention_reachable(research_get(client_player()),
                                              node->tech)) {
-          /* A small padlock in the top right corner: this tech can't be
-           * reached yet (in the Catastrophist ruleset, not before the
-           * Flood). */
-          struct color *lock_color = get_color(tileset, COLOR_REQTREE_TEXT);
-          int lx = startx + width - 13, ly = starty + 4;
-
-          canvas_put_rectangle(pcanvas, lock_color, lx, ly + 5, 9, 7);
-          canvas_put_line(pcanvas, lock_color, LINE_NORMAL, lx + 1, ly + 1,
-                          0, 4);
-          canvas_put_line(pcanvas, lock_color, LINE_NORMAL, lx + 7, ly + 1,
-                          0, 4);
-          canvas_put_line(pcanvas, lock_color, LINE_NORMAL, lx + 2, ly,
-                          4, 0);
+          draw_padlock(pcanvas, startx + width - 13, starty + 3);
         }
         icon_startx = startx + 5;
 
