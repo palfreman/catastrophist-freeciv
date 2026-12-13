@@ -2049,19 +2049,20 @@ not affect citizens made unhappy by aggression.\
 ")
 
 [building_mausoleum_of_mausolos]
-name		= _("Mausoleum of Mausolos")
+name		= _("Delphic Oracle")
+rule_name	= "Mausoleum of Mausolos"
 genus		= "GreatWonder"
 reqs	=
     { "type", "name", "range", "present", "survives", "quiet"
       "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
       "Tech", "Ceremonial Burial", "Player", TRUE, FALSE, FALSE
     }
-graphic         = "b.mausoleum"
-graphic_alt     = "b.oracle"
+graphic         = "b.oracle"
+graphic_alt     = "b.mausoleum"
 graphic_alt2    = "-"
 obsolete_by	=
     { "type", "name", "range", "survives"
-      "Tech", "Sanitation", "Player", FALSE
+      "Tech", "Philosophy", "Player", FALSE
     }
 build_cost	= 200
 upkeep		= 0
@@ -2070,9 +2071,13 @@ sound		= "w_oracle"
 sound_alt	= "w_generic"
 sound_alt2      = "-"
 helptext	= _("\
-With this wonder, City Walls and Courthouses each make one unhappy \
-citizen content in their city, unless that citizen is unhappy about \
-aggression. Also, none of the owner's cities can be incited to revolt.\
+At Delphi the god speaks through his priestess, and the people of every\
+ city of yours, hearing that the god is with them, are the more content:\
+ one unhappy citizen in each city is made content.\
+"), _("\
+The Oracle falls silent when Subjective Consciousness comes: once people\
+ hear their own thoughts as their own, the voice of the god is heard no\
+ more. An Oracle standing when the Flood comes is lost with its city.\
 ")
 
 [building_statue_of_zeus]

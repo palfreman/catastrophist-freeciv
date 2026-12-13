@@ -649,7 +649,7 @@ reqs          =
     { "type", "name", "range", "present", "survives", "quiet"
       "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, FALSE
     }
-obsolete_by   = "Engineers"
+obsolete_by   = "Monk"
 graphic       = "u.worker"
 graphic_alt   = "u.engineers" ; for compatibility
 sound_move    = "m_worker"
@@ -683,6 +683,48 @@ roles         = "Settlers", "WorkerStartUnit"
 helptext      = _("\
 Slaves have the ability to improve terrain tiles. See the help on \
 Terrain and Terrain Alterations for the effects of their actions.\
+")
+
+[unit_monk]
+name          = _("Monk")
+class         = "Land"
+reqs          =
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Monasticism", "Player", TRUE, FALSE, FALSE
+    }
+obsolete_by   = "Engineers"
+graphic       = "u.monk"
+graphic_alt   = "u.worker"
+sound_move    = "m_worker"
+sound_move_alt = "m_generic"
+sound_fight   = "f_worker"
+sound_fight_alt = "f_generic"
+build_cost    = 20
+pop_cost      = 0
+attack        = 2
+defense       = 2
+hitpoints     = 10
+firepower     = 1
+move_rate     = 1
+vision_radius_sq = 2
+transport_cap = 0
+fuel          = 0
+uk_happy      = 0
+uk_shield     = 1
+uk_food       = 0
+uk_gold       = 0
+tp_defense    = "Alight"
+flags         = "Workers", "Fortress", "ShieldToGold"
+roles         = ""
+helptext      = _("\
+A wandering friar in the mould of Friar Tuck: as happy to drink and to\
+ fight with his quarterstaff as to pray. He works the land as Slaves do,\
+ and fights as well as a Phalanx.\
+"), _("\
+Many orders were mendicant, wandering from place to place, so a Monk needs\
+ no Monastery in his city. Being celibate, he does not count as a man for\
+ a city's growth. Monks replace Slaves.\
 ")
 
 [unit_engineers]

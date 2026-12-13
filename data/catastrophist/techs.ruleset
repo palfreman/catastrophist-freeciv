@@ -216,12 +216,18 @@ graphic     = "a.bronze_working"
 graphic_alt = "-"
 
 [advance_ceremonial_burial]
-name     = _("Ceremonial Burial")
+name     = _("Prophecy")
+rule_name = "Ceremonial Burial"
 req1     = "None"
 req2     = "None"
 flags    = ""
 graphic     = "a.ceremonial_burial"
 graphic_alt = "-"
+helptext = _("\
+In the age before subjective consciousness, the voice of God or the gods\
+ is heard directly, and some are known to hear it more clearly than others.\
+ Allows Temples, and the Delphic Oracle.\
+")
 
 [advance_chemistry]
 name     = _("Chemistry")

@@ -577,7 +577,6 @@ target_reqs   =
       "Building", "Courthouse",            "City",   FALSE
       "Building", "Palace",                "City",   FALSE
       "Building", "Ecclesiastical Palace", "City",   FALSE
-      "Building", "Mausoleum of Mausolos", "Player", FALSE
     }
 
 [enabler_incite_city_spy]
@@ -597,7 +596,6 @@ target_reqs   =
       "Building", "Courthouse",            "City",   FALSE
       "Building", "Palace",                "City",   FALSE
       "Building", "Ecclesiastical Palace", "City",   FALSE
-      "Building", "Mausoleum of Mausolos", "Player", FALSE
     }
 
 [enabler_bribe_unit]

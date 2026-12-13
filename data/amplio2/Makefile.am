@@ -19,6 +19,8 @@ pkgdata_DATA =          	\
 	extra_units.png		\
 	snake.png		\
 	snake.spec		\
+	monk.png		\
+	monk.spec		\
 	horse.png		\
 	horse.spec		\
 	beasts.png		\

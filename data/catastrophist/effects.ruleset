@@ -3455,21 +3455,11 @@ reqs	=
       "Building", "Michelangelo's Chapel", "City"
     }
 
-[effect_mausoleum_of_mausolos]
+[effect_delphic_oracle]
 type    = "Make_Content"
 value   = 1
 reqs    =
     { "type", "name", "range"
-      "Building", "City Walls", "City"
-      "Building", "Mausoleum of Mausolos", "Player"
-    }
-
-[effect_mausoleum_of_mausolos_1]
-type    = "Make_Content"
-value   = 1
-reqs    =
-    { "type", "name", "range"
-      "Building", "Courthouse", "City"
       "Building", "Mausoleum of Mausolos", "Player"
     }
 
