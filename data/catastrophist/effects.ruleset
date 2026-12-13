@@ -4739,6 +4739,7 @@ value   = -100
 reqs    =
     { "type", "name", "range", "present"
       "UnitTypeFlag", "Male", "Tile", FALSE
+      "NationGroup", "Heavenly", "Player", FALSE
     }
 
 ;------------------------------------------------------------------------
@@ -4805,4 +4806,72 @@ reqs    =
     { "type", "name", "range"
       "Building", "Monastery", "City"
       "OutputType", "Trade", "Local"
+    }
+
+; Catastrophist: the Heavenly Kingdom does not treat with mortals, and keeps
+; whatever peace the script makes for it.
+[effect_heavenly_keeps_peace]
+type    = "Has_Senate"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "NationGroup", "Heavenly", "Player"
+    }
+
+[effect_heavenly_no_diplomacy]
+type    = "No_Diplomacy"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "NationGroup", "Heavenly", "Player"
+    }
+
+[effect_celestial_castle_glacier_food]
+type    = "Output_Add_Tile"
+value   = 2
+reqs    =
+    { "type", "name", "range"
+      "Building", "Celestial Castle", "City"
+      "Terrain", "Glacier", "Tile"
+      "OutputType", "Food", "Local"
+    }
+
+[effect_celestial_castle_glacier_shield]
+type    = "Output_Add_Tile"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Celestial Castle", "City"
+      "Terrain", "Glacier", "Tile"
+      "OutputType", "Shield", "Local"
+    }
+
+[effect_celestial_castle_glacier_trade]
+type    = "Output_Add_Tile"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Celestial Castle", "City"
+      "Terrain", "Glacier", "Tile"
+      "OutputType", "Trade", "Local"
+    }
+
+[effect_celestial_castle_tundra_food]
+type    = "Output_Add_Tile"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Celestial Castle", "City"
+      "Terrain", "Tundra", "Tile"
+      "OutputType", "Food", "Local"
+    }
+
+[effect_celestial_castle_tundra_shield]
+type    = "Output_Add_Tile"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Celestial Castle", "City"
+      "Terrain", "Tundra", "Tile"
+      "OutputType", "Shield", "Local"
     }

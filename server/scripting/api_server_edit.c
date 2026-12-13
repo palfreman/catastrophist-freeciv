@@ -34,6 +34,7 @@
 #include "aiiface.h"
 #include "barbarian.h"
 #include "citytools.h"
+#include "diplhand.h"
 #include "cityturn.h" /* city_refresh() auto_arrange_workers() */
 #include "console.h" /* enum rfc_status */
 #include "gamehand.h"
@@ -865,6 +866,88 @@ bool api_edit_set_contact_diplstate(lua_State *L, const char *state)
   } else {
     return FALSE;
   }
+
+  return TRUE;
+}
+
+/**********************************************************************//**
+  Set the diplomatic state between two players who are not allied to each
+  other or on the same team: "War", "Ceasefire" or "Peace". Peace takes
+  effect at once (no armistice): units in the other's borders are sent
+  home (bounced). Returns TRUE if the state was set.
+**************************************************************************/
+bool api_edit_set_diplstate(lua_State *L, Player *pplayer1,
+                            Player *pplayer2, const char *state)
+{
+  enum diplstate_type new_type, old_type;
+  struct player_diplstate *ds12, *ds21;
+
+  LUASCRIPT_CHECK_STATE(L, FALSE);
+  LUASCRIPT_CHECK_ARG_NIL(L, pplayer1, 2, Player, FALSE);
+  LUASCRIPT_CHECK_ARG_NIL(L, pplayer2, 3, Player, FALSE);
+  LUASCRIPT_CHECK_ARG_NIL(L, state, 4, string, FALSE);
+
+  if (!fc_strcasecmp(state, "War")) {
+    new_type = DS_WAR;
+  } else if (!fc_strcasecmp(state, "Ceasefire")) {
+    new_type = DS_CEASEFIRE;
+  } else if (!fc_strcasecmp(state, "Peace")) {
+    new_type = DS_PEACE;
+  } else {
+    return FALSE;
+  }
+
+  if (pplayer1 == pplayer2 || players_on_same_team(pplayer1, pplayer2)
+      || !pplayer1->is_alive || !pplayer2->is_alive) {
+    return FALSE;
+  }
+
+  ds12 = player_diplstate_get(pplayer1, pplayer2);
+  ds21 = player_diplstate_get(pplayer2, pplayer1);
+  old_type = ds12->type;
+  if (old_type == DS_ALLIANCE || old_type == DS_TEAM) {
+    return FALSE;
+  }
+  if (old_type == new_type) {
+    return TRUE;
+  }
+
+  reject_all_treaties(pplayer1);
+  reject_all_treaties(pplayer2);
+
+  set_diplstate_type(ds12, ds21, new_type);
+  ds12->turns_left = ds21->turns_left = (new_type == DS_CEASEFIRE ? 16 : 0);
+  ds12->has_reason_to_cancel = ds21->has_reason_to_cancel = 0;
+
+  if (new_type == DS_WAR) {
+    player_update_last_war_action(pplayer1);
+    player_update_last_war_action(pplayer2);
+    enter_war(pplayer1, pplayer2);
+  } else if (new_type == DS_PEACE) {
+    /* Units standing in the other's borders are sent home. */
+    players_iterate(pp) {
+      struct player *other = (pp == pplayer1 ? pplayer2 : pplayer1);
+
+      if (pp != pplayer1 && pp != pplayer2) {
+        continue;
+      }
+      unit_list_iterate_safe(pp->units, punit) {
+        struct tile *ptile = unit_tile(punit);
+
+        if (tile_owner(ptile) == other
+            && !terrain_has_flag(tile_terrain(ptile), TER_ENTER_BORDERS)
+            && !is_enter_borders_unit(punit)) {
+          bounce_unit(punit, TRUE);
+        }
+      } unit_list_iterate_safe_end;
+    } players_iterate_end;
+  }
+
+  send_player_all_c(pplayer1, nullptr);
+  send_player_all_c(pplayer2, nullptr);
+  city_map_update_all_cities_for_player(pplayer1);
+  city_map_update_all_cities_for_player(pplayer2);
+  sync_cities();
 
   return TRUE;
 }

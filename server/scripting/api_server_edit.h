@@ -79,6 +79,8 @@ void api_edit_unit_make_homeless(lua_State *L, Unit *punit);
 bool api_edit_city_change_production(lua_State *L, City *pcity,
                                      const char *name);
 bool api_edit_set_contact_diplstate(lua_State *L, const char *state);
+bool api_edit_set_diplstate(lua_State *L, Player *pplayer1,
+                            Player *pplayer2, const char *state);
 void api_edit_change_government(lua_State *L, Player *pplayer,
                                 Government *pgov);
 void api_edit_set_conquest_victory(lua_State *L, bool enabled);

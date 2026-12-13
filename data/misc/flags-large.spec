@@ -35,6 +35,7 @@ sprites =
 		"f.andorra", "flags/andorra-large"
 		"f.angola", "flags/angola-large"
                 "f.animals", "flags/animals-large"
+                "f.heavenly", "flags/heavenly-large"
 		"f.anhalt", "flags/anhalt-large"
 		"f.anishinaabe", "flags/anishinaabe-large"
 		"f.antarctica", "flags/antarctica-large"

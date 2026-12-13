@@ -23,7 +23,9 @@ nationlist = "default/nationlist.ruleset"
 
 ; List of nations to embed to main nations.ruleset despite separate nationlist
 ; being used for other nations.
-embedded_nations = "Barbarian", "Pirate", "Animal Kingdom"
+embedded_nations = "Barbarian", "Pirate", "Animal Kingdom",
+  "Heavenly Jerusalem", "King Arthur's Britain", "Cúchulain's Ulster",
+  "Kulkulkan's Kingdom", "Anunnaki", "North Pole"
 
 [compatibility]
 ; Initial government for all the nations that do not
@@ -67,3 +69,215 @@ builder_default = 50
 *include "nation/barbarian.ruleset"
 *include "nation/pirate.ruleset"
 *include "nation/animals.ruleset"
+
+; Catastrophist: the Heavenly Kingdom. Whoever first learns Saturn Worship
+; sees a kingdom in the sky above the warm pole, ruled by one of these. They
+; cannot be chosen by players: the script sets one up (see script.lua).
+[ngroup_heavenly]
+name   = _("?nationgroup:Heavenly")
+match  = 0
+hidden = TRUE
+
+[nation_heavenly_jerusalem]
+
+name   = _("Heavenly Jerusalem")
+plural = _("?plural:Heavenly Hosts")
+groups = "Core", "Heavenly"
+legend = _("And I John saw the holy city, new Jerusalem, coming down from God out of \
+heaven. Its armies are led by Michael the Archangel, who fought the dragon.")
+
+leaders = {
+ "name",        "sex"
+ "Michael the Archangel",    "Male"
+}
+
+ruler_titles = {
+ "government",  "male_title",  "female_title"
+ "Monarchy",    _("Saint %s"),  _("Saint %s")
+}
+
+flag     = "heavenly"
+flag_alt = "-"
+style    = "Classical"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Jerusalem",
+ "Zion",
+ "Salem",
+ "New Jerusalem"
+
+is_playable = FALSE
+
+[nation_arthurs_britain]
+
+name   = _("King Arthur's Britain")
+plural = _("?plural:Knights of the Round Table")
+groups = "Core", "Heavenly"
+legend = _("Arthur, the once and future king, holds his court at Camelot among the \
+stars, with the knights of the Round Table about him.")
+
+leaders = {
+ "name",        "sex"
+ "Arthur",    "Male"
+}
+
+ruler_titles = {
+ "government",  "male_title",  "female_title"
+ "Monarchy",    _("King %s"),  _("King %s")
+}
+
+flag     = "heavenly"
+flag_alt = "-"
+style    = "European"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Camelot",
+ "Avalon",
+ "Caerleon",
+ "Tintagel"
+
+is_playable = FALSE
+
+[nation_cuchulains_ulster]
+
+name   = _("Cúchulain's Ulster")
+plural = _("?plural:Red Branch Knights")
+groups = "Core", "Heavenly"
+legend = _("Cúchulain, the Hound of Ulster, keeps the ford alone against all comers; \
+his warp-spasm is a terror to the naughty.")
+
+leaders = {
+ "name",        "sex"
+ "Cúchulain",    "Male"
+}
+
+ruler_titles = {
+ "government",  "male_title",  "female_title"
+ "Monarchy",    _("%s, Hound of Ulster"),  _("%s, Hound of Ulster")
+}
+
+flag     = "heavenly"
+flag_alt = "-"
+style    = "Celtic"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Ulster",
+ "Emain Macha",
+ "Dún Dealgan",
+ "Muirthemne"
+
+is_playable = FALSE
+
+[nation_kulkulkans_kingdom]
+
+name   = _("Kulkulkan's Kingdom")
+plural = _("?plural:Feathered Serpents")
+groups = "Core", "Heavenly"
+legend = _("Kulkulkan, the feathered serpent, came from the east and brought the \
+arts of peace; his kingdom is in the sky.")
+
+leaders = {
+ "name",        "sex"
+ "Kulkulkan",    "Male"
+}
+
+ruler_titles = {
+ "government",  "male_title",  "female_title"
+ "Monarchy",    _("Lord %s"),  _("Lord %s")
+}
+
+flag     = "heavenly"
+flag_alt = "-"
+style    = "Tropical"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Yucatan",
+ "Chichen Itza",
+ "Mayapan",
+ "Tula"
+
+is_playable = FALSE
+
+[nation_anunnaki]
+
+name   = _("Anunnaki")
+plural = _("?plural:Anunnaki")
+groups = "Core", "Heavenly"
+legend = _("The great gods of Sumer and Akkad, who decree the fates. Their lord is \
+Enlil, Lord Wind, who sent the Flood.")
+
+leaders = {
+ "name",        "sex"
+ "Enlil",    "Male"
+}
+
+ruler_titles = {
+ "government",  "male_title",  "female_title"
+ "Monarchy",    _("Lord %s"),  _("Lord %s")
+}
+
+flag     = "heavenly"
+flag_alt = "-"
+style    = "Babylonian"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Babylon",
+ "Nippur",
+ "Eridu",
+ "Ekur"
+
+is_playable = FALSE
+
+[nation_north_pole]
+
+name   = _("North Pole")
+plural = _("?plural:Elves")
+groups = "Core", "Heavenly"
+legend = _("At the top of the world, where the old sun once stood, Father Christmas \
+keeps his list and knows who has been naughty and who has been nice.")
+
+leaders = {
+ "name",        "sex"
+ "Father Christmas",    "Male"
+}
+
+ruler_titles = {
+ "government",  "male_title",  "female_title"
+ "Monarchy",    _("%s"),  _("%s")
+}
+
+flag     = "heavenly"
+flag_alt = "-"
+style    = "European"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "North Pole",
+ "Lapland",
+ "Elf Town",
+ "Toyland"
+
+is_playable = FALSE

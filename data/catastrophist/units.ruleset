@@ -551,7 +551,11 @@ Men need no upkeep, but after the Fall no more can be built: the soldiers\
 name          = _("Women")
 rule_name     = "Settlers"
 class         = "Small Land"
-;reqs
+; The Heavenly Kingdom has no women.
+reqs          =
+    { "type", "name", "range", "present", "quiet"
+      "NationGroup", "Heavenly", "Player", FALSE, TRUE
+    }
 obsolete_by   = "None"
 graphic       = "u.settlers"
 graphic_alt   = "-"

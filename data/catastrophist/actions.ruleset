@@ -757,6 +757,7 @@ actor_reqs    =
       "UnitState", "OnLivableTile", "Local", TRUE, FALSE, FALSE
       "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
       "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
+      "NationGroup", "Heavenly", "Player", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",   "name", "range", "present"
@@ -773,6 +774,7 @@ actor_reqs    =
       "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
       "DiplRel", "Foreign", "Local", FALSE, FALSE, FALSE
       "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
+      "NationGroup", "Heavenly", "Player", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",        "name",     "range", "present"
@@ -925,6 +927,7 @@ actor_reqs    =
       "UnitState", "OnLivableTile", "Local", TRUE, FALSE, FALSE
       "Nation", "Animal Kingdom", "Player", FALSE, FALSE, FALSE
       "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
+      "NationGroup", "Heavenly", "Player", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",           "name",           "range",  "present"
@@ -943,6 +946,7 @@ actor_reqs    =
       "UnitState", "OnLivableTile", "Local", FALSE, FALSE, FALSE
       "Nation", "Animal Kingdom", "Player", FALSE, FALSE, FALSE
       "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
+      "NationGroup", "Heavenly", "Player", FALSE, FALSE, TRUE
     }
 target_reqs   =
     { "type",           "name",           "range",  "present"

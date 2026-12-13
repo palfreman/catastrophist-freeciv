@@ -1375,7 +1375,8 @@ function ai_cities_get_men(turn, year)
   -- Men can no longer be built after the Fall; the soldier is then Warriors.
   local man = find.unit_type(fall_done and "Warriors" or "Man")
   for p in players_iterate() do
-    if not p:is_human() and p.nation:rule_name() ~= "Animal Kingdom" then
+    if not p:is_human() and p.nation:rule_name() ~= "Animal Kingdom"
+       and not is_heavenly(p) then
       for city in p:cities_iterate() do
         local has_male = false
         for unit in city.tile:units_iterate() do
@@ -1773,7 +1774,13 @@ local spawn_terrains = { Grassland = true, Plains = true, Forest = true,
 
 -- The embedded nations of this ruleset that are not peoples.
 local not_peoples = { ["Animal Kingdom"] = true, ["Barbarian"] = true,
-                      ["Pirate"] = true }
+                      ["Pirate"] = true,
+                      -- the Heavenly Kingdom (see "the Heavenly Kingdom")
+                      ["Heavenly Jerusalem"] = true,
+                      ["King Arthur's Britain"] = true,
+                      ["Cúchulain's Ulster"] = true,
+                      ["Kulkulkan's Kingdom"] = true,
+                      ["Anunnaki"] = true, ["North Pole"] = true }
 
 local function count_peoples()
   local n = 0
@@ -2007,6 +2014,7 @@ local consciousness_reach = 24       -- tiles at which the chance falls to nothi
 local function not_a_people(p)
   local n = p.nation:rule_name()
   return n == "Animal Kingdom" or n == "Barbarian" or n == "Pirate"
+         or is_heavenly(p)
 end
 
 local function nearest_cities(a, b)
@@ -2059,3 +2067,182 @@ function consciousness_spreads(turn, year)
   end
 end
 signal.connect("turn_begin", "consciousness_spreads")
+
+
+-- Catastrophist: the Heavenly Kingdom. When Saturn Worship is first learned,
+-- men look up and see a kingdom in the sky above the warm pole, where Saturn
+-- stands: the world-wide memory of a ruler at the pole who rewards the nice
+-- and smites the naughty. It is played by the AI under a plain white flag,
+-- ruled by one of the rota below. It has no women, founds no cities and
+-- takes none (see the rulesets), does not treat with mortals and is at peace
+-- with every people. It does not count as a people.
+-- heavenly_state: nil (not yet seen), "reigning", ...
+heavenly_state = nil
+heavenly_ruler = nil      -- nation rule name of the present (or last) ruler
+
+-- { nation rule name, leader, capital }
+local heavenly_rota = {
+  { "Heavenly Jerusalem", "Michael the Archangel", "Jerusalem" },
+  { "King Arthur's Britain", "Arthur", "Camelot" },
+  { "Cúchulain's Ulster", "Cúchulain", "Ulster" },
+  { "Kulkulkan's Kingdom", "Kulkulkan", "Yucatan" },
+  { "Anunnaki", "Enlil", "Babylon" },
+}
+local heavenly_nations = { ["North Pole"] = true }
+for _i, r in ipairs(heavenly_rota) do
+  heavenly_nations[r[1]] = true
+end
+
+function is_heavenly(p)
+  return heavenly_nations[p.nation:rule_name()] == true
+end
+
+function heavenly_kingdom()
+  for p in players_iterate() do
+    if p.is_alive and is_heavenly(p) then
+      return p
+    end
+  end
+  return nil
+end
+
+-- A site a few rows in from the edge at the given pole (1 north, -1 south),
+-- clear of cities and units. If the pole is all sea, land is raised there.
+local function heavenly_site(pole, warm)
+  local cities = {}
+  for p in players_iterate() do
+    for c in p:cities_iterate() do
+      table.insert(cities, c.tile)
+    end
+  end
+  local land, sea = {}, {}
+  for tile in whole_map_iterate() do
+    local lat = pole * tile:latitude()
+    if lat >= 750 and lat <= 950 and tile:num_units() == 0 then
+      local ok = true
+      for _i, ct in ipairs(cities) do
+        if tile:sq_distance(ct) < 36 then
+          ok = false
+          break
+        end
+      end
+      if ok then
+        if tile.terrain:class_name() == "Oceanic" then
+          table.insert(sea, tile)
+        else
+          table.insert(land, tile)
+        end
+      end
+    end
+  end
+  if #land > 0 then
+    return land[random(1, #land)]
+  end
+  if #sea == 0 then
+    return nil
+  end
+  local site = sea[random(1, #sea)]
+  local ground = find.terrain(warm and "Grassland" or "Glacier")
+  for t in site:square_iterate(1) do
+    if t.terrain:class_name() == "Oceanic" and t:num_units() == 0 then
+      edit.change_terrain(t, ground)
+    end
+  end
+  if site.terrain:class_name() == "Oceanic" then
+    return nil
+  end
+  return site
+end
+
+-- Choose a ruler from the rota, never the one named in 'not_this'.
+local function heavenly_pick(rota, not_this)
+  local choices = {}
+  for _i, r in ipairs(rota) do
+    if r[1] ~= not_this then
+      table.insert(choices, r)
+    end
+  end
+  return choices[random(1, #choices)]
+end
+
+-- Keep the kingdom at peace with every people (the script alone decides
+-- its wars), in its own government, and as learned as the wisest people.
+local function heavenly_upkeep(king)
+  local monarchy = find.government("Monarchy")
+  if king.government ~= monarchy then
+    edit.change_government(king, monarchy)
+  end
+  for p in players_iterate() do
+    if p.is_alive and not not_a_people(p) then
+      local ds = king:diplstate(p)
+      if ds ~= "Peace" and ds ~= "Alliance" and ds ~= "Team" then
+        edit.set_diplstate(king, p, "Peace")
+      end
+    end
+  end
+  for p in players_iterate() do
+    if p.is_alive and not not_a_people(p) then
+      for id = 0, 200 do
+        local tech = find.tech_type(id)
+        if tech == nil then
+          break
+        end
+        if p:knows_tech(tech) and not king:knows_tech(tech) then
+          edit.give_tech(king, tech, 0, false, "heavenly")
+        end
+      end
+    end
+  end
+end
+
+local function heavenly_found(entry, pole, warm)
+  local site = heavenly_site(pole, warm)
+  if site == nil then
+    log.error("The Heavenly Kingdom found no place at the pole.")
+    return nil
+  end
+  local king = edit.create_player(entry[2], find.nation_type(entry[1]), nil)
+  if king == nil then
+    log.error("The Heavenly Kingdom found no free player slot.")
+    return nil
+  end
+  heavenly_ruler = entry[1]
+  edit.change_government(king, find.government("Monarchy"))
+  edit.city_create(king, site, entry[3], nil)
+  local city = site:city()
+  if city ~= nil then
+    edit.create_building(city, find.building_type("Celestial Castle"))
+  end
+  heavenly_upkeep(king)
+  return king
+end
+
+function heavenly_appears(tech, player, source)
+  if heavenly_state ~= nil or tech:rule_name() ~= "Polytheism"
+     or not fall_done or flood_state ~= "none" and flood_state ~= "waiting" then
+    return
+  end
+  heavenly_state = "trying"
+  local pole = pole_flipped and -1 or 1
+  local king = heavenly_found(heavenly_pick(heavenly_rota, nil), pole, true)
+  if king == nil then
+    heavenly_state = nil
+    return
+  end
+  heavenly_state = "reigning"
+  notify.all(_("The %s look up to Saturn and see a kingdom in the sky above the %s pole: %s reigns there, and will judge the peoples."),
+             player.nation:plural_translation(),
+             pole == 1 and _("north") or _("south"), king.name)
+end
+signal.connect("tech_researched", "heavenly_appears")
+
+function heavenly_turn(turn, year)
+  if heavenly_state ~= "reigning" then
+    return
+  end
+  local king = heavenly_kingdom()
+  if king ~= nil then
+    heavenly_upkeep(king)
+  end
+end
+signal.connect("turn_begin", "heavenly_turn")

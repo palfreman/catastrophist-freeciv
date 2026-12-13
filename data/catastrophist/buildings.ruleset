@@ -865,6 +865,32 @@ Offshore Platforms also increase the pollution caused by the population \
 of the city.\
 ")
 
+[building_celestial_castle]
+name		= _("Celestial Castle")
+genus		= "SmallWonder"
+reqs	=
+    { "type", "name", "range"
+      "NationGroup", "Heavenly", "Player"
+    }
+graphic         = "b.celestial_castle"
+graphic_alt     = "b.palace"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range"
+    }
+build_cost	= 999
+upkeep		= 0
+sabotage	= 0
+sound		= "b_palace"
+sound_alt	= "b_generic"
+sound_alt2      = "-"
+helptext	= _("\
+The castle of the Heavenly Kingdom, given to its capital when the kingdom \
+appears. Its city draws a living from snow and ice: every Glacier tile it \
+works yields 2 extra food, 1 shield and 1 trade, and every Tundra tile \
+1 extra food and 1 shield.\
+")
+
 [building_palace]
 name		= _("Palace")
 genus		= "SmallWonder"

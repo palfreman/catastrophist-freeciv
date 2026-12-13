@@ -2595,6 +2595,7 @@ install_data('data/wonders/apollo_program.png',
                                       'freeciv/wonders'))
 
 flags = [
+  'heavenly',
   'abkhazia',
   'aborigines',
   'acadia',
