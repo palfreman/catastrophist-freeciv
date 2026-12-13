@@ -1993,3 +1993,69 @@ function no_snakes_in_the_garden(turn, year)
   end
 end
 signal.connect("turn_begin", "no_snakes_in_the_garden")
+
+-- Catastrophist: subjective consciousness is learned, not discovered.
+-- Julian Jaynes argued that the inner self that rehearses the future and
+-- tells over the past is taught by parents to their children. So a people
+-- that could research Subjective Consciousness (rule name Philosophy) may
+-- instead pick it up from peoples it has met who already have it - the
+-- nearer their cities, the likelier. (Discovering it by research is still
+-- possible, but slow by comparison.)
+local consciousness_chance = 0.12    -- per turn, from a neighbour next door
+local consciousness_reach = 24       -- tiles at which the chance falls to nothing
+
+local function not_a_people(p)
+  local n = p.nation:rule_name()
+  return n == "Animal Kingdom" or n == "Barbarian" or n == "Pirate"
+end
+
+local function nearest_cities(a, b)
+  local best
+  for ca in a:cities_iterate() do
+    for cb in b:cities_iterate() do
+      local d = math.sqrt(ca.tile:sq_distance(cb.tile))
+      if best == nil or d < best then
+        best = d
+      end
+    end
+  end
+  return best
+end
+
+function consciousness_spreads(turn, year)
+  local tech = find.tech_type("Philosophy")
+  local knowers = {}
+  for p in players_iterate() do
+    if p.is_alive and not not_a_people(p) and p:knows_tech(tech) then
+      table.insert(knowers, p)
+    end
+  end
+  if #knowers == 0 then
+    return
+  end
+  for p in players_iterate() do
+    if p.is_alive and not not_a_people(p) and p:can_research(tech) then
+      local stay = 1.0
+      local teacher
+      for _i, k in ipairs(knowers) do
+        local dipl = p:diplstate(k)
+        if dipl ~= nil and dipl ~= "Never met" then
+          local d = nearest_cities(p, k)
+          if d ~= nil and d < consciousness_reach then
+            local c = consciousness_chance * (1 - d / consciousness_reach)
+            stay = stay * (1 - c)
+            if teacher == nil then
+              teacher = k
+            end
+          end
+        end
+      end
+      if teacher ~= nil and random(1, 10000) > 10000 * stay then
+        edit.give_tech(p, tech, 0, false, "consciousness")
+        notify.player(p, _("Living alongside the %s, your people come to hear their own thoughts as their own: they learn %s."),
+                      teacher.nation:plural_translation(), tech:name_translation())
+      end
+    end
+  end
+end
+signal.connect("turn_begin", "consciousness_spreads")
