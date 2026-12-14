@@ -1314,6 +1314,7 @@ function flood_turn(turn, year)
       return
     end
     flood_state = "rising"
+    heavenly_departs()
     end_of_the_ancients()
     notify.all(_("The fountains of the deep are broken up. The Flood begins!"))
     flood_forget(flood_rise(true))
@@ -2076,7 +2077,8 @@ signal.connect("turn_begin", "consciousness_spreads")
 -- ruled by one of the rota below. It has no women, founds no cities and
 -- takes none (see the rulesets), does not treat with mortals and is at peace
 -- with every people. It does not count as a people.
--- heavenly_state: nil (not yet seen), "reigning", ...
+-- heavenly_state: nil (not yet seen), "reigning" (before the Flood), "gone"
+-- (passed away in the Flood), "restored" (seen again after the Flood).
 heavenly_state = nil
 heavenly_ruler = nil      -- nation rule name of the present (or last) ruler
 
@@ -2236,8 +2238,65 @@ function heavenly_appears(tech, player, source)
 end
 signal.connect("tech_researched", "heavenly_appears")
 
-function heavenly_turn(turn, year)
+-- At the Flood the kingdom passes away: its city and all its host are
+-- taken up, and the player is no more.
+function heavenly_departs()
   if heavenly_state ~= "reigning" then
+    return
+  end
+  heavenly_state = "gone"
+  local king = heavenly_kingdom()
+  if king == nil then
+    return
+  end
+  local name = king.name
+  for u in king:units_iterate() do
+    edit.unit_kill(u, "disbanded", nil)
+  end
+  for c in king:cities_iterate() do
+    edit.remove_city(c)
+  end
+  notify.all(_("As the waters rise, the kingdom in the sky passes away: %s and all his host are taken up out of sight, and Saturn's light grows dim."),
+             name)
+end
+
+-- After the Flood the kingdom is seen again, always above the north pole,
+-- where the old sun once stood - now a land of snow and ice. Its ruler is
+-- never the one who reigned before, and Father Christmas may reign now.
+local function heavenly_restored()
+  local saturn = find.tech_type("Polytheism")
+  local known = false
+  for p in players_iterate() do
+    if p.is_alive and not not_a_people(p) and p:knows_tech(saturn) then
+      known = true
+      break
+    end
+  end
+  if not known then
+    return
+  end
+  local rota = {}
+  for _i, r in ipairs(heavenly_rota) do
+    table.insert(rota, r)
+  end
+  table.insert(rota, { "North Pole", "Father Christmas", "North Pole" })
+  heavenly_state = "restoring"
+  local king = heavenly_found(heavenly_pick(rota, heavenly_ruler), 1, false)
+  if king == nil then
+    heavenly_state = "gone"
+    return
+  end
+  heavenly_state = "restored"
+  notify.all(_("Above the north pole, where the old sun once stood, a kingdom is seen in the sky again: %s reigns there over the snow and ice."),
+             king.name)
+end
+
+function heavenly_turn(turn, year)
+  if flood_state == "done"
+     and (heavenly_state == nil or heavenly_state == "gone") then
+    heavenly_restored()
+  end
+  if heavenly_state ~= "reigning" and heavenly_state ~= "restored" then
     return
   end
   local king = heavenly_kingdom()
