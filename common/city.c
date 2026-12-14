@@ -2657,6 +2657,7 @@ static inline void citizen_happy_luxury(struct city *pcity)
 **************************************************************************/
 static inline void citizen_content_buildings(struct city *pcity)
 {
+  citizens *happy = &pcity->feel[CITIZEN_HAPPY][FEELING_EFFECT];
   citizens *content = &pcity->feel[CITIZEN_CONTENT][FEELING_EFFECT];
   citizens *unhappy = &pcity->feel[CITIZEN_UNHAPPY][FEELING_EFFECT];
   citizens *angry = &pcity->feel[CITIZEN_ANGRY][FEELING_EFFECT];
@@ -2673,6 +2674,19 @@ static inline void citizen_content_buildings(struct city *pcity)
     (*unhappy)--;
     (*content)++;
     faces--;
+  }
+
+  /* Catastrophist: a negative total (unrest) makes content people
+   * unhappy, then happy ones. */
+  while (faces < 0 && *content > 0) {
+    (*content)--;
+    (*unhappy)++;
+    faces++;
+  }
+  while (faces < 0 && *happy > 0) {
+    (*happy)--;
+    (*unhappy)++;
+    faces++;
   }
 }
 

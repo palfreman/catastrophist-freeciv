@@ -1121,6 +1121,16 @@ bool can_city_sell_building(const struct city *pcity,
 **************************************************************************/
 bool is_building_sellable(const struct impr_type *pimprove)
 {
+  /* Catastrophist: buildings with the user flag "Unsellable" (states of
+   * a city rather than things built) cannot be sold. */
+  enum impr_flag_id unsellable
+    = impr_flag_id_by_name("Unsellable", fc_strcasecmp);
+
+  if (impr_flag_id_is_valid(unsellable)
+      && improvement_has_flag(pimprove, unsellable)) {
+    return FALSE;
+  }
+
   return is_improvement(pimprove);
 }
 

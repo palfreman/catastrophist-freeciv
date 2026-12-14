@@ -27,6 +27,7 @@ building_flags =
   { "name", "helptxt"
     "Barracks"
     "NoHelp"
+    "Unsellable", _("Cannot be sold.")
   }
 
 ; /* <-- avoid gettext warnings
@@ -889,6 +890,59 @@ The castle of the Heavenly Kingdom, given to its capital when the kingdom \
 appears. Its city draws a living from snow and ice: every Glacier tile it \
 works yields 2 extra food, 1 shield and 1 trade, and every Tundra tile \
 1 extra food and 1 shield.\
+")
+
+; Catastrophist: states of a city after a prophet is killed, set and taken
+; away by the script ("prophets" in script.lua). Nobody can build them.
+[building_smouldering_unrest]
+name		= _("Smouldering Unrest")
+genus		= "Improvement"
+flags		= "Unsellable"
+reqs	=
+    { "type", "name", "range"
+      "Nation", "Animal Kingdom", "Player"
+    }
+graphic         = "b.smouldering_unrest"
+graphic_alt     = "b.police_station"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range"
+    }
+build_cost	= 999
+upkeep		= 0
+sabotage	= 0
+sound		= "b_generic"
+sound_alt	= "b_generic"
+sound_alt2      = "-"
+helptext	= _("\
+The people still talk of the prophet who was put to death here, and some\
+ have not forgiven it: 2 content citizens are made unhappy. It dies down\
+ in time.\
+")
+
+[building_relief]
+name		= _("Relief")
+genus		= "Improvement"
+flags		= "Unsellable"
+reqs	=
+    { "type", "name", "range"
+      "Nation", "Animal Kingdom", "Player"
+    }
+graphic         = "b.relief"
+graphic_alt     = "b.temple"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range"
+    }
+build_cost	= 999
+upkeep		= 0
+sabotage	= 0
+sound		= "b_generic"
+sound_alt	= "b_generic"
+sound_alt2      = "-"
+helptext	= _("\
+A troublesome prophet is dead, and the people are glad of the quiet:\
+ 2 unhappy citizens are made content. It wears off in time.\
 ")
 
 [building_palace]

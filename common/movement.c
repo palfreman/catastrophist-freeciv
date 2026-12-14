@@ -632,6 +632,18 @@ bool unit_can_teleport_to_tile(const struct civ_map *nmap,
                                               enter_enemy_city));
 }
 
+/**********************************************************************//**
+  Catastrophist: a "Wanderer" (a user unit type flag) owned by the Animal
+  Kingdom may go anywhere on land, not only on its home terrains.
+**************************************************************************/
+static bool utype_is_wanderer(const struct unit_type *putype)
+{
+  enum unit_type_flag_id flag
+    = unit_type_flag_id_by_name("Wanderer", fc_strcasecmp);
+
+  return unit_type_flag_id_is_valid(flag) && utype_has_flag(putype, flag);
+}
+
 /************************************************************************//**
   Returns whether the unit can move from its current tile to the
   destination tile. An enumerated value is returned indication the error
@@ -704,7 +716,8 @@ unit_move_to_tile_test(const struct civ_map *nmap,
   }
 
   /* 6) */
-  if (puowner->ai_common.barbarian_type == ANIMAL_BARBARIAN) {
+  if (puowner->ai_common.barbarian_type == ANIMAL_BARBARIAN
+      && !utype_is_wanderer(punittype)) {
     bool ok = FALSE;
 
     terrain_animals_iterate(dst_tile->terrain, panimal) {
@@ -833,7 +846,8 @@ unit_teleport_to_tile_test(const struct civ_map *nmap,
   }
 
   /* 2) */
-  if (puowner->ai_common.barbarian_type == ANIMAL_BARBARIAN) {
+  if (puowner->ai_common.barbarian_type == ANIMAL_BARBARIAN
+      && !utype_is_wanderer(punittype)) {
     bool ok = FALSE;
 
     terrain_animals_iterate(dst_tile->terrain, panimal) {

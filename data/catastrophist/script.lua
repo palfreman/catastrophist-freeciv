@@ -2246,3 +2246,451 @@ function heavenly_turn(turn, year)
   end
 end
 signal.connect("turn_begin", "heavenly_turn")
+
+
+-- Catastrophist: prophets. After the Flood the gods fall silent for most
+-- people (Jaynes); a few still hear them. Once a people knows Prophecy,
+-- prophets come out of the wilderness near its cities. A wild prophet
+-- belongs to the Animal Kingdom, so he is no one's: a soldier who meets
+-- him may take him (Capture Units) or kill him. Prophets read the times
+-- (how a people's deeds are weighed), stir cities to change sides, and
+-- their deaths have unforeseeable consequences.
+--
+-- Wickedness: every people has a score (global wicked_<player id>, since
+-- only plain values are saved) that rises with bloodshed and fades; "wrath"
+-- is the same for the whole world. The prophets read these; later the
+-- Heavenly Kingdom will judge by them.
+wrath = 0
+local wicked_decay = 0.04
+local wicked_kill = 1
+local wicked_per_city = 8
+local wicked_prophet_killed = 10
+local prophet_arise_chance = 6     -- percent a turn, while below the caps
+local prophet_wild_cap = 3
+local prophet_total_cap = 6
+local prophet_read_chance = 20     -- percent a turn, beside a city
+local prophet_win_city = 2         -- percent a turn: a foreign city goes over
+local prophet_unsettle_city = 1    -- percent a turn: a city breaks away
+local prophet_return_wild = 1      -- percent a turn: a prophet in service leaves
+
+local function wicked_key(p)
+  return "wicked_" .. p.id
+end
+
+function wickedness(p)
+  return _G[wicked_key(p)] or 0
+end
+
+local function add_wickedness(p, amount)
+  if p ~= nil and not not_a_people(p) then
+    _G[wicked_key(p)] = wickedness(p) + amount
+    wrath = wrath + amount
+  end
+end
+
+local function is_prophet(unit)
+  return unit.utype:rule_name() == "Prophet"
+end
+
+local function prophets_iterate_all()
+  local list = {}
+  for p in players_iterate() do
+    if p.is_alive then
+      for u in p:units_iterate() do
+        if is_prophet(u) then
+          table.insert(list, u)
+        end
+      end
+    end
+  end
+  return list
+end
+
+-- Cities in or next to the tile.
+local function cities_beside(tile)
+  local list = {}
+  for t in tile:square_iterate(1) do
+    local c = t:city()
+    if c ~= nil then
+      table.insert(list, c)
+    end
+  end
+  return list
+end
+
+local function is_capital(city)
+  return city:has_building(find.building_type("Palace"))
+end
+
+-- Pick from a list of { item, weight }.
+local function weighted_pick(list)
+  local total = 0
+  for _i, e in ipairs(list) do
+    total = total + e[2]
+  end
+  if total <= 0 then
+    return nil
+  end
+  local roll = random(1, 1000) * total / 1000
+  for _i, e in ipairs(list) do
+    roll = roll - e[2]
+    if roll <= 0 then
+      return e[1]
+    end
+  end
+  return list[#list][1]
+end
+
+-- Bloodshed and cruelty, counted after the Fall.
+function wicked_unit_lost(unit, owner, reason, killer)
+  if not fall_done or reason ~= "killed" or killer == nil or killer == owner
+     or not_a_people(killer) then
+    return
+  end
+  if is_prophet(unit) then
+    add_wickedness(killer, wicked_prophet_killed)
+  elseif not is_animal_player(owner) then
+    add_wickedness(killer, wicked_kill)
+  end
+end
+signal.connect("unit_lost", "wicked_unit_lost")
+
+function wicked_city_destroyed(city, loser, destroyer)
+  if fall_done and not packing_up and destroyer ~= nil and destroyer ~= loser then
+    add_wickedness(destroyer, wicked_per_city)
+  end
+  return false
+end
+signal.connect("city_destroyed", "wicked_city_destroyed")
+
+function wicked_turn(turn, year)
+  wrath = wrath * (1 - wicked_decay)
+  for p in players_iterate() do
+    local w = _G[wicked_key(p)]
+    if w ~= nil then
+      _G[wicked_key(p)] = w * (1 - wicked_decay)
+    end
+  end
+end
+signal.connect("turn_begin", "wicked_turn")
+
+-- Prophets come out of the wilderness, most often near the wicked.
+local function prophet_site(city)
+  local wild, near = {}, {}
+  for t in city.tile:circle_iterate(40) do
+    local d = t:sq_distance(city.tile)
+    if d >= 9 and t.terrain:class_name() ~= "Oceanic" and t:city() == nil
+       and t:num_units() == 0 then
+      if t.owner == nil then
+        table.insert(wild, t)
+      else
+        table.insert(near, t)
+      end
+    end
+  end
+  if #wild > 0 then
+    return wild[random(1, #wild)]
+  elseif #near > 0 then
+    return near[random(1, #near)]
+  end
+  return nil
+end
+
+function prophets_arise(turn, year)
+  if flood_state ~= "done" then
+    return
+  end
+  local animals = animal_kingdom()
+  if animals == nil then
+    return
+  end
+  local wild, total = 0, 0
+  for _i, u in ipairs(prophets_iterate_all()) do
+    total = total + 1
+    if u.owner == animals then
+      wild = wild + 1
+    end
+  end
+  if wild >= prophet_wild_cap or total >= prophet_total_cap
+     or random(1, 100) > prophet_arise_chance then
+    return
+  end
+  local prophecy = find.tech_type("Prophecy")
+  local choices = {}
+  for p in players_iterate() do
+    if p.is_alive and not not_a_people(p) and p:knows_tech(prophecy) then
+      for c in p:cities_iterate() do
+        table.insert(choices, { c, 1 + wickedness(p) / 5 })
+      end
+    end
+  end
+  local city = weighted_pick(choices)
+  if city == nil then
+    return
+  end
+  local site = prophet_site(city)
+  if site == nil then
+    return
+  end
+  edit.create_unit(animals, site, find.unit_type("Prophet"), 0, nil, -1)
+  notify.player(city.owner, _("A prophet has come out of the wilderness near %s, crying aloud."),
+                city.name)
+end
+signal.connect("turn_begin", "prophets_arise")
+
+-- Wild prophets walk from city to city; the AI is not left to move them.
+local function prophet_goal(prophet)
+  local choices = {}
+  for p in players_iterate() do
+    if p.is_alive and not not_a_people(p) then
+      for c in p:cities_iterate() do
+        if c.tile:sq_distance(prophet.tile) <= 200 then
+          table.insert(choices, { c, 1 + wickedness(p) / 5 })
+        end
+      end
+    end
+  end
+  local c = weighted_pick(choices)
+  return c and c.tile or nil
+end
+
+local prophet_goals = {}   -- unit id -> tile (not saved; chosen again)
+
+local function prophet_step(prophet, goal)
+  local here = prophet.tile
+  local best, best_d = nil, here:sq_distance(goal)
+  for adj in here:square_iterate(1) do
+    local d = adj:sq_distance(goal)
+    if d < best_d and adj.terrain:class_name() ~= "Oceanic"
+       and adj:city() == nil and adj:num_units() == 0 then
+      best, best_d = adj, d
+    end
+  end
+  if best ~= nil then
+    edit.unit_move(prophet, best, 0, nil, false, false, false, false, false)
+  end
+end
+
+function prophets_walk(player, is_new_phase)
+  if not is_animal_player(player) then
+    return
+  end
+  for _i, u in ipairs(prophets_iterate_all()) do
+    if u.owner == player then
+      local preaching = #cities_beside(u.tile) > 0
+      if not preaching or random(1, 100) <= 30 then
+        local goal = prophet_goals[u.id]
+        if goal == nil or goal:sq_distance(u.tile) <= 2 then
+          goal = prophet_goal(u)
+          prophet_goals[u.id] = goal
+        end
+        if goal ~= nil then
+          prophet_step(u, goal)
+        end
+      end
+      edit.unit_add_movepoints(u, -1000000)
+    end
+  end
+end
+signal.connect("player_phase_begin", "prophets_walk")
+
+-- Reading the times: what a prophet tells a people of its own deeds.
+local readings = {
+  { 3,    "The prophet looks long at %s and is silent. The people take it for a blessing." },
+  { 10,   "In %s the prophet cries: \"You have done evil in the sight of the Lord; turn from it while there is time.\"" },
+  { 25,   "In %s the prophet tears his cloak: \"Your hands are full of blood. The heavens keep account of it.\"" },
+  { 1e9,  "In %s the prophet will not eat or drink: \"Woe to this people! The day of reckoning is near, and none shall escape it.\"" },
+}
+local world_readings = {
+  { 5,   "The prophet says the world is quiet, as it was before the waters." },
+  { 20,  "The prophet says the peoples are stirring up the heavens against them." },
+  { 50,  "The prophet says the whole earth is filled with violence, as in the days of Noah." },
+  { 1e9, "The prophet says the end of the age is coming, and the gods will no longer be mocked." },
+}
+
+local function reading(list, value)
+  for _i, r in ipairs(list) do
+    if value < r[1] then
+      return r[2]
+    end
+  end
+  return list[#list][2]
+end
+
+local function prophet_reads(prophet, city, own)
+  local people = city.owner
+  notify.player(people, _(reading(readings, wickedness(people))), city.name)
+  if own then
+    -- A prophet in service speaks plainly, and of the world as well.
+    notify.player(people, _(reading(world_readings, wrath)))
+  end
+end
+
+-- A people for a city that breaks away: a neighbour, or a new people.
+local function breakaway_to(city)
+  if random(1, 100) <= 50 then
+    local best, best_d
+    for p in players_iterate() do
+      if p.is_alive and p ~= city.owner and not not_a_people(p) then
+        for c in p:cities_iterate() do
+          local d = c.tile:sq_distance(city.tile)
+          if d <= 100 and (best_d == nil or d < best_d) then
+            best, best_d = p, d
+          end
+        end
+      end
+    end
+    if best ~= nil then
+      return best
+    end
+  end
+  if city.size < 3 then
+    return nil
+  end
+  spawned_count = spawned_count + 1
+  local people = edit.create_player(string.format("People%d", spawned_count),
+                                    nil, nil)
+  if people == nil then
+    return nil
+  end
+  edit.player_take_leader_name(people)
+  edit.change_government(people, find.government("Tribal"))
+  for id = 0, 200 do
+    local tech = find.tech_type(id)
+    if tech == nil then
+      break
+    end
+    if city.owner:knows_tech(tech) then
+      edit.give_tech(people, tech, 0, false, "breakaway")
+    end
+  end
+  return people
+end
+
+local function city_goes_over(city, to, why)
+  local from = city.owner
+  local name = city.name
+  if edit.city_defect(city, to) then
+    notify.all(_("%s: %s goes over from the %s to the %s."), why, name,
+               from.nation:plural_translation(), to.nation:plural_translation())
+  end
+end
+
+function prophets_preach(turn, year)
+  if flood_state ~= "done" then
+    return
+  end
+  local animals = animal_kingdom()
+  for _i, u in ipairs(prophets_iterate_all()) do
+    local master = u.owner
+    local wild = master == animals
+    local read = false
+    for _j, city in ipairs(cities_beside(u.tile)) do
+      local people = city.owner
+      if not not_a_people(people) then
+        if not read and (wild or people == master)
+           and random(1, 100) <= prophet_read_chance then
+          prophet_reads(u, city, not wild)
+          read = true
+        end
+        if not is_capital(city) then
+          if not wild and people ~= master
+             and random(1, 100) <= prophet_win_city then
+            city_goes_over(city, master,
+                           _("Stirred by the words of a prophet"))
+          elseif (wild or people == master)
+                 and random(1, 100) <= prophet_unsettle_city then
+            local to = breakaway_to(city)
+            if to ~= nil then
+              city_goes_over(city, to, _("Unsettled by a prophet"))
+            end
+          end
+        end
+      end
+    end
+    -- A prophet in service may go back into the wilderness.
+    if not wild and animals ~= nil and u.tile:city() == nil
+       and random(1, 100) <= prophet_return_wild then
+      local tile = u.tile
+      notify.player(master, _("Your prophet leaves your service and goes back into the wilderness."))
+      edit.unit_kill(u, "disbanded", nil)
+      if tile:num_units() == 0 then
+        edit.create_unit(animals, tile, find.unit_type("Prophet"), 0, nil, -1)
+      end
+    end
+  end
+end
+signal.connect("turn_begin", "prophets_preach")
+
+-- The death of a prophet: what follows cannot be foreseen. Its marks on a
+-- city last until the turn kept in unrest_until_<city id> /
+-- relief_until_<city id>.
+local function mark_city(city, kind, turns)
+  local names = { unrest = "Smouldering Unrest", relief = "Relief" }
+  local other = kind == "unrest" and "relief" or "unrest"
+  -- A new mark takes the place of the opposite one.
+  local other_building = find.building_type(names[other])
+  if city:has_building(other_building) then
+    edit.remove_building(city, other_building)
+    _G[other .. "_until_" .. city.id] = nil
+  end
+  edit.create_building(city, find.building_type(names[kind]))
+  _G[kind .. "_until_" .. city.id] = game.current_turn() + turns
+end
+
+local function nearest_cities_of(p, tile, n)
+  local list = {}
+  for c in p:cities_iterate() do
+    table.insert(list, { c, c.tile:sq_distance(tile) })
+  end
+  table.sort(list, function(a, b) return a[2] < b[2] end)
+  local out = {}
+  for i = 1, math.min(n, #list) do
+    table.insert(out, list[i][1])
+  end
+  return out
+end
+
+function prophet_martyred(unit, owner, reason, killer)
+  if not is_prophet(unit) or reason ~= "killed" or killer == nil
+     or killer == owner or not_a_people(killer) then
+    return
+  end
+  local roll = random(1, 100)
+  if roll <= 45 then
+    notify.player(killer, _("The prophet is dead, and his words die with him."))
+  elseif roll <= 80 then
+    local cities = nearest_cities_of(killer, unit.tile, random(1, 3))
+    for _i, c in ipairs(cities) do
+      mark_city(c, "unrest", random(8, 20))
+    end
+    notify.player(killer, _("The prophet is dead, but the people do not forget him: unrest smoulders in your cities."))
+  else
+    local cities = nearest_cities_of(killer, unit.tile, random(1, 2))
+    for _i, c in ipairs(cities) do
+      mark_city(c, "relief", random(5, 10))
+    end
+    notify.player(killer, _("The prophet is dead, and your people are glad of the quiet."))
+  end
+end
+signal.connect("unit_lost", "prophet_martyred")
+
+function prophet_marks_fade(turn, year)
+  local marks = { unrest = find.building_type("Smouldering Unrest"),
+                  relief = find.building_type("Relief") }
+  for p in players_iterate() do
+    for c in p:cities_iterate() do
+      for kind, building in pairs(marks) do
+        if c:has_building(building) then
+          local key = kind .. "_until_" .. c.id
+          local until_turn = _G[key]
+          if until_turn == nil or turn >= until_turn then
+            edit.remove_building(c, building)
+            _G[key] = nil
+          end
+        end
+      end
+    end
+  end
+end
+signal.connect("turn_begin", "prophet_marks_fade")

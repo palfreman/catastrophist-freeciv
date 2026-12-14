@@ -169,6 +169,8 @@ module edit {
                    const char *name, Player *nationality);
   bool api_edit_transfer_city
     @ transfer_city (lua_State *L, City *pcity, Player *new_owner);
+  bool api_edit_city_defect
+    @ city_defect (lua_State *L, City *pcity, Player *new_owner);
   void api_edit_remove_city
     @ remove_city (lua_State *L, City *pcity);
   void api_edit_create_building

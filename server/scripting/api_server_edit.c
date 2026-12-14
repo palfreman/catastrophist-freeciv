@@ -1156,6 +1156,24 @@ bool api_edit_transfer_city(lua_State *L, City *pcity, Player *new_owner)
 }
 
 /**********************************************************************//**
+  Catastrophist: a city goes over to another player of its own accord, as
+  in a civil war: the units it supports go with it wherever they are, and
+  units of others left standing in it are sent away.
+**************************************************************************/
+bool api_edit_city_defect(lua_State *L, City *pcity, Player *new_owner)
+{
+  LUASCRIPT_CHECK_STATE(L, FALSE);
+  LUASCRIPT_CHECK_ARG_NIL(L, pcity, 2, City, FALSE);
+  LUASCRIPT_CHECK_ARG_NIL(L, new_owner, 3, Player, FALSE);
+
+  if (city_owner(pcity) == new_owner) {
+    return FALSE;
+  }
+
+  return transfer_city(new_owner, pcity, -1, TRUE, TRUE, FALSE, FALSE);
+}
+
+/**********************************************************************//**
   Create a building to a city
 **************************************************************************/
 void api_edit_create_building(lua_State *L, City *pcity, Building_Type *impr)

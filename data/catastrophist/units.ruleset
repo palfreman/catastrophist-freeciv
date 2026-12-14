@@ -48,6 +48,7 @@ flags =
     _("Cant_Fortify")
     _("OneAttack")
     _("NoVeteran")
+    _("Wanderer"), _("Comes out of the wilderness: while wild it may go anywhere on land.")
     _("ShieldToGold"), _("The 1 shield unit upkeep becomes 1 gold under \
 Despotism and Monarchy, and 2 gold under Fundamentalism, Federation and \
 Democracy.")
@@ -2867,6 +2868,58 @@ roles         = ""
 helptext      = _("\
 The Freight unit replaces the Caravan, and moves at twice the speed.\
  It has the same behavior and movement restrictions.\
+")
+
+[unit_prophet]
+name          = _("Prophet")
+class         = "Small Land"
+reqs          =
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Tech", "Prophecy", "Player", TRUE, FALSE, FALSE
+    }
+obsolete_by   = "None"
+graphic       = "u.prophet"
+graphic_alt   = "u.explorer"
+sound_move    = "m_explorer"
+sound_move_alt = "m_generic"
+sound_fight   = "f_explorer"
+sound_fight_alt = "f_generic"
+build_cost    = 30
+pop_cost      = 0
+attack        = 0
+defense       = 0
+hitpoints     = 10
+firepower     = 1
+move_rate     = 1
+vision_radius_sq = 8
+transport_cap = 0
+fuel          = 0
+uk_happy      = 0
+uk_shield     = 0
+uk_food       = 0
+uk_gold       = 0
+tp_defense    = "Alight"
+flags         = "IgZOC", "NonMil", "NoBuild", "NoHome", "Capturable",
+                "Wanderer", "NoVeteran"
+roles         = ""
+helptext      = _("\
+A voice crying in the wilderness: a wild man, in a rough cloak, with a\
+ staff. Prophets cannot be built; they come out of the wilderness near\
+ the cities of peoples who know Prophecy. He is unarmed, but has second\
+ sight (he sees two tiles away), and no one can bar his way.\
+"), _("\
+A wild prophet belongs to no one. A soldier who meets him may take him\
+ into his people's service, or kill him - there is no glory in it.\
+ Killing a prophet is a grave matter: sometimes nothing follows,\
+ sometimes years of smouldering unrest, and sometimes the people are\
+ glad to be rid of him.\
+"), _("\
+Standing in or beside a city, a prophet reads the times and tells its\
+ people how their deeds are weighed. He stirs a foreign city to go over\
+ to his master - but his master's own cities may be stirred to break\
+ away, to a neighbour or to rule themselves. A wild prophet unsettles\
+ every city he comes to. And a prophet in service may one day go back\
+ into the wilderness.\
 ")
 
 [unit_explorer]

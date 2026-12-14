@@ -48,7 +48,9 @@ nuke_city_blocked_by = "Capture Units", "Bombard"
 nuke_units_blocked_by = "Capture Units", "Bombard"
 
 ; Forbid "Attack" if any one of the listed actions are legal.
-attack_blocked_by = "Collect Ransom", "Capture Units", "Bombard",
+; Catastrophist: not blocked by "Capture Units", so a soldier who meets a
+; prophet (or a wild horse) may choose to take him or to kill him.
+attack_blocked_by = "Collect Ransom", "Bombard",
                     "Explode Nuclear", "Nuke City", "Nuke Units"
 
 ; Forbid "Suicide Attack" if any one of the listed actions are legal.

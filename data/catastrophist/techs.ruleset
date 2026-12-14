@@ -216,7 +216,7 @@ graphic     = "a.bronze_working"
 graphic_alt = "-"
 
 [advance_ceremonial_burial]
-name     = _("Prophecy")
+name     = _("Divination")
 rule_name = "Ceremonial Burial"
 req1     = "None"
 req2     = "None"
@@ -225,8 +225,9 @@ graphic     = "a.ceremonial_burial"
 graphic_alt = "-"
 helptext = _("\
 In the age before subjective consciousness, the voice of God or the gods\
- is heard directly, and some are known to hear it more clearly than others.\
- Allows Temples, and the Delphic Oracle.\
+ is heard directly; signs and omens are read, lots are cast, and the gods\
+ are asked for answers at their shrines. Allows Temples, and the Delphic\
+ Oracle.\
 ")
 
 [advance_chemistry]
@@ -578,7 +579,8 @@ graphic_alt = "-"
 
 [advance_monarchy]
 name     = _("Monarchy")
-req1     = "Ceremonial Burial"
+; The Saturnian kingdom is the pattern of kingship after the Flood.
+req1     = "Polytheism"
 req2     = "Code of Laws"
 root_req = "The Covenant"
 flags    = ""
@@ -644,7 +646,7 @@ helptext = _("Gives sea units one extra move.")
 [advance_philosophy]
 name     = _("Subjective Consciousness")
 rule_name = "Philosophy"
-req1     = "Mysticism"
+req1     = "Prophecy"
 req2     = "Literacy"
 flags    = "Bonus_Tech"
 bonus_message = _("Your people are the first to hear their own thoughts \
@@ -693,6 +695,27 @@ req2     = "None"
 flags    = ""
 graphic     = "a.pottery"
 graphic_alt = "-"
+
+[advance_prophecy]
+name     = _("Prophecy")
+req1     = "Mysticism"
+req2     = "Code of Laws"
+root_req = "The Covenant"
+flags    = ""
+graphic     = "a.prophecy"
+graphic_alt = "a.mysticism"
+helptext = _("\
+After the Flood the gods fall silent for most people, but a few still hear\
+ them, and speak for them: the Law and the Prophets. Once a people knows\
+ Prophecy, prophets may come out of the wilderness near its cities.\
+"), _("\
+A prophet belongs to no one until he is met: a soldier who finds one may\
+ take him into his people's service, or kill him. A prophet reads the\
+ times, and tells a people how its deeds are weighed. He can stir a city\
+ to go over to his master - but his master's own cities may be stirred to\
+ break away too. Killing a prophet is a grave matter, and what follows\
+ cannot be foreseen.\
+")
 
 [advance_radio]
 name     = _("Radio")

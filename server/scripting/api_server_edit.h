@@ -91,6 +91,7 @@ int api_edit_lose_techs(lua_State *L, Player *pplayer, int percent);
 bool api_edit_create_city(lua_State *L, Player *pplayer, Tile *ptile,
                           const char *name, Player *nationality);
 void api_edit_remove_city(lua_State *L, City *pcity);
+bool api_edit_city_defect(lua_State *L, City *pcity, Player *new_owner);
 bool api_edit_transfer_city(lua_State *L, City *pcity, Player *new_owner);
 void api_edit_create_building(lua_State *L, City *pcity, Building_Type *impr);
 void api_edit_remove_building(lua_State *L, City *pcity, Building_Type *impr);

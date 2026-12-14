@@ -4875,3 +4875,20 @@ reqs    =
       "Terrain", "Tundra", "Tile"
       "OutputType", "Shield", "Local"
     }
+
+; Catastrophist: after a prophet is killed (see buildings.ruleset).
+[effect_smouldering_unrest]
+type    = "Make_Content"
+value   = -2
+reqs    =
+    { "type", "name", "range"
+      "Building", "Smouldering Unrest", "City"
+    }
+
+[effect_relief]
+type    = "Make_Content"
+value   = 2
+reqs    =
+    { "type", "name", "range"
+      "Building", "Relief", "City"
+    }
