@@ -754,6 +754,16 @@ type = "Embassy"
 ;
 ; */ <-- avoid gettext warnings
 
+; Catastrophist: a city "blessed" with conception. Set by script: before
+; the Fall only while Saturn burns bright, and then only by chance; after
+; the Fall every city is blessed. Women can only be born in a blessed city.
+[counter_blessing]
+name = _("Blessing")
+rule_name = "Blessing"
+checkpoint = 1
+def = 0
+type = "User"
+
 [playercolors]
 background.r = 86
 background.g = 86

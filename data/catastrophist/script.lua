@@ -2753,3 +2753,189 @@ function prophet_marks_fade(turn, year)
   end
 end
 signal.connect("turn_begin", "prophet_marks_fade")
+
+
+-- Catastrophist: Saturn and the blessing of the Garden.
+--
+-- "I will greatly multiply thy sorrow and thy conception": before the Fall
+-- conception is rare. With no Moon and no seasons, the only rhythm in the
+-- Garden is Saturn's light, which waxes and wanes irregularly. While it burns
+-- bright some cities are blessed and can bear Women (the "Blessing" counter,
+-- which Women require); each blessing lasts until a woman is born of it. The more cities a people
+-- has, the fewer are blessed, the likelier a new settlement is refused, and
+-- the likelier Women are to give up a settlement where beasts prowl. After
+-- the Fall every city is blessed and none of this applies.
+saturn_bright = false
+saturn_next_change = 0      -- the turn Saturn's light changes again
+refused_cities = {}         -- ids of new settlements that were not blessed
+
+local saturn_bright_turns = { 3, 6 }
+local saturn_dim_turns = { 6, 12 }
+local blessing_half = 6         -- cities at which half the cities are blessed
+local blessing_steep = 3        -- how sharply blessings fall with more cities
+local footloose_per_beast = 0.05  -- chance per beast nearby a city loses heart
+local footloose_max = 0.5
+local footloose_reach_sq = 10   -- "nearby": within about three tiles
+
+local function peoples_cities(player)
+  local n = 0
+  for _c in player:cities_iterate() do
+    n = n + 1
+  end
+  return n
+end
+
+-- The chance that a people with this many cities is blessed.
+local function blessing_chance(cities)
+  return 1 / (1 + (cities / blessing_half) ^ blessing_steep)
+end
+
+local function is_people(player)
+  local nation = player.nation:rule_name()
+  return nation ~= "Animal Kingdom" and nation ~= "Barbarian"
+         and nation ~= "Pirate"
+end
+
+local function set_blessed(city, blessed)
+  local blessing = find.counter("Blessing")
+  local now = blessing:get(city)
+  if blessed and now < 1 then
+    blessing:increase(city)
+  elseif not blessed and now > 0 then
+    blessing:zero(city)
+  end
+end
+
+-- A blessing, once given, lasts until a woman is born of it, however long
+-- that takes: conceived while Saturn is bright, born perhaps after it dims.
+-- When Saturn turns bright, cities without one may be given one.
+local function bless_cities()
+  for p in players_iterate() do
+    if is_people(p) then
+      local chance = blessing_chance(peoples_cities(p))
+      for c in p:cities_iterate() do
+        if random(1, 1000) <= 1000 * chance then
+          set_blessed(c, true)
+        end
+      end
+    end
+  end
+end
+
+local function abandon(city, why)
+  local owner = city.owner
+  notify.player(owner, why, city.name)
+  pack_up_city(find.building_type("Pack Up"), city)
+end
+
+function saturn_turn(turn, year)
+  if fall_done then
+    for p in players_iterate() do
+      for c in p:cities_iterate() do
+        set_blessed(c, true)
+      end
+    end
+    return
+  end
+
+  -- New settlements that were not blessed are given up.
+  local refused = refused_cities
+  refused_cities = {}
+  for _i, id in ipairs(refused) do
+    for p in players_iterate() do
+      for c in p:cities_iterate() do
+        if c.id == id then
+          abandon(c, _("No blessing falls on %s: its people leave it and wander on."))
+        end
+      end
+    end
+  end
+
+  -- Saturn's light.
+  if turn >= saturn_next_change then
+    saturn_bright = not saturn_bright
+    local span = saturn_bright and saturn_bright_turns or saturn_dim_turns
+    saturn_next_change = turn + random(span[1], span[2])
+    if saturn_bright then
+      notify.all(_("Saturn burns bright over the Garden. It is a time of blessing."))
+      bless_cities()
+    else
+      notify.all(_("Saturn's light grows dim, and the Garden is quiet."))
+    end
+  end
+
+  -- Women give up settlements where beasts prowl.
+  local beasts = {}
+  for p in players_iterate() do
+    if p.nation:rule_name() == "Animal Kingdom" then
+      for u in p:units_iterate() do
+        table.insert(beasts, u.tile)
+      end
+    end
+  end
+  if #beasts == 0 then
+    return
+  end
+  local leaving = {}
+  for p in players_iterate() do
+    if is_people(p) then
+      local n = peoples_cities(p)
+      for c in p:cities_iterate() do
+        local k = 0
+        for _i, bt in ipairs(beasts) do
+          if bt:sq_distance(c.tile) <= footloose_reach_sq then
+            k = k + 1
+          end
+        end
+        local chance = math.min(footloose_max, footloose_per_beast * k)
+        if k > 0 and random(1, 1000) <= 1000 * chance then
+          table.insert(leaving, { city = c, cities = n })
+        end
+      end
+    end
+  end
+  for _i, l in ipairs(leaving) do
+    local c = l.city
+    if c:exists() then
+      if c.size <= 2 and l.cities > 1 then
+        abandon(c, _("Afraid of the beasts that prowl about it, the people of %s give up and wander off into the forest."))
+      elseif c.size >= 3 then
+        local here = c.tile
+        c:change_size(-2, nil)
+        edit.create_unit(c.owner, here, find.unit_type("Settlers"), 0, nil, -1)
+        notify.player(c.owner, _("Afraid of the beasts, a woman leaves %s for the forest."),
+                      c.name)
+      end
+    end
+  end
+end
+signal.connect("turn_begin", "saturn_turn")
+
+-- A new settlement may not be blessed: the likelier the more cities its
+-- people already has, and likelier still while Saturn is dim. (It is given
+-- up at the start of the next turn.) A new city is blessed with conception
+-- by the same chance as the others.
+function saturn_city_built(city)
+  if not fall_done then
+    local others = peoples_cities(city.owner) - 1
+    local chance = blessing_chance(others)
+    if not saturn_bright then
+      chance = chance / 2
+    end
+    if others > 0 and random(1, 1000) > 1000 * chance then
+      table.insert(refused_cities, city.id)
+    end
+    set_blessed(city, saturn_bright and random(1, 1000) <= 1000 * chance)
+  else
+    set_blessed(city, true)
+  end
+end
+signal.connect("city_built", "saturn_city_built")
+
+-- The blessing is used up when the woman is born.
+function saturn_woman_born(unit, city)
+  if not fall_done and unit.utype:rule_name() == "Settlers" then
+    set_blessed(city, false)
+  end
+end
+signal.connect("unit_built", "saturn_woman_born")
