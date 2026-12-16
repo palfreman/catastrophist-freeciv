@@ -29,6 +29,8 @@ pkgdata_DATA =          	\
 	beasts.spec		\
 	giants.png		\
 	giants.spec		\
+	woman.png		\
+	woman.spec		\
 	man.png			\
 	man.spec		\
 	extra_units.spec	\

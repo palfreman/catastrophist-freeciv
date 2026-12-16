@@ -559,8 +559,8 @@ reqs          =
       "Counter", "Blessing", "City", TRUE, TRUE
     }
 obsolete_by   = "None"
-graphic       = "u.settlers"
-graphic_alt   = "-"
+graphic       = "u.woman"
+graphic_alt   = "u.settlers"
 sound_move    = "m_settlers"
 sound_move_alt = "m_generic"
 sound_fight   = "f_settlers"
