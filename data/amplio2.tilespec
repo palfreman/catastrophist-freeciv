@@ -174,6 +174,7 @@ files =
   "amplio2/veterancy.spec",
   "misc/buildings-large.spec",
   "misc/wonders-large.spec",
+  "misc/saturn.spec",
   "misc/space.spec",
   "misc/techs.spec",
   "misc/astrology.spec",

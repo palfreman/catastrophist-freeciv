@@ -45,6 +45,8 @@ pkgdata_DATA =          \
 	techs.spec	\
 	treaty.png	\
 	treaty.spec	\
-	wonders-large.spec
+	wonders-large.spec	\
+	saturn.spec	\
+	saturn_venus.png
 
 EXTRA_DIST = $(pkgdata_DATA)

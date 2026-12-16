@@ -2857,7 +2857,12 @@ function saturn_turn(turn, year)
     local span = saturn_bright and saturn_bright_turns or saturn_dim_turns
     saturn_next_change = turn + random(span[1], span[2])
     if saturn_bright then
-      notify.all(_("Saturn burns bright over the Garden. It is a time of blessing."))
+      notify.all(_("Saturn's bright glow appears in the form of a woman. This is a time of fertility."))
+      for p in players_iterate() do
+        if p:is_human() then
+          server.popup_image(p, "image.saturn_venus")
+        end
+      end
       bless_cities()
     else
       notify.all(_("Saturn's light grows dim, and the Garden is quiet."))
