@@ -1338,7 +1338,7 @@ A horse, broken in and ridden to war. Horses are fast and eat meat as\
 "), _("\
 Wild horses roam the grasslands and plains, and are sometimes found in\
  the jungle; they attack people like any other beast. A wild horse that is beaten in a fight is sometimes broken\
- in and joins the side that beat it. Once Horseback Riding is known,\
+ in and joins the side that beat it, if that people knows Horseback Riding. Once Horseback Riding is known,\
  horses can also be raised in cities.\
 ")
 

@@ -1588,7 +1588,13 @@ function giants_unit_lost(unit, owner, reason, killer)
     species_hunted(name)
   end
 
-  if recruits[name] ~= nil and is_animal_player(owner) and killer_is_civ
+  -- A wild horse can only be broken in by a people that knows how to ride.
+  local can_take = recruits[name] ~= nil
+  if can_take and name == "Horsemen" then
+    can_take = killer_is_civ
+               and killer:knows_tech(find.tech_type("Horseback Riding"))
+  end
+  if can_take and is_animal_player(owner) and killer_is_civ
      and random(1, 100) <= recruit_chance then
     -- The giant is still standing on its tile while it dies, and a unit
     -- cannot be placed beside an enemy; so the recruiting is queued and
