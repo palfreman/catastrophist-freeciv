@@ -2874,6 +2874,13 @@ function saturn_turn(turn, year)
       bless_cities()
     else
       notify.all(_("Saturn's light grows dim, and the Garden is quiet."))
+      -- Close the picture of Saturn as a woman (understood by the GTK
+      -- client: a tag starting with '-' closes that image's window).
+      for p in players_iterate() do
+        if p:is_human() then
+          server.popup_image(p, "-image.saturn_venus")
+        end
+      end
     end
   end
 

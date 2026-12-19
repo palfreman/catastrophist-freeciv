@@ -1630,13 +1630,50 @@ void request_action_confirmation(const char *expl,
   gtk_window_present(GTK_WINDOW(dialog));
 }
 
+/* Image windows that are open, by the tag of the image they show, so that
+ * the server can close them again. */
+#define MAX_IMAGE_POPUPS 16
+static struct {
+  char tag[MAX_LEN_NAME];
+  GtkWidget *win;
+} image_popups[MAX_IMAGE_POPUPS];
+
 /**********************************************************************//**
-  Popup image window
+  An image window has been closed (by the user or the server): forget it.
+**************************************************************************/
+static void image_popup_destroyed(GtkWidget *w, gpointer data)
+{
+  int i;
+
+  for (i = 0; i < MAX_IMAGE_POPUPS; i++) {
+    if (image_popups[i].win == w) {
+      image_popups[i].win = NULL;
+      image_popups[i].tag[0] = '\0';
+    }
+  }
+}
+
+/**********************************************************************//**
+  Popup image window. A tag starting with '-' closes the windows showing
+  the image with the rest of the tag instead.
 **************************************************************************/
 void popup_image(const char *tag)
 {
-  struct sprite *spr = load_popup_sprite(tag);
+  struct sprite *spr;
+  int i;
 
+  if (tag[0] == '-') {
+    for (i = 0; i < MAX_IMAGE_POPUPS; i++) {
+      if (image_popups[i].win != NULL
+          && strcmp(image_popups[i].tag, tag + 1) == 0) {
+        /* The destroy handler clears the entry. */
+        gtk_widget_destroy(image_popups[i].win);
+      }
+    }
+    return;
+  }
+
+  spr = load_popup_sprite(tag);
   if (spr != NULL) {
     GdkPixbuf *pix = sprite_get_pixbuf(spr);
     GtkWidget *win = gtk_window_new(GTK_WINDOW_TOPLEVEL);
@@ -1645,6 +1682,16 @@ void popup_image(const char *tag)
     gtk_container_add(GTK_CONTAINER(win), img);
     gtk_widget_show(img);
     gtk_widget_show(win);
+
+    for (i = 0; i < MAX_IMAGE_POPUPS; i++) {
+      if (image_popups[i].win == NULL) {
+        image_popups[i].win = win;
+        sz_strlcpy(image_popups[i].tag, tag);
+        g_signal_connect(win, "destroy",
+                         G_CALLBACK(image_popup_destroyed), NULL);
+        break;
+      }
+    }
 
     unload_popup_sprite(tag);
   } else {
