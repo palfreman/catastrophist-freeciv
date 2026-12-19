@@ -2169,6 +2169,15 @@ static void explain_why_no_action_enabled(struct unit *punit,
                   city_name_get(target_city));
     break;
   case ANEK_CITY_POP_LIMIT:
+    if (city_growth_blocked_entirely(target_city)) {
+      notify_player(pplayer, unit_tile(punit), E_BAD_COMMAND, ftc_server,
+                    /* TRANS: London ... Settlers */
+                    _("%s cannot grow while there is no man in it, so "
+                      "%s cannot do anything to it."),
+                    city_name_get(target_city),
+                    unit_name_translation(punit));
+      break;
+    }
     notify_player(pplayer, unit_tile(punit), E_BAD_COMMAND, ftc_server,
                   /* TRANS: London ... Settlers */
                   _("%s needs an improvement to grow, so "
@@ -2874,6 +2883,17 @@ void illegal_action_msg(struct player *pplayer,
                   city_name_get(target_city));
     break;
   case ANEK_CITY_POP_LIMIT:
+    if (city_growth_blocked_entirely(target_city)) {
+      notify_player(pplayer, unit_tile(actor),
+                    event, ftc_server,
+                    /* TRANS: London ... Settlers ... Join City */
+                    _("%s cannot grow while there is no man in it, so "
+                      "%s cannot do %s."),
+                    city_name_get(target_city),
+                    unit_name_translation(actor),
+                    action_id_name_translation(stopped_action));
+      break;
+    }
     notify_player(pplayer, unit_tile(actor),
                   event, ftc_server,
                   /* TRANS: London ... Settlers ... Join City */

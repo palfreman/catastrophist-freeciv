@@ -2074,6 +2074,17 @@ int city_turns_to_grow(const struct city *pcity)
 }
 
 /**********************************************************************//**
+  Return TRUE iff the city can't grow at all because its size limit has
+  been pushed below 1 (in the Catastrophist ruleset this happens when no
+  male unit is in the city).
+**************************************************************************/
+bool city_growth_blocked_entirely(const struct city *pcity)
+{
+  return get_city_bonus(pcity, EFT_SIZE_UNLIMIT) <= 0
+    && get_city_bonus(pcity, EFT_SIZE_ADJ) < 1;
+}
+
+/**********************************************************************//**
   Return TRUE iff the city can grow to the given size.
 **************************************************************************/
 bool city_can_grow_to(const struct city *pcity, int pop_size)

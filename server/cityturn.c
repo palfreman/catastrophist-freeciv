@@ -937,6 +937,11 @@ static bool city_increase_size(struct city *pcity, bool natural_growth,
                     city_link(pcity),
                     improvement_name_translation(pimprove),
                     city_size_get(pcity));
+    } else if (city_growth_blocked_entirely(pcity)) {
+      notify_player(powner, city_tile(pcity), E_CITY_AQUEDUCT, ftc_server,
+                    _("%s cannot grow: there is no man in the city. A city "
+                      "needs a male unit in it to grow."),
+                    city_link(pcity));
     } else {
       notify_player(powner, city_tile(pcity), E_CITY_AQUEDUCT, ftc_server,
                     _("%s needs an improvement to grow beyond size %d."),
