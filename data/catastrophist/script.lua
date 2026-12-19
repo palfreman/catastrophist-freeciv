@@ -585,9 +585,9 @@ function species_hunted(name)
     return
   end
   if old > 0 and new <= 0 then
-    notify.all(_("No one has seen %s for a long time. They are gone."), plural)
+    notify.event(nil, nil, E.GLOBAL_ECO, _("No one has seen %s for a long time. They are gone."), plural)
   elseif old > vigour_viable and new <= vigour_viable then
-    notify.all(_("Hunters say %s are now rarely seen."), plural)
+    notify.event(nil, nil, E.GLOBAL_ECO, _("Hunters say %s are now rarely seen."), plural)
   end
 end
 
@@ -1457,7 +1457,7 @@ function predators_hunt_cities(turn, year)
       if best <= 2 then
         -- Next to the city: maul it.
         local owner = target.owner
-        notify.player(owner, _("A wild beast mauls the people of %s!"),
+        notify.event(owner, target.tile, E.DISASTER, _("A wild beast mauls the people of %s!"),
                       target.name)
         target:change_size(-1, nil)
       else
@@ -1565,7 +1565,7 @@ function giants_join(turn, year)
         end
       end
       if joined ~= nil then
-        notify.player(owner, _(how.msg))
+        notify.event(owner, nil, E.UNIT_BUILT, _(how.msg))
         if flood_state == "waiting" and is_giant(job.type) then
           grief = grief + weight_giant_recruited
         end
@@ -1714,7 +1714,7 @@ function pack_up_city(building, city)
   packing_up = true
   edit.remove_city(city)
   packing_up = false
-  notify.player(owner, _("The people of %s pack up and leave: %d Women set out, and the buildings are sold for %d gold."),
+  notify.event(owner, tile, E.DISASTER, _("The people of %s pack up and leave: %d Women set out, and the buildings are sold for %d gold."),
                 name, women, gold)
 end
 
@@ -1979,11 +1979,11 @@ function snake_discovered(unit, src_tile, dst_tile)
   local chance = unit.utype:rule_name() == "Settlers" and snake_strike_woman
                  or snake_strike
   if random(1, 1000) <= 1000 * chance then
-    notify.player(owner, _("A snake strikes from hiding and kills your %s."),
+    notify.event(owner, dst_tile, E.UNIT_LOST_MISC, _("A snake strikes from hiding and kills your %s."),
                   victim)
     edit.unit_kill(unit, "killed", animals)
   else
-    notify.player(owner, _("Your %s comes upon a snake, and kills it before it can strike."),
+    notify.event(owner, dst_tile, E.UNIT_WIN_ATT, _("Your %s comes upon a snake, and kills it before it can strike."),
                   victim)
     edit.unit_kill(snake, "killed", owner)
   end
@@ -2832,7 +2832,7 @@ end
 
 local function abandon(city, why)
   local owner = city.owner
-  notify.player(owner, why, city.name)
+  notify.event(owner, city.tile, E.DISASTER, why, city.name)
   pack_up_city(find.building_type("Pack Up"), city)
 end
 
@@ -2873,22 +2873,10 @@ function saturn_turn(turn, year)
     local span = saturn_bright and saturn_bright_turns or saturn_dim_turns
     saturn_next_change = turn + random(span[1], span[2])
     if saturn_bright then
-      notify.all(_("Saturn's bright glow appears in the form of a woman. This is a time of fertility."))
-      for p in players_iterate() do
-        if p:is_human() then
-          server.popup_image(p, "image.saturn_venus")
-        end
-      end
+      notify.event(nil, nil, E.GLOBAL_ECO, _("Saturn's bright glow appears in the form of a woman. This is a time of fertility."))
       bless_cities()
     else
-      notify.all(_("Saturn's light grows dim, and the Garden is quiet."))
-      -- Close the picture of Saturn as a woman (understood by the GTK
-      -- client: a tag starting with '-' closes that image's window).
-      for p in players_iterate() do
-        if p:is_human() then
-          server.popup_image(p, "-image.saturn_venus")
-        end
-      end
+      notify.event(nil, nil, E.GLOBAL_ECO, _("Saturn's light grows dim, and the Garden is quiet."))
     end
   end
 
@@ -2931,7 +2919,7 @@ function saturn_turn(turn, year)
         local here = c.tile
         c:change_size(-2, nil)
         edit.create_unit(c.owner, here, find.unit_type("Settlers"), 0, nil, -1)
-        notify.player(c.owner, _("Afraid of the beasts, a woman leaves %s for the forest."),
+        notify.event(c.owner, here, E.DISASTER, _("Afraid of the beasts, a woman leaves %s for the forest."),
                       c.name)
       end
     end
