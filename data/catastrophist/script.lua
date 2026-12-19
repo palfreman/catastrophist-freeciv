@@ -2852,7 +2852,15 @@ function saturn_turn(turn, year)
   end
 
   -- Saturn's light.
-  if turn >= saturn_next_change then
+  if saturn_next_change == 0 then
+    -- The world begins under a bright Saturn, so the first woman can found
+    -- her city; but this is not announced, so the first sight of Saturn as a
+    -- woman comes as a surprise after a dim spell.
+    saturn_bright = true
+    saturn_next_change = turn + random(saturn_bright_turns[1],
+                                       saturn_bright_turns[2])
+    bless_cities()
+  elseif turn >= saturn_next_change then
     saturn_bright = not saturn_bright
     local span = saturn_bright and saturn_bright_turns or saturn_dim_turns
     saturn_next_change = turn + random(span[1], span[2])
