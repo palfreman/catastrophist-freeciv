@@ -1588,8 +1588,10 @@ function giants_unit_lost(unit, owner, reason, killer)
     species_hunted(name)
   end
 
+  -- Before the Fall no beast takes service with people: in the Garden men
+  -- are still animals among animals, with no notion of joining or leaving.
   -- A wild horse can only be broken in by a people that knows how to ride.
-  local can_take = recruits[name] ~= nil
+  local can_take = recruits[name] ~= nil and fall_done
   if can_take and name == "Horsemen" then
     can_take = killer_is_civ
                and killer:knows_tech(find.tech_type("Horseback Riding"))
