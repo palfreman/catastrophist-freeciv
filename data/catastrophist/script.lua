@@ -2955,3 +2955,122 @@ function saturn_woman_born(unit, city)
   end
 end
 signal.connect("unit_built", "saturn_woman_born")
+
+
+-- Catastrophist: counsel. Instead of the historian's reports, now and then
+-- each people hears a word of counsel about its situation, in its own tab:
+-- before its people learn Subjective Consciousness it is the Voice of God
+-- that speaks; afterwards only the Soothsayers.
+counsel_next = {}       -- by player name: the turn the next counsel comes
+counsel_last = {}       -- by player name: the last thing said
+local counsel_every = { 8, 16 }
+
+local function knows(player, tech)
+  return player:knows_tech(find.tech_type(tech))
+end
+
+local function owns_ark(player)
+  for u in player:units_iterate() do
+    if u.utype:rule_name() == "Ark" then
+      return true
+    end
+  end
+  for tile in whole_map_iterate() do
+    if tile:has_extra("Ark") and tile:extra_owner("Ark") == player then
+      return true
+    end
+  end
+  return false
+end
+
+-- Everything that might be said to this people now.
+local function counsel_for(p)
+  local said = {}
+  local function say(text) table.insert(said, text) end
+  local cities, manless, near_beasts = 0, 0, 0
+  local beast_tiles = {}
+  for q in players_iterate() do
+    if q.nation:rule_name() == "Animal Kingdom" then
+      for u in q:units_iterate() do table.insert(beast_tiles, u.tile) end
+    end
+  end
+  for c in p:cities_iterate() do
+    cities = cities + 1
+    local man = false
+    for u in c.tile:units_iterate() do
+      if u.utype:has_flag("Male") then man = true end
+    end
+    if not man then manless = manless + 1 end
+    for _i, bt in ipairs(beast_tiles) do
+      if bt:sq_distance(c.tile) <= 10 then near_beasts = near_beasts + 1; break end
+    end
+  end
+
+  if not fall_done then
+    if manless > 0 then
+      say(_("A house without a man is barren. Let no dwelling stand without a man to watch over it, or no child will be born there."))
+    end
+    if not saturn_bright then
+      say(_("The bright one sleeps. Do not grieve: she will wake, and the wombs of your women will open again."))
+    end
+    if cities >= 8 then
+      say(_("The Garden was given to you to tend, not to fill. The grasping are not blessed, and their new dwellings are forsaken."))
+    end
+    if near_beasts >= 2 then
+      say(_("The beasts walk close to your dwellings. Where they prowl the women will not stay; set men to guard them."))
+    end
+    say(_("In the midst of the Garden hangs a fruit. Whoever tastes it shall know good and evil, and the Garden shall be lost to all."))
+    say(_("Men are few and costly in the Garden. Do not throw them away upon the beasts."))
+  else
+    if not knows(p, "Woodworking") then
+      say(_("Learn to work the wood. A day is coming when only what is made of wood will float."))
+    end
+    if flood_state == "waiting" and knows(p, "Woodworking") and not owns_ark(p) then
+      say(_("Build a great vessel upon dry land, though men mock you. Let slaves labour upon it, and a man stand over them, or the work will not go on."))
+    end
+    if flood_state == "waiting" and (omen_stage or 0) >= 2 then
+      say(_("The grief of the earth is very great. The fountains of the deep will not be held back for ever."))
+    end
+    if flood_state == "waiting" and not first_blood then
+      say(_("Your hands are yet clean of your brother's blood. Keep them so while you may: blood cries out from the ground."))
+    end
+    if flood_state == "waiting" and knows(p, "Bronze Working") then
+      say(_("What is cast in bronze will be remembered only if bronze is carried through the waters."))
+    end
+    if flood_state == "done" then
+      say(_("The bow is set in the cloud. The world is new-washed: the seas lie open, and paths of learning that were shut before the waters are open now."))
+    end
+    say(_("Tread carefully in the long grass. The serpent strikes at the heel of the unwary."))
+    say(_("A beaten beast may bow its head to you. Do not slay every one that falls."))
+  end
+  return said
+end
+
+function counsel_turn(turn, year)
+  for p in players_iterate() do
+    if p:is_human() and p.is_alive then
+      local due = counsel_next[p.name]
+      if due == nil then
+        counsel_next[p.name] = turn + random(counsel_every[1], counsel_every[2])
+      elseif turn >= due then
+        counsel_next[p.name] = turn + random(counsel_every[1], counsel_every[2])
+        local said = counsel_for(p)
+        local choices = {}
+        for _i, s in ipairs(said) do
+          if s ~= counsel_last[p.name] then table.insert(choices, s) end
+        end
+        if #choices == 0 then choices = said end
+        local text = choices[random(1, #choices)]
+        counsel_last[p.name] = text
+        if knows(p, "Philosophy") then
+          notify.page(p, _("The Soothsayers"), _("The Soothsayers say:"), text)
+        else
+          local heard = fall_done and _("A voice is heard in the wilderness:")
+                        or _("A voice is heard in the Garden:")
+          notify.page(p, _("The Voice of God"), heard, text)
+        end
+      end
+    end
+  end
+end
+signal.connect("turn_begin", "counsel_turn")
