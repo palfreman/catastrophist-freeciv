@@ -727,7 +727,7 @@ local wild_min = { ["Sabre-tooth Tiger"] = 2, ["Dinosaur"] = 2,
                    ["Giant"] = 2, ["Griffin"] = 2, ["Horsemen"] = 2 }
 
 -- How far each beast goes in a turn (its move rate, as in units.ruleset).
-local wild_moves = { ["Sabre-tooth Tiger"] = 2, ["Dinosaur"] = 1, ["Giant"] = 1,
+local wild_moves = { ["Sabre-tooth Tiger"] = 2, ["Dinosaur"] = 3, ["Giant"] = 1,
                      ["Griffin"] = 3, ["Horsemen"] = 2 }
 local move_frags = 6            -- move_fragments in terrain.ruleset
 local terrain_cost = { Jungle = 2, Swamp = 2, Forest = 2, Hills = 2,
