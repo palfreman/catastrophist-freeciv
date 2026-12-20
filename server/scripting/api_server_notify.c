@@ -24,6 +24,7 @@
 
 /* server */
 #include "notify.h"
+#include "report.h"
 
 #include "api_server_notify.h"
 
@@ -48,6 +49,21 @@ void api_notify_event_msg(lua_State *L, Player *pplayer, Tile *ptile,
   LUASCRIPT_CHECK_STATE(L);
 
   notify_player(pplayer, ptile, event, ftc_any, "%s", message);
+}
+
+/**********************************************************************//**
+  Show a report page, in its own tab, to a player.
+**************************************************************************/
+void api_notify_page(lua_State *L, Player *pplayer, const char *caption,
+                     const char *headline, const char *lines)
+{
+  LUASCRIPT_CHECK_STATE(L);
+  LUASCRIPT_CHECK_ARG_NIL(L, pplayer, 2, Player);
+  LUASCRIPT_CHECK_ARG_NIL(L, caption, 3, string);
+  LUASCRIPT_CHECK_ARG_NIL(L, headline, 4, string);
+  LUASCRIPT_CHECK_ARG_NIL(L, lines, 5, string);
+
+  page_player(pplayer, caption, headline, lines);
 }
 
 /**********************************************************************//**

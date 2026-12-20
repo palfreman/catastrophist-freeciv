@@ -375,11 +375,18 @@ static void historian_generic(struct history_report *report,
               _(historian_name[fc_rand(ARRAY_SIZE(historian_name))]));
 }
 
+/* The Catastrophist mod keeps its world mysterious: no historian reports. */
+static const bool historian_reports = FALSE;
+
 /**********************************************************************//**
   Send history report of this turn.
 **************************************************************************/
 void send_current_history_report(struct conn_list *dest)
 {
+  if (!historian_reports) {
+    return;
+  }
+
   /* History report is actually constructed at the end of previous turn. */
   if (latest_history_report.turn >= game.info.turn - 1) {
     page_conn_etype(dest, _("Historian Publishes!"),
@@ -1701,6 +1708,10 @@ log_civ_score_disable:
 **************************************************************************/
 void make_history_report(void)
 {
+  if (!historian_reports) {
+    return;
+  }
+
   if (player_count() == 1) {
     return;
   }
@@ -1875,4 +1886,14 @@ int get_tag_score(const char *tag, const struct player *pplayer)
   }
 
   return -1;
+}
+
+/**********************************************************************//**
+  Show a report page (with its own tab in the client) to one player's
+  connections. For scripts.
+**************************************************************************/
+void page_player(struct player *pplayer, const char *caption,
+                 const char *headline, const char *lines)
+{
+  page_conn_etype(pplayer->connections, caption, headline, lines, E_REPORT);
 }

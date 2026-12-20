@@ -21,6 +21,8 @@ struct lua_State;
 
 void api_notify_embassies_msg(lua_State *L, Player *pplayer, Tile *ptile,
                               int event, const char *message);
+void api_notify_page(lua_State *L, Player *pplayer, const char *caption,
+                     const char *headline, const char *lines);
 void api_notify_event_msg(lua_State *L, Player *pplayer, Tile *ptile,
                           int event, const char *message);
 void api_notify_research_msg(lua_State *L, Player *pplayer, bool include_plr,

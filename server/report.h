@@ -33,6 +33,8 @@ void log_civ_score_init(void);
 void log_civ_score_free(void);
 void log_civ_score_now(void);
 
+void page_player(struct player *pplayer, const char *caption,
+                 const char *headline, const char *lines);
 void make_history_report(void);
 void send_current_history_report(struct conn_list *dest);
 void report_wonders_of_the_world(struct conn_list *dest);
