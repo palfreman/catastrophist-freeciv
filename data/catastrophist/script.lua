@@ -3011,7 +3011,7 @@ local function counsel_for(p)
       say(_("A house without a man is barren. Let no dwelling stand without a man to watch over it, or no child will be born there."))
     end
     if not saturn_bright then
-      say(_("The bright one sleeps. Do not grieve: she will wake, and the wombs of your women will open again."))
+      say(_("The Bright One sleeps. Do not grieve. She will wake, and the wombs of your women will bear fruit again."))
     end
     if cities >= 8 then
       say(_("The Garden was given to you to tend, not to fill. The grasping are not blessed, and their new dwellings are forsaken."))
