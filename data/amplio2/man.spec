@@ -6,7 +6,7 @@ options = "+Freeciv-spec-3.4-Devel-2026.Oct.03"
 [info]
 
 ; The Man of the Catastrophist ruleset: the Warriors picture made over as
-; the hero of the Garden - fair, blond and bare-chested, with a girdle of
+; the hero of the Garden - fair, blond and bare-chested, with a skirt of
 ; leaves. Made by script (make_man_sprite.py in the project tools) from the
 ; amplio2 Warriors, so the credit goes to its artists.
 
