@@ -317,6 +317,15 @@ void building_advisor_choose(struct city *pcity, struct adv_choice *choice)
 void advisor_choose_build(struct player *pplayer, struct city *pcity)
 {
   struct adv_choice choice;
+  const struct civ_map *nmap = &(wld.map);
+  /* For a human player, when the city has nothing it really wants, a unit
+   * it can build is a safer choice than the first building that comes to
+   * hand, which might be a Great Wonder the player never asked for or some
+   * odd ruleset building. (Catastrophist: in the Garden that would be the
+   * Fruit of the Tree of Knowledge, which brings about the Fall, or Pack Up,
+   * which abandons the city; a city that has just borne a woman, and so is
+   * no longer blessed, should raise a man.) */
+  bool human = is_human(pplayer);
 
   building_advisor_choose(pcity, &choice);
 
@@ -330,10 +339,27 @@ void advisor_choose_build(struct player *pplayer, struct city *pcity)
     return;
   }
 
-  /* Build the first thing we can think of (except moving small wonder). */
+  if (human) {
+    unit_type_iterate(punittype) {
+      if (!utype_has_flag(punittype, UTYF_UNIQUE)
+          && can_city_build_unit_now(nmap, pcity, punittype, RPT_CERTAIN)) {
+        struct universal target = {
+          .kind = VUT_UTYPE,
+          .value = {.utype = punittype}
+        };
+
+        change_build_target(pplayer, pcity, &target, E_IMP_AUTO);
+        return;
+      }
+    } unit_type_iterate_end;
+  }
+
+  /* Build the first thing we can think of (except moving small wonder, and
+   * for a human player any Great Wonder). */
   improvement_iterate(pimprove) {
     if (can_city_build_improvement_now(pcity, pimprove, RPT_CERTAIN)
-        && pimprove->genus != IG_SMALL_WONDER) {
+        && pimprove->genus != IG_SMALL_WONDER
+        && !(human && is_great_wonder(pimprove))) {
       struct universal target = {
         .kind = VUT_IMPROVEMENT,
         .value = {.building = pimprove}
