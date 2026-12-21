@@ -134,6 +134,24 @@ The covenant made with Noah and his sons after the Flood, sealed by the\
  then.\
 ")
 
+[advance_saturns_favour]
+name     = _("Saturn's Favour")
+rule_name = "Saturns Favour"
+req1     = "None"
+req2     = "None"
+root_req = "Saturns Favour"
+flags    = ""
+graphic     = "a.astronomy"
+graphic_alt = "a.ceremonial_burial"
+helptext = _("\
+In the Garden a new settlement can be founded only while Saturn favours\
+ it. It cannot be researched: Saturn gives and withdraws it from turn to\
+ turn - often while a people has few cities and Saturn shines bright,\
+ seldom when it has many or Saturn is dim - and each new settlement uses\
+ it up for the rest of that turn. It is gone for ever at the Fall, when\
+ settlements no longer need it.\
+")
+
 [advance_woodworking]
 name     = _("Woodworking")
 req1     = "None"

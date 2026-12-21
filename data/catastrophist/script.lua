@@ -1878,6 +1878,7 @@ function newcomer_joined(username)
   end
   edit.create_unit(people, site, find.unit_type("Settlers"), 0, nil, -1)
   edit.create_unit(people, site, find.unit_type("Man"), 0, nil, -1)
+  saturn_favour_newcomer(people)
   notify.all(_("A man and a woman are seen walking in the Garden: the %s have come."),
              people.nation:plural_translation())
 end
@@ -2770,8 +2771,8 @@ signal.connect("turn_begin", "prophet_marks_fade")
 -- Garden is Saturn's light, which waxes and wanes irregularly. While it burns
 -- bright some cities are blessed and can bear Women (the "Blessing" counter,
 -- which Women require); each blessing lasts until a woman is born of it. The more cities a people
--- has, the fewer are blessed, the likelier a new settlement is refused, and
--- the likelier Women are to give up a settlement where beasts prowl. After
+-- has, the fewer are blessed, the seldomer Saturn favours a new settlement,
+-- and the likelier Women are to give up a settlement where beasts prowl. After
 -- the Fall every city is blessed and none of this applies.
 saturn_bright = false
 saturn_next_change = 0      -- the turn Saturn's light changes again
@@ -2836,12 +2837,54 @@ local function abandon(city, why)
   pack_up_city(find.building_type("Pack Up"), city)
 end
 
+-- Saturn's Favour: in the Garden a new settlement can be founded only while
+-- its people has this tech (see the Found City enablers in actions.ruleset).
+-- Each turn Saturn gives or withdraws it, by the same odds a settlement used
+-- to be blessed by; founding a city uses it up for the rest of the turn.
+local function favour_tech()
+  return find.tech_type("Saturns Favour")
+end
+
+local function set_favour(player, on)
+  local tech = favour_tech()
+  local has = player:knows_tech(tech)
+  if on and not has then
+    edit.give_tech(player, tech, 0, false, "saturn")
+    notify.event(player, nil, E.GLOBAL_ECO,
+                 _("Saturn favours a new settlement: a woman may found a city."))
+  elseif not on and has then
+    edit.lose_tech(player, tech)
+  end
+end
+
+-- A newcomer to the Garden is given the favour at once, for a first city.
+function saturn_favour_newcomer(player)
+  set_favour(player, true)
+end
+
+local function roll_favour()
+  for p in players_iterate() do
+    if is_people(p) and p.is_alive then
+      local n = peoples_cities(p)
+      local chance = 1
+      if n > 0 then
+        chance = blessing_chance(n)
+        if not saturn_bright then
+          chance = chance / 2
+        end
+      end
+      set_favour(p, random(1, 1000) <= 1000 * chance)
+    end
+  end
+end
+
 function saturn_turn(turn, year)
   if fall_done then
     for p in players_iterate() do
       for c in p:cities_iterate() do
         set_blessed(c, true)
       end
+      set_favour(p, false)
     end
     return
   end
@@ -2879,6 +2922,8 @@ function saturn_turn(turn, year)
       notify.event(nil, nil, E.GLOBAL_ECO, _("Saturn's light grows dim, and the Garden is quiet."))
     end
   end
+
+  roll_favour()
 
   -- Women give up settlements where beasts prowl.
   local beasts = {}
@@ -2927,10 +2972,10 @@ function saturn_turn(turn, year)
 end
 signal.connect("turn_begin", "saturn_turn")
 
--- A new settlement may not be blessed: the likelier the more cities its
--- people already has, and likelier still while Saturn is dim. (It is given
--- up at the start of the next turn.) A new city is blessed with conception
--- by the same chance as the others.
+-- A new settlement uses up Saturn's Favour for the rest of the turn, and
+-- is blessed with conception by the same chance as the other cities.
+-- (Settlements are no longer refused once founded: refused_cities is only
+-- kept so that games saved before Saturn's Favour still load.)
 function saturn_city_built(city)
   if not fall_done then
     local others = peoples_cities(city.owner) - 1
@@ -2938,10 +2983,8 @@ function saturn_city_built(city)
     if not saturn_bright then
       chance = chance / 2
     end
-    if others > 0 and random(1, 1000) > 1000 * chance then
-      table.insert(refused_cities, city.id)
-    end
     set_blessed(city, saturn_bright and random(1, 1000) <= 1000 * chance)
+    set_favour(city.owner, false)
   else
     set_blessed(city, true)
   end
@@ -3014,7 +3057,7 @@ local function counsel_for(p)
       say(_("The Bright One sleeps. Do not grieve. She will wake, and the wombs of your women will bear fruit again."))
     end
     if cities >= 8 then
-      say(_("The Garden was given to you to tend, not to fill. The grasping are not blessed, and their new dwellings are forsaken."))
+      say(_("The Garden was given to you to tend, not to fill. The grasping are not blessed, and Saturn seldom favours their new dwellings."))
     end
     if near_beasts >= 2 then
       say(_("The beasts walk close to your dwellings. Where they prowl the women will not stay; set men to guard them."))

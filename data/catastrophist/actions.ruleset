@@ -760,6 +760,26 @@ actor_reqs    =
       "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
       "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
       "NationGroup", "Heavenly", "Player", FALSE, FALSE, TRUE
+      "Gov", "Adamic", "Player", FALSE, FALSE, TRUE
+    }
+target_reqs   =
+    { "type",   "name", "range", "present"
+      "CityTile", "Claimed", "Tile", FALSE
+      "TerrainFlag","NoCities","Tile",FALSE
+    }
+
+; In the Garden a new settlement also needs Saturn's Favour (see script.lua)
+[enabler_build_city_pioneer_garden]
+action        = "Found City"
+actor_reqs    =
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Cities", "Local", TRUE, FALSE, FALSE
+      "UnitState", "OnLivableTile", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
+      "NationGroup", "Heavenly", "Player", FALSE, FALSE, TRUE
+      "Gov", "Adamic", "Player", TRUE, FALSE, TRUE
+      "Tech", "Saturns Favour", "Player", TRUE, FALSE, FALSE
     }
 target_reqs   =
     { "type",   "name", "range", "present"
@@ -777,6 +797,27 @@ actor_reqs    =
       "DiplRel", "Foreign", "Local", FALSE, FALSE, FALSE
       "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
       "NationGroup", "Heavenly", "Player", FALSE, FALSE, TRUE
+      "Gov", "Adamic", "Player", FALSE, FALSE, TRUE
+    }
+target_reqs   =
+    { "type",        "name",     "range", "present"
+      "CityTile",    "Claimed",  "Tile",  TRUE
+      "TerrainFlag", "NoCities", "Tile",  FALSE
+    }
+
+; In the Garden a new settlement also needs Saturn's Favour (see script.lua)
+[enabler_build_city_domestic_garden]
+action        = "Found City"
+actor_reqs    =
+    { "type", "name", "range", "present", "survives", "quiet"
+      "UnitTypeFlag", "Cities", "Local", TRUE, FALSE, FALSE
+      "UnitState", "OnLivableTile", "Local", TRUE, FALSE, FALSE
+      "MinMoveFrags", "1", "Local", TRUE, FALSE, FALSE
+      "DiplRel", "Foreign", "Local", FALSE, FALSE, FALSE
+      "UnitTypeFlag", "Beast", "Local", FALSE, FALSE, TRUE
+      "NationGroup", "Heavenly", "Player", FALSE, FALSE, TRUE
+      "Gov", "Adamic", "Player", TRUE, FALSE, TRUE
+      "Tech", "Saturns Favour", "Player", TRUE, FALSE, FALSE
     }
 target_reqs   =
     { "type",        "name",     "range", "present"
