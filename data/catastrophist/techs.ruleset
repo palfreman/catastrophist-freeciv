@@ -21,6 +21,12 @@ format_version = 50
 ;flags =
 ;  { "name", "helptxt"
 ;  }
+; Catastrophist: "NoUpkeep" techs (given and taken away by the script, never
+; researched) cost no tech upkeep.
+flags =
+  { "name", "helptxt"
+    "NoUpkeep", ""
+  }
 
 ; /* <-- avoid gettext warnings
 ;
@@ -140,12 +146,18 @@ rule_name = "Saturns Favour"
 req1     = "None"
 req2     = "None"
 root_req = "Saturns Favour"
-flags    = ""
-graphic     = "a.astronomy"
-graphic_alt = "a.ceremonial_burial"
+flags    = "NoUpkeep"
+graphic     = "a.saturns_favour"
+graphic_alt = "a.astronomy"
 helptext = _("\
-In the Garden a new settlement can be founded only while Saturn favours\
- it. It cannot be researched: Saturn gives and withdraws it from turn to\
+In the Garden there is no Moon and there are no seasons, and Saturn\
+ stands always in the same place in the sky. Its light waxes and wanes,\
+ and when it burns bright it appears through the mist in the image of a\
+ woman - great with child, as the Venus figurines of the Stone Age\
+ remember her. Then it is a time of fertility.\
+"), _("\
+A new settlement can be founded only while Saturn favours it. Saturn's\
+ Favour cannot be researched: Saturn gives and withdraws it from turn to\
  turn - often while a people has few cities and Saturn shines bright,\
  seldom when it has many or Saturn is dim - and each new settlement uses\
  it up for the rest of that turn. It is gone for ever at the Fall, when\

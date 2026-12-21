@@ -217,6 +217,7 @@ const char *tech_flag_helptxt(enum tech_flag_id id);
 
 /* General advance/technology flag accessor routines */
 bool advance_has_flag(Tech_type_id tech, enum tech_flag_id flag);
+bool advance_has_upkeep(Tech_type_id tech);
 
 /* Ancillary routines */
 Tech_type_id advance_required(const Tech_type_id tech,

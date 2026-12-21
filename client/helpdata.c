@@ -3571,7 +3571,8 @@ void helptext_advance(char *buf, size_t bufsz, struct player *pplayer,
     }
   }
 
-  if (game.info.tech_upkeep_style != TECH_UPKEEP_NONE) {
+  if (game.info.tech_upkeep_style != TECH_UPKEEP_NONE
+      && advance_has_upkeep(i)) {
     CATLSTR(buf, bufsz,
             _("%s To preserve this technology for our nation some bulbs "
               "are needed each turn.\n"), BULLET);

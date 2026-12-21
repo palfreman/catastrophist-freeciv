@@ -225,6 +225,18 @@ bool advance_has_flag(Tech_type_id tech, enum tech_flag_id flag)
 }
 
 /**********************************************************************//**
+  Whether keeping the tech costs upkeep. A ruleset can define a user tech
+  flag "NoUpkeep" for techs that are given and taken away by events rather
+  than researched (Catastrophist: Saturn's Favour); they cost no upkeep.
+**************************************************************************/
+bool advance_has_upkeep(Tech_type_id tech)
+{
+  enum tech_flag_id flag = tech_flag_id_by_name("NoUpkeep", fc_strcasecmp);
+
+  return !tech_flag_id_is_valid(flag) || !advance_has_flag(tech, flag);
+}
+
+/**********************************************************************//**
   Function to precalculate needed data for technologies.
 **************************************************************************/
 void techs_precalc_data(void)

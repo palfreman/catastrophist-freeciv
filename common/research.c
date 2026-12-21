@@ -1100,7 +1100,8 @@ int player_tech_upkeep(const struct player *pplayer)
   case TECH_COST_LINEAR:
     advance_iterate(padvance) {
       if (TECH_KNOWN == research_invention_state(presearch,
-                                                 advance_number(padvance))) {
+                                                 advance_number(padvance))
+          && advance_has_upkeep(advance_number(padvance))) {
         tech_upkeep += padvance->cost;
       }
     } advance_iterate_end;
