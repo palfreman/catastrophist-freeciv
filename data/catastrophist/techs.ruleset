@@ -22,10 +22,12 @@ format_version = 50
 ;  { "name", "helptxt"
 ;  }
 ; Catastrophist: "NoUpkeep" techs (given and taken away by the script, never
-; researched) cost no tech upkeep.
+; researched) cost no tech upkeep; "Hidden" techs appear in the technology
+; tree only while the player knows them.
 flags =
   { "name", "helptxt"
     "NoUpkeep", ""
+    "Hidden", ""
   }
 
 ; /* <-- avoid gettext warnings
@@ -146,7 +148,7 @@ rule_name = "Saturns Favour"
 req1     = "None"
 req2     = "None"
 root_req = "Saturns Favour"
-flags    = "NoUpkeep"
+flags    = "NoUpkeep", "Hidden"
 graphic     = "a.saturns_favour"
 graphic_alt = "a.astronomy"
 helptext = _("\

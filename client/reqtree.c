@@ -390,6 +390,24 @@ static void calculate_diagram_layout(struct reqtree *tree)
 }
 
 /*********************************************************************//**
+  Catastrophist: a tech with the user flag "Hidden" (given and taken away
+  by events, like Saturn's Favour) is left out of the tree unless the
+  player knows it at the moment.
+*************************************************************************/
+static bool tech_is_hidden_from(const struct research *presearch,
+                                Tech_type_id tech)
+{
+  enum tech_flag_id flag = tech_flag_id_by_name("Hidden", fc_strcasecmp);
+
+  if (!tech_flag_id_is_valid(flag) || !advance_has_flag(tech, flag)) {
+    return FALSE;
+  }
+
+  return presearch == NULL
+         || research_invention_state(presearch, tech) != TECH_KNOWN;
+}
+
+/*********************************************************************//**
   Create a "dummy" tech tree from current ruleset. This tree is then
   fleshed out further (see create_reqtree() ). This tree doesn't include
   dummy edges. Layering and ordering isn't done also.
@@ -408,6 +426,12 @@ static struct reqtree *create_dummy_reqtree(struct player *pplayer,
   nodes[A_NONE] = NULL;
   advance_index_iterate_max(A_FIRST, tech, ac) {
     if (!valid_advance_by_number(tech)) {
+      nodes[tech] = NULL;
+      continue;
+    }
+
+    if (tech_is_hidden_from(presearch, tech)) {
+      /* A "Hidden" tech is only shown to those who know it. */
       nodes[tech] = NULL;
       continue;
     }
