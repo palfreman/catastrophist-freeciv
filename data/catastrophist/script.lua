@@ -2153,7 +2153,13 @@ local function heavenly_site(pole, warm)
     end
   end
   if #land > 0 then
-    return land[random(1, #land)]
+    local site = land[random(1, #land)]
+    -- No city stands on glacier: the castle's own tile is a hill of
+    -- frozen ground amid the ice (the glacier about it still feeds it).
+    if site.terrain:rule_name() == "Glacier" then
+      edit.change_terrain(site, find.terrain("Tundra"))
+    end
+    return site
   end
   if #sea == 0 then
     return nil
@@ -2164,6 +2170,9 @@ local function heavenly_site(pole, warm)
     if t.terrain:class_name() == "Oceanic" and t:num_units() == 0 then
       edit.change_terrain(t, ground)
     end
+  end
+  if not warm then
+    edit.change_terrain(site, find.terrain("Tundra"))
   end
   if site.terrain:class_name() == "Oceanic" then
     return nil
