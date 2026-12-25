@@ -2931,6 +2931,82 @@ Standing in or beside a city, a prophet reads the times and tells its\
  into the wilderness.\
 ")
 
+[unit_grail_knight]
+name          = _("Grail Knight")
+class         = "Land"
+reqs          =
+    { "type", "name", "range"
+      "Building", "The Grail", "City"
+    }
+obsolete_by   = "None"
+graphic       = "u.grail_knight"
+graphic_alt   = "u.knights"
+sound_move    = "m_knights"
+sound_move_alt = "m_generic"
+sound_fight   = "f_knights"
+sound_fight_alt = "f_generic"
+build_cost    = 50
+pop_cost      = 0
+attack        = 5
+defense       = 5
+hitpoints     = 20
+firepower     = 1
+move_rate     = 2
+vision_radius_sq = 8
+transport_cap = 0
+fuel          = 0
+uk_happy      = 0
+uk_shield     = 1
+uk_food       = 0
+uk_gold       = 0
+tp_defense    = "Alight"
+flags         = "Male", "Capturer", "IgZOC"
+roles         = ""
+helptext      = _("\
+A knight of the Grail, one of the Templeis of Montsalvatsche: \"they live\
+ from a stone\", and need no food. When a people first asks the question\
+ at the castle of the Fisher King, one of its own is made a Grail Knight;\
+ afterwards they can be raised only in the city of the Grail, and each\
+ time the crescent shows again after a wasteland the Grail chooses a new\
+ knight for its people. Grail Knights see far and no one can bar their\
+ way.\
+")
+
+[unit_red_knight]
+name          = _("Red Knight")
+class         = "Beast"
+obsolete_by   = "None"
+graphic       = "u.red_knight"
+graphic_alt   = "u.knights"
+sound_move    = "m_knights"
+sound_move_alt = "m_generic"
+sound_fight   = "f_knights"
+sound_fight_alt = "f_generic"
+build_cost    = 40
+pop_cost      = 0
+attack        = 5
+defense       = 6
+hitpoints     = 30
+firepower     = 1
+move_rate     = 1
+vision_radius_sq = 2
+transport_cap = 0
+fuel          = 0
+uk_happy      = 0
+uk_shield     = 0
+uk_food       = 0
+uk_gold       = 0
+tp_defense    = "Alight"
+flags         = "Beast", "NoBuild", "NoVeteran", "Wanderer"
+roles         = ""
+helptext      = _("\
+The lord of the Red Tower, who dealt the Fisher King his wound. When the\
+ land falls waste he is sometimes seen at his tower in the wilds; whoever\
+ strikes him down takes vengeance for the wound and ends the wasteland -\
+ by force, though, not by asking: the Grail does not come to those who\
+ fight for it.\
+")
+
 [unit_explorer]
 name          = _("Explorer")
 class         = "Small Land"

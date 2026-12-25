@@ -1758,7 +1758,8 @@ end
 
 function first_blood_unit_lost(unit, owner, reason, killer)
   if first_blood or reason ~= "killed" or killer == nil or killer == owner
-     or is_beast_player(owner) or is_beast_player(killer) then
+     or is_beast_player(owner) or is_beast_player(killer)
+     or is_heavenly(owner) or is_heavenly(killer) then
     return
   end
   first_blood = true
@@ -2133,7 +2134,8 @@ local function heavenly_site(pole, warm)
   local land, sea = {}, {}
   for tile in whole_map_iterate() do
     local lat = pole * tile:latitude()
-    if lat >= 750 and lat <= 950 and tile:num_units() == 0 then
+    if lat >= 750 and lat <= 950 and tile:num_units() == 0
+       and tile.owner == nil then
       local ok = true
       for _i, ct in ipairs(cities) do
         if tile:sq_distance(ct) < 36 then
@@ -2225,6 +2227,9 @@ local function heavenly_found(entry, pole, warm)
   edit.change_government(king, find.government("Monarchy"))
   edit.city_create(king, site, entry[3], nil)
   local city = site:city()
+  if city == nil then
+    log.error("The Heavenly Kingdom could not build its city at the pole.")
+  end
   if city ~= nil then
     edit.create_building(city, find.building_type("Celestial Castle"))
   end
@@ -3428,3 +3433,932 @@ function grail_turn(turn, year)
   set_wasteland(grail_state == "waste")
 end
 signal.connect("turn_begin", "grail_turn")
+
+
+-- (Wrapped in a function: the script has used up Lua's 200 top-level
+-- locals. Globals defined inside are still globals.)
+;(function()
+
+-- ===========================================================================
+-- Catastrophist: the sky, the Grail quest, and the Age of the Gods.
+--
+-- Everyone sees the same sky. Each change of it is shown to every human
+-- player as a picture and a report page ("The Sky"), and announced to all.
+-- Before the Flood: the polar column ("the Leg of Fire") joins Saturn to the
+-- pole and now and then discharges; the wheel of the winds sweeps the land;
+-- as the end nears, bands of cloud cross Saturn's face and a cold spell
+-- falls on the far side of the world. The Fisher King lies wounded in his
+-- castle in the waters above while the land is waste; a people that finds
+-- the castle and asks the question heals him and ends the Wasteland.
+-- After the Flood: the Age of the Gods, an unstable time of landscape
+-- catastrophes - the new sky, Saturn's sickly return as a black sun, then
+-- Jupiter's reign - in which whatever is caught is killed or diminished.
+-- ===========================================================================
+
+local sky_reports = {
+  grail = {
+    tag = "image.sky_grail",
+    head = _("The Grail shines beside Saturn"),
+    text = _("Saturn stands above the pole, great and warm and still. Beside his rim a thin crescent of fierce white light is showing: Jupiter, hidden behind him, peering past. Saturn stands in the halo of Sin. This crescent is the Grail, and by its light all things grow: the fields are green, the herds fatten, and the people are glad.\n\nIt will not last for ever. Earth wanders a little, Saturn wanders a little, and when the three come into one line the crescent goes out."),
+  },
+  waste = {
+    tag = "image.sky_wasteland",
+    head = _("The Wasteland"),
+    text = _("Earth, Saturn and Jupiter stand in one straight line, and Saturn hides Jupiter wholly. The crescent is gone. Saturn's light is warm, but it is not the light by which things grow: the grain withers in the ear, the leaves fall, the springs dwindle, and every tile gives half its food.\n\nThe Fisher King lies wounded in his castle in the waters above, and while he is unhealed the land stays waste. Whoever finds the castle and asks the question may heal him. Only one who comes in innocence - not a soldier - can cross into the kingdom in the sky."),
+  },
+  column = {
+    tag = "image.sky_column",
+    head = _("The Leg of Fire"),
+    text = _("The pillar of light that joins Saturn to the pole - Shu the uplifter, Hurakan the one-legged, the Leg of Fire, the mooring post of heaven - has flashed from glow to fire. It twists like a serpent, it roars, and bolts leap from it down onto the land below."),
+  },
+  bands = {
+    tag = "image.sky_bands",
+    head = _("Bands across Saturn"),
+    text = _("Dark bands of cloud have crossed the face of Saturn. His light is mottled and sick, and the old people say that this was never seen before. The circle of the gods is breaking; the end of the age is coming."),
+  },
+  cold = {
+    tag = "image.sky_bands",
+    head = _("The cold at the end of the age"),
+    text = _("A cold such as no one has known comes down on the side of the world turned away from Saturn. Frost lies on the grass at the edge of the world, and the people there complain of the darkness and the cold."),
+  },
+  fisher = {
+    tag = "image.fisher_king",
+    head = _("The castle of the Fisher King"),
+    text = _("In the waters above, in the ring of shining water about Saturn, stands the castle of the Fisher King. The king is wounded through the thigh - the thigh that is the pillar of the world - and cannot stand or ride; he can only fish from his boat. While he is unhealed, the land is waste."),
+  },
+  grail_won = {
+    tag = "image.grail_won",
+    head = _("The question is asked"),
+    text = _("\"Whom does the Grail serve?\" The question is asked at last, the Fisher King rises healed, and the crescent shows again beside Saturn. The land grows green.\n\nA people that has asked the question may raise the Grail among men."),
+  },
+  new = {
+    tag = "image.sky_new",
+    head = _("The new sky"),
+    text = _("The waters have gone down and the sky is new. A small fierce Sun goes up and down, and there are day and night, summer and winter. Saturn has drifted far away and is only a light among lights. The poles are white with ice.\n\nThis is the Age of the Gods. Nothing in it stands still: the sea comes over the land, mountains rise, fire falls from heaven, and whatever is caught in it is killed or made less. Every seventh day is Saturn's day, the day of rest."),
+  },
+  black = {
+    tag = "image.sky_black_saturn",
+    head = _("The black Saturn"),
+    text = _("Saturn has come back into the sky - but not as he was. He is a black disc with a thin burning rim: the white stone has turned black. The old god of the Golden Age has become a god of death. Trade dwindles under his darkness, the people are afraid, and his priests go from city to city demanding children for his altars."),
+  },
+  jupiter = {
+    tag = "image.sky_jupiter",
+    head = _("Jupiter takes the throne"),
+    text = _("Out from behind Saturn, where he was hidden all the age before, Jupiter has risen in splendour, and the black Saturn falls away broken. The wheel has slipped from its place: the kings of the old order fall, and a new lord rules the kingdom in the sky."),
+  },
+}
+
+local function humans()
+  local list = {}
+  for p in players_iterate() do
+    if p.is_alive and p:is_human() then
+      table.insert(list, p)
+    end
+  end
+  return list
+end
+
+-- Show a sky report (picture and page) to every human player, or to one.
+function show_sky(key, only)
+  local r = sky_reports[key]
+  if r == nil then
+    return
+  end
+  local list = only ~= nil and { only } or humans()
+  for _i, p in ipairs(list) do
+    server.popup_image(p, r.tag)
+    notify.page(p, _("The Sky"), r.head, r.text)
+  end
+end
+
+-- The polar column stands above the warm pole, where Saturn is.
+local function warm_pole()
+  return pole_flipped and -1 or 1
+end
+
+column_labelled = false
+
+local function label_column()
+  if column_labelled then
+    return
+  end
+  local best, best_lat
+  local pole = warm_pole()
+  for t in whole_map_iterate() do
+    local lat = pole * t:latitude()
+    if best == nil or lat > best_lat
+       or (lat == best_lat and random(1, 4) == 1) then
+      best, best_lat = t, lat
+    end
+  end
+  if best ~= nil then
+    edit.tile_set_label(best, _("The Leg of Fire"))
+    column_labelled = true
+  end
+end
+
+-- How strongly the column draws thunderbolts to a tile: most near the pole.
+function column_pull(tile)
+  local lat = warm_pole() * tile:latitude()
+  return 1 + math.max(0, lat) / 250
+end
+
+-- Kill units out in the open on a tile; return how many died.
+local function strike_tile(tile, reason)
+  local n = 0
+  if tile:city() ~= nil then
+    return 0
+  end
+  local victims = {}
+  for u in tile:units_iterate() do
+    table.insert(victims, u)
+  end
+  for _i, u in ipairs(victims) do
+    if u:exists() then
+      local owner = u.owner
+      if not is_animal_player(owner) then
+        n = n + 1
+      end
+      edit.unit_kill(u, reason or "hp_loss", nil)
+    end
+  end
+  return n
+end
+
+local scorched = { Forest = "Plains", Jungle = "Swamp", Grassland = "Plains",
+                   Plains = "Desert", Swamp = "Grassland" }
+
+-- An arc discharge: the column flashes into fire and a burst of bolts
+-- comes down around one place, most often near the pole.
+local arc_base = 1               -- percent a turn
+local arc_grief = 6              -- more percent at a full grief meter
+
+local function pick_by_pull()
+  local list = {}
+  for t in whole_map_iterate() do
+    if t.terrain:class_name() ~= "Oceanic" then
+      table.insert(list, { t, column_pull(t) ^ 2 })
+    end
+  end
+  return weighted_pick(list)
+end
+
+local function arc_discharge()
+  local centre = pick_by_pull()
+  if centre == nil then
+    return
+  end
+  local dead, burnt = 0, 0
+  local touched = {}
+  for _i = 1, random(4, 8) do
+    local t
+    for x in centre:circle_iterate(10) do
+      if random(1, 6) == 1 then
+        t = x
+        break
+      end
+    end
+    t = t or centre
+    if t.terrain:class_name() ~= "Oceanic" then
+      dead = dead + strike_tile(t)
+      local to = scorched[t.terrain:rule_name()]
+      if to ~= nil and t:city() == nil and random(1, 2) == 1 then
+        edit.change_terrain(t, find.terrain(to))
+        burnt = burnt + 1
+      end
+      if t.owner ~= nil then
+        touched[t.owner.id] = t.owner
+      end
+      local c = t:city()
+      if c ~= nil and c.size > 1 then
+        c:change_size(-1, nil)
+      end
+    end
+  end
+  for _id, p in pairs(touched) do
+    show_sky("column", p:is_human() and p or nil)
+  end
+  notify.event(nil, centre, E.DISASTER,
+               _("The Leg of Fire flashes and roars, and a storm of thunderbolts comes down on the land."))
+end
+
+-- The wheel of the winds: Hurakan, Ehecatl, sweeps a coastal city.
+local wind_chance = 3            -- percent a turn
+
+local function coastal(tile)
+  for adj in tile:square_iterate(1) do
+    if adj.terrain:class_name() == "Oceanic" then
+      return true
+    end
+  end
+  return false
+end
+
+-- Buildings that stand for a state of the city, not a thing built.
+local city_states = { ["Wasteland"] = true, ["Sabbath"] = true,
+                      ["Darkness of Saturn"] = true,
+                      ["Smouldering Unrest"] = true, ["Relief"] = true }
+
+local function city_loses_building(c)
+  local have = {}
+  for id = 0, 200 do
+    local b = find.building_type(id)
+    if b == nil then
+      break
+    end
+    if c:has_building(b) and b:is_improvement()
+       and not city_states[b:rule_name()] then
+      table.insert(have, b)
+    end
+  end
+  if #have == 0 then
+    return nil
+  end
+  local b = have[random(1, #have)]
+  edit.remove_building(c, b)
+  return b
+end
+
+local function wheel_of_winds()
+  local list = {}
+  for p in players_iterate() do
+    if p.is_alive and not not_a_people(p) then
+      for c in p:cities_iterate() do
+        if coastal(c.tile) then
+          table.insert(list, c)
+        end
+      end
+    end
+  end
+  if #list == 0 then
+    return
+  end
+  local c = list[random(1, #list)]
+  local lost = city_loses_building(c)
+  local dead = 0
+  for t in c.tile:square_iterate(1) do
+    dead = dead + strike_tile(t)
+  end
+  if c.size > 1 then
+    c:change_size(-1, nil)
+  end
+  if lost ~= nil then
+    notify.event(c.owner, c.tile, E.DISASTER,
+                 _("Hurakan, the wheel of the winds, comes in from the sea and tears through %s: its %s is thrown down, and people and herds are carried away."),
+                 c.name, lost:name_translation())
+  else
+    notify.event(c.owner, c.tile, E.DISASTER,
+                 _("Hurakan, the wheel of the winds, comes in from the sea and tears through %s: people and herds are carried away."),
+                 c.name)
+  end
+end
+
+-- Omens of the end: bands across Saturn, then a cold spell on the far side
+-- of the world (the cold that came "at the end of the Golden Age").
+sky_bands_shown = false
+sky_cold_shown = false
+
+local function cold_spell()
+  local pole = warm_pole()
+  local frost = { Grassland = "Tundra", Plains = "Tundra", Forest = "Tundra",
+                  Swamp = "Tundra", Jungle = "Forest" }
+  for t in whole_map_iterate() do
+    local lat = pole * t:latitude()
+    local to = frost[t.terrain:rule_name()]
+    if to ~= nil and lat < -450 and t:city() == nil
+       and random(1, 100) <= math.min(80, (-lat - 450) / 4) then
+      edit.change_terrain_deferred(t, find.terrain(to))
+    end
+  end
+  edit.terrain_changes_done()
+end
+
+local last_grail_state = nil
+
+function sky_turn(turn, year)
+  if not fall_done or flood_state ~= "waiting" then
+    return
+  end
+  label_column()
+  -- Changes of the alignment.
+  if last_grail_state ~= nil and grail_state ~= last_grail_state then
+    show_sky(grail_state)
+    if grail_state == "waste" then
+      if heavenly_kingdom() ~= nil then
+        show_sky("fisher")
+      end
+      red_tower_rises()
+    else
+      red_tower_falls(nil)
+      grail_chooses_a_king()
+    end
+  end
+  last_grail_state = grail_state
+  -- The column and the winds.
+  local ratio = math.min(1, flood_ratio or 0)
+  if random(1, 1000) <= 10 * (arc_base + arc_grief * ratio) then
+    arc_discharge()
+  end
+  if random(1, 100) <= wind_chance then
+    wheel_of_winds()
+  end
+  -- Omens.
+  if not sky_bands_shown and ratio >= 0.6 then
+    sky_bands_shown = true
+    show_sky("bands")
+    notify.event(nil, nil, E.GLOBAL_ECO,
+                 _("Dark bands of cloud cross the face of Saturn. The circle of the gods is breaking."))
+  end
+  if not sky_cold_shown and ratio >= 0.85 then
+    sky_cold_shown = true
+    cold_spell()
+    show_sky("cold")
+    notify.event(nil, nil, E.GLOBAL_ECO,
+                 _("A cold such as no one has known comes down on the far side of the world."))
+  end
+end
+signal.connect("turn_begin", "sky_turn")
+
+
+-- The Grail quest. While the land is waste, a people's unit that comes
+-- within two tiles of the Fisher King's castle (the Heavenly Kingdom's
+-- city; only those who are not soldiers may cross its borders) is tested.
+-- The first seeker of every people fails, like Percival, who saw the
+-- bleeding lance and the Grail borne past and did not ask; he wakes far
+-- away in the forest. Later seekers may ask the question - the purer the
+-- people, the likelier - or be thrown from the perilous bridge.
+local quest_reach_sq = 5
+local quest_base = 55            -- percent
+local quest_per_wicked = 2       -- less, per point of wickedness
+local quest_holy_bonus = 20      -- for a prophet or a monk
+
+-- The castle has a different name under each lord of the kingdom in the sky.
+local castle_names = {
+  ["Heavenly Jerusalem"] = _("Montsalvatsche"),
+  ["King Arthur's Britain"] = _("Caer Sidi"),
+  ["Cúchulain's Ulster"] = _("the Glass Tower of the Sea"),
+  ["Kulkulkan's Kingdom"] = _("the House of the Feathered Serpent"),
+  ["Anunnaki"] = _("the Palace of the Pivot"),
+  ["North Pole"] = _("Corbenic"),
+}
+
+function castle_name()
+  return castle_names[heavenly_ruler or ""] or _("Corbenic")
+end
+
+local quest_curse_turns = 7      -- a people that failed may not seek again
+local quest_fail_extra = 3       -- turns added to the wasteland by a failure
+local quest_pride = 2            -- less percent per city beyond four
+local quest_max_per_age = 7      -- times the question may be asked
+grail_asked_total = 0
+
+local function castle_city()
+  local king = heavenly_kingdom()
+  if king == nil then
+    return nil
+  end
+  for c in king:cities_iterate() do
+    return c
+  end
+  return nil
+end
+
+local function far_wild_tile(from)
+  local list = {}
+  for t in whole_map_iterate() do
+    if t.terrain:class_name() ~= "Oceanic" and t:city() == nil
+       and t:num_units() == 0 and t.owner == nil
+       and t:sq_distance(from) >= 200 then
+      table.insert(list, t)
+    end
+  end
+  if #list == 0 then
+    return nil
+  end
+  return list[random(1, #list)]
+end
+
+local function seeker_at(castle)
+  local turn = game.current_turn()
+  for t in castle.tile:circle_iterate(quest_reach_sq) do
+    for u in t:units_iterate() do
+      local p = u.owner
+      if not not_a_people(p)
+         and (_G["fisher_curse_" .. p.id] or 0) <= turn then
+        return u
+      end
+    end
+  end
+  return nil
+end
+
+-- A Grail Knight for a people, in its capital (or any city).
+local function grant_grail_knight(p, why)
+  local home
+  for c in p:cities_iterate() do
+    if home == nil or is_capital(c) then
+      home = c
+    end
+  end
+  if home == nil then
+    return
+  end
+  edit.create_unit(p, home.tile, find.unit_type("Grail Knight"), 1, home, -1)
+  notify.event(p, home.tile, E.UNIT_BUILT, why, home.name)
+end
+
+local function end_wasteland(p)
+  grail_state = "grail"
+  grail_next = game.current_turn() + random(25, 40)
+  set_wasteland(false)
+  last_grail_state = "grail"
+  local q = find.tech_type("The Question")
+  if not p:knows_tech(q) then
+    edit.give_tech(p, q, 0, false, "grail")
+  end
+  _G["grail_asked_" .. p.id] = (_G["grail_asked_" .. p.id] or 0) + 1
+  grail_asked_total = grail_asked_total + 1
+  add_wickedness(p, -10)
+  red_tower_falls(nil)
+  show_sky("grail_won")
+  notify.all(_("The %s have asked the question at %s: \"Whom does the Grail serve?\" The Fisher King rises healed, the crescent shows beside Saturn, and the land grows green."),
+             p.nation:plural_translation(), castle_name())
+  grant_grail_knight(p, _("The seeker who asked the question comes home to %s a Grail Knight."))
+end
+
+function grail_quest_turn(turn, year)
+  if grail_state ~= "waste" or not fall_done or flood_state ~= "waiting" then
+    return
+  end
+  local castle = castle_city()
+  if castle == nil then
+    return
+  end
+  local u = seeker_at(castle)
+  if u == nil then
+    return
+  end
+  local p = u.owner
+  local what = u.utype:name_translation()
+  if grail_asked_total >= quest_max_per_age then
+    return    -- seven times the question was asked; the castle stays hidden
+  end
+  local failed_key = "fisher_failed_" .. p.id
+  if _G[failed_key] == nil then
+    _G[failed_key] = 1
+    _G["fisher_curse_" .. p.id] = game.current_turn() + quest_curse_turns
+    grail_next = grail_next + quest_fail_extra
+    local away = far_wild_tile(castle.tile)
+    show_sky("fisher", p:is_human() and p or nil)
+    notify.event(p, castle.tile, E.UNIT_LOST_MISC,
+                 _("Your %s comes to %s, the castle of the Fisher King. A bleeding lance is carried through the hall, and a light like the crescent itself is borne past - but your %s does not ask what it means, or whom it serves. In the morning the castle is empty, the bridge is up, and your %s wakes in a wild forest far away."),
+                 what, castle_name(), what, what)
+    notify.event(p, nil, E.GLOBAL_ECO,
+                 _("Sigune, weeping over a dead knight under a linden tree, cries out to your seeker: \"Wretched one! You saw the Grail borne past and did not ask whom it serves! Now the king lies in his pain, and the land is waste the longer for it.\" For seven turns no seeker of yours will find the castle."))
+    if away ~= nil then
+      edit.unit_teleport(u, away, nil, false, false, false, false, false)
+    else
+      edit.unit_kill(u, "disbanded", nil)
+    end
+    return
+  end
+  local chance = quest_base - quest_per_wicked * wickedness(p)
+             - quest_pride * math.max(0, p:num_cities() - 4)
+  local n = u.utype:rule_name()
+  if n == "Prophet" or n == "Monk" then
+    chance = chance + quest_holy_bonus
+  end
+  chance = math.max(5, math.min(90, chance))
+  if random(1, 100) <= chance then
+    notify.event(p, castle.tile, E.GLOBAL_ECO,
+                 _("Your %s finds the castle of the Fisher King again, and this time asks the question."),
+                 what)
+    end_wasteland(p)
+  else
+    notify.event(p, castle.tile, E.UNIT_LOST_MISC,
+                 _("Your %s sets foot on the perilous bridge to the castle of the Fisher King, and the bridge rears up and throws your seeker down into the waters below. The blood on your people's hands weighs heavy."),
+                 what)
+    edit.unit_kill(u, "disbanded", nil)
+  end
+end
+signal.connect("turn_begin", "grail_quest_turn")
+
+-- The Grail chooses a king: when the crescent shows again, the people that
+-- holds the Grail is given a new Grail Knight.
+function grail_chooses_a_king()
+  local grail = find.building_type("The Grail")
+  for p in players_iterate() do
+    if p.is_alive and p:has_wonder(grail) then
+      grant_grail_knight(p, _("The crescent shows again, and the Grail chooses a new knight in %s."))
+    end
+  end
+end
+
+-- The Red Tower. When the land falls waste, the lord of the Red Tower, who
+-- wounded the Fisher King, may be seen at his tower in the wilds. Whoever
+-- kills him avenges the wound and ends the wasteland - by force, so without
+-- the question.
+red_tower_unit = 0
+red_tower_tile = -1
+local red_tower_chance = 50
+local red_tower_names = { _("Partinial"), _("Klingsor"), _("Garlan"),
+                          _("Gramoflanz"), _("Ither") }
+
+function red_tower_rises()
+  if red_tower_unit ~= 0 or random(1, 100) > red_tower_chance then
+    return
+  end
+  local animals = animal_kingdom()
+  if animals == nil then
+    return
+  end
+  local site = far_wild_tile(castle_city() and castle_city().tile
+                             or find.tile(0))
+  if site == nil then
+    return
+  end
+  local knight = edit.create_unit(animals, site, find.unit_type("Red Knight"),
+                                  0, nil, -1)
+  if knight == nil then
+    return
+  end
+  local lord = red_tower_names[random(1, #red_tower_names)]
+  red_tower_unit = knight.id
+  red_tower_tile = site.id
+  edit.tile_set_label(site, string.format(_("Red Tower of %s"), lord))
+  notify.event(nil, site, E.GLOBAL_ECO,
+               _("Far in the wilds stands the Red Tower of %s, who dealt the Fisher King his wound. Whoever strikes him down will end the wasteland."),
+               lord)
+end
+
+-- The tower falls: its lord is killed (by 'killer') or the wasteland ends.
+function red_tower_falls(killer)
+  if red_tower_unit == 0 then
+    return
+  end
+  local t = find.tile(red_tower_tile)
+  if t ~= nil then
+    edit.tile_set_label(t, "")
+  end
+  if killer == nil then
+    local u = find.unit(nil, red_tower_unit)
+    if u ~= nil and u:exists() then
+      edit.unit_kill(u, "disbanded", nil)
+    end
+  end
+  red_tower_unit = 0
+  red_tower_tile = -1
+end
+
+function red_tower_unit_lost(unit, owner, reason, killer)
+  if unit.id ~= red_tower_unit then
+    return
+  end
+  if reason ~= "killed" or killer == nil or not_a_people(killer) then
+    red_tower_falls(nil)
+    return
+  end
+  red_tower_falls(killer)
+  if grail_state == "waste" then
+    grail_state = "grail"
+    grail_next = game.current_turn() + random(15, 30)
+    set_wasteland(false)
+    last_grail_state = "grail"
+    show_sky("grail")
+  end
+  notify.all(_("The %s have struck down the lord of the Red Tower and avenged the Fisher King's wound. The crescent shows beside Saturn again - but the Grail does not come to those who fight for it."),
+             killer.nation:plural_translation())
+end
+signal.connect("unit_lost", "red_tower_unit_lost")
+
+-- The Dolorous Stroke: whoever kills one of the host of the kingdom in the
+-- sky wounds the Fisher King anew, and the land falls waste at once, for
+-- twice as long.
+function dolorous_stroke(unit, owner, reason, killer)
+  if reason ~= "killed" or killer == nil or not is_heavenly(owner)
+     or not_a_people(killer) or not fall_done or flood_state ~= "waiting" then
+    return
+  end
+  add_wickedness(killer, 15)
+  local turn = game.current_turn()
+  grail_state = "waste"
+  grail_next = math.max(grail_next, turn) + 2 * random(3, 7)
+  set_wasteland(true)
+  last_grail_state = "waste"
+  show_sky("waste")
+  red_tower_rises()
+  notify.all(_("The Dolorous Stroke! The %s have shed the blood of the host of heaven. The Fisher King is wounded anew, the crescent goes out, and the land falls waste."),
+             killer.nation:plural_translation())
+end
+signal.connect("unit_lost", "dolorous_stroke")
+
+-- At the Flood the Grail is withdrawn from the world.
+function grail_withdrawn(turn, year)
+  if flood_state ~= "rising" then
+    return
+  end
+  local q = find.tech_type("The Question")
+  for p in players_iterate() do
+    if p:knows_tech(q) then
+      edit.lose_tech(p, q)
+    end
+  end
+end
+signal.connect("turn_begin", "grail_withdrawn")
+
+
+-- The Age of the Gods. After the Flood the sky goes through stages, each
+-- ending in upheaval: "new" (the new sky, the seventh day), "black" (the
+-- black Saturn: darkness and sacrifice), "jupiter" (Jupiter's reign; the
+-- wheel slips). Throughout, catastrophes reshape the land, the more as the
+-- world's wickedness (wrath) grows. age_stage and age_next are saved.
+age_stage = ""
+age_next = 0
+age_started = 0
+local age_new_turns = { 30, 50 }
+local age_black_turns = { 15, 25 }
+
+local stage_catastrophe = { new = 4, black = 8, jupiter = 10 }   -- percent a turn
+local wrath_catastrophe = 0.1    -- more percent per point of world wrath
+local sacrifice_chance = 8       -- percent a turn, per city with a Temple
+
+local function all_cities_building(name, on)
+  local b = find.building_type(name)
+  for p in players_iterate() do
+    for c in p:cities_iterate() do
+      if on and not c:has_building(b) and not not_a_people(p) then
+        edit.create_building(c, b)
+      elseif not on and c:has_building(b) then
+        edit.remove_building(c, b)
+      end
+    end
+  end
+end
+
+-- Where a catastrophe falls: near the cities of the wicked, more often.
+local function catastrophe_centre()
+  local list = {}
+  for p in players_iterate() do
+    if p.is_alive and not not_a_people(p) then
+      for c in p:cities_iterate() do
+        table.insert(list, { c, 1 + wickedness(p) / 5 })
+      end
+    end
+  end
+  local c = weighted_pick(list)
+  if c == nil then
+    return nil
+  end
+  -- Somewhere within four tiles of it.
+  local tiles = {}
+  for t in c.tile:circle_iterate(16) do
+    table.insert(tiles, t)
+  end
+  return tiles[random(1, #tiles)]
+end
+
+local lowland = { Grassland = true, Plains = true, Swamp = true, Desert = true,
+                  Jungle = true, Forest = true, Tundra = true }
+
+-- The sea comes in over the low land.
+local function local_flood(centre)
+  local lake = find.terrain("Lake")
+  local drowned, dead, hit = 0, 0, {}
+  for t in centre:circle_iterate(8) do
+    if lowland[t.terrain:rule_name()] and t:city() == nil and coastal(t)
+       and random(1, 100) <= 60 then
+      dead = dead + strike_tile(t, "killed")
+      edit.change_terrain(t, lake)
+      drowned = drowned + 1
+      for adj in t:square_iterate(2) do
+        local c = adj:city()
+        if c ~= nil then
+          hit[c.id] = c
+        end
+      end
+    end
+  end
+  if drowned == 0 then
+    return false
+  end
+  for _id, c in pairs(hit) do
+    if c:exists() and c.size > 1 then
+      c:change_size(-1, nil)
+    end
+    notify.event(c.owner, c.tile, E.DISASTER,
+                 _("The sea breaks in over the low land about %s and does not go back."),
+                 c.name)
+  end
+  notify.event(nil, centre, E.DISASTER,
+               _("A flood comes in from the sea and swallows %d tiles of land."), drowned)
+  return true
+end
+
+-- Mountains rise out of the plain.
+local function mountains_rise(centre)
+  local hills, mountains = find.terrain("Hills"), find.terrain("Mountains")
+  local raised = 0
+  for t in centre:circle_iterate(5) do
+    if t.terrain:class_name() ~= "Oceanic" and t:city() == nil
+       and random(1, 100) <= 45 then
+      strike_tile(t, "killed")
+      local r = t.terrain:rule_name()
+      edit.change_terrain(t, (r == "Hills" or r == "Mountains") and mountains or hills)
+      raised = raised + 1
+    end
+  end
+  if raised == 0 then
+    return false
+  end
+  for t in centre:circle_iterate(10) do
+    local c = t:city()
+    if c ~= nil then
+      local lost = city_loses_building(c)
+      notify.event(c.owner, c.tile, E.DISASTER,
+                   _("The ground heaves beside %s and new mountains stand where the fields were.%s"),
+                   c.name, lost and string.format(_(" The %s falls."), lost:name_translation()) or "")
+    end
+  end
+  notify.event(nil, centre, E.DISASTER,
+               _("The earth groans and mountains rise out of the plain."))
+  return true
+end
+
+-- Fire falls from heaven.
+local function fire_from_heaven(centre)
+  local burnt = 0
+  for t in centre:circle_iterate(8) do
+    if t.terrain:class_name() ~= "Oceanic" and random(1, 100) <= 50 then
+      strike_tile(t, "killed")
+      local to = scorched[t.terrain:rule_name()]
+      if to ~= nil and t:city() == nil then
+        edit.change_terrain(t, find.terrain(to))
+        burnt = burnt + 1
+      end
+      local c = t:city()
+      if c ~= nil then
+        if c.size > 1 then
+          c:change_size(-1, nil)
+        end
+        notify.event(c.owner, c.tile, E.DISASTER,
+                     _("Stones and fire rain down on %s."), c.name)
+      end
+    end
+  end
+  notify.event(nil, centre, E.DISASTER,
+               _("Fire and stones fall from heaven, and the land is scorched."))
+  return true
+end
+
+-- The earth shakes a city.
+local function earthquake(centre)
+  local best, best_d
+  for p in players_iterate() do
+    if not not_a_people(p) then
+      for c in p:cities_iterate() do
+        local d = c.tile:sq_distance(centre)
+        if best_d == nil or d < best_d then
+          best, best_d = c, d
+        end
+      end
+    end
+  end
+  if best == nil then
+    return false
+  end
+  local lost1 = city_loses_building(best)
+  local lost2 = random(1, 2) == 1 and city_loses_building(best) or nil
+  if best.size > 2 then
+    best:change_size(-random(1, 2), nil)
+  end
+  local names = {}
+  if lost1 then table.insert(names, lost1:name_translation()) end
+  if lost2 then table.insert(names, lost2:name_translation()) end
+  notify.event(best.owner, best.tile, E.DISASTER,
+               _("The earth shakes %s to its roots.%s"), best.name,
+               #names > 0 and string.format(_(" Fallen: %s."), table.concat(names, ", ")) or "")
+  return true
+end
+
+local catastrophes = {
+  { local_flood, 3 }, { mountains_rise, 2 }, { fire_from_heaven, 2 },
+  { earthquake, 2 },
+}
+
+local function catastrophe()
+  local centre = catastrophe_centre()
+  if centre == nil then
+    return
+  end
+  local list = {}
+  for _i, c in ipairs(catastrophes) do
+    table.insert(list, c)
+  end
+  -- Try the chosen one, then any other that can happen here.
+  for _try = 1, 4 do
+    local f = weighted_pick(list)
+    if f == nil or f(centre) then
+      return
+    end
+    for i, c in ipairs(list) do
+      if c[1] == f then
+        table.remove(list, i)
+        break
+      end
+    end
+  end
+end
+
+-- The wheel slips: kings of the old order fall into anarchy, and a new
+-- lord takes the kingdom in the sky.
+local function wheel_slips()
+  local anarchy = find.government("Anarchy")
+  local old = { Tribal = true, Despotism = true }
+  for p in players_iterate() do
+    if p.is_alive and not not_a_people(p) and old[p.government:rule_name()]
+       and random(1, 100) <= 50 then
+      edit.change_government(p, anarchy)
+      notify.event(p, nil, E.REVOLT_START,
+                   _("The wheel has slipped from its place, and your king falls with it. Your people are in anarchy."))
+    end
+  end
+  local king = heavenly_kingdom()
+  if king ~= nil then
+    for u in king:units_iterate() do
+      edit.unit_kill(u, "disbanded", nil)
+    end
+    for c in king:cities_iterate() do
+      edit.remove_city(c)
+    end
+    heavenly_state = "gone"    -- refounded under a new lord (heavenly_turn)
+  end
+end
+
+local function sabbath_turn(turn)
+  local seventh = (turn - age_started) % 7 == 6
+  all_cities_building("Sabbath", seventh)
+  if seventh then
+    notify.event(nil, nil, E.GLOBAL_ECO,
+                 _("It is the seventh day, Saturn's day: in it thou shalt not do any work."))
+  end
+end
+
+local function sacrifices()
+  local temple = find.building_type("Temple")
+  for p in players_iterate() do
+    if p.is_alive and not not_a_people(p) then
+      for c in p:cities_iterate() do
+        if c:has_building(temple) and c.size >= 4
+           and random(1, 100) <= sacrifice_chance then
+          c:change_size(-1, nil)
+          mark_city(c, "relief", random(5, 10))
+          notify.event(p, c.tile, E.DISASTER,
+                       _("The priests of the black Saturn come to %s and take a child for his altar. The people are quiet afterwards."),
+                       c.name)
+        end
+      end
+    end
+  end
+end
+
+function age_of_gods_turn(turn, year)
+  if flood_state ~= "done" then
+    return
+  end
+  if age_stage == "" then
+    age_stage = "new"
+    age_started = turn
+    age_next = turn + random(age_new_turns[1], age_new_turns[2])
+    show_sky("new")
+    notify.all(_("The Age of the Gods begins. Nothing in it will stand still."))
+  elseif turn >= age_next and age_stage == "new" then
+    age_stage = "black"
+    age_next = turn + random(age_black_turns[1], age_black_turns[2])
+    all_cities_building("Darkness of Saturn", true)
+    catastrophe()
+    show_sky("black")
+    notify.all(_("Saturn comes back into the sky - black, with a burning rim. The old god of the Golden Age has become a god of death."))
+  elseif turn >= age_next and age_stage == "black" then
+    age_stage = "jupiter"
+    age_next = 0
+    all_cities_building("Darkness of Saturn", false)
+    catastrophe()
+    catastrophe()
+    wheel_slips()
+    show_sky("jupiter")
+    notify.all(_("Jupiter rises out from behind Saturn and takes the throne of heaven, and the black Saturn falls away. The wheel has slipped from its place."))
+  end
+  if age_stage == "black" then
+    -- New cities fall under the darkness too.
+    all_cities_building("Darkness of Saturn", true)
+    sacrifices()
+  end
+  sabbath_turn(turn)
+  local chance = (stage_catastrophe[age_stage] or 0) + wrath_catastrophe * wrath
+  if random(1, 1000) <= 10 * chance then
+    catastrophe()
+  end
+end
+signal.connect("turn_begin", "age_of_gods_turn")
+
+end)()

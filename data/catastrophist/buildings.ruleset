@@ -978,6 +978,102 @@ After the Fall, Saturn stands above the pole as a great bright globe that\
  unhappy). It lasts until the crescent shows again.\
 ")
 
+; Catastrophist: the Grail. Not a holy relic but a thing seen in the sky:
+; the crescent of Jupiter showing beside Saturn. A people that has asked the
+; Fisher King the question (see script.lua, "the Grail quest") may raise its
+; image among men.
+[building_grail]
+name		= _("The Grail")
+genus		= "GreatWonder"
+reqs	=
+    { "type", "name", "range"
+      "Tech", "The Question", "Player"
+    }
+graphic         = "b.grail"
+graphic_alt     = "b.temple_of_artemis"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range"
+    }
+build_cost	= 240
+upkeep		= 0
+sabotage	= 0
+sound		= "w_temple_of_artemis"
+sound_alt	= "w_generic"
+sound_alt2      = "-"
+helptext	= _("\
+The Grail is not a cup made by hands. It is the crescent of Jupiter that\
+ shows beside the rim of Saturn while Earth stands a little out of line:\
+ the light by which all things grow. The knights who sought it said that\
+ it fed whoever served it with whatever food he wished, that it lit the\
+ hall without fire, and that whoever saw it could not die that week.\
+"), _("\
+While the crescent shows, every worked tile of the Grail's city that\
+ gives food gives one more, and 2 unhappy citizens are made content in\
+ each of your cities. When Earth, Saturn and Jupiter stand in one line\
+ and the land is a wasteland, your cities do not go hungry: the Grail\
+ feeds those who serve it. The Grail is withdrawn from the world in the\
+ Flood.\
+")
+
+; Catastrophist: the seventh day, and the darkness of the black Saturn; set
+; in every city by the script ("the Age of the Gods" in script.lua).
+[building_sabbath]
+name		= _("Sabbath")
+genus		= "Improvement"
+flags		= "Unsellable"
+reqs	=
+    { "type", "name", "range"
+      "Nation", "Animal Kingdom", "Player"
+    }
+graphic         = "b.sabbath"
+graphic_alt     = "b.temple"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range"
+    }
+build_cost	= 999
+upkeep		= 0
+sabotage	= 0
+sound		= "b_generic"
+sound_alt	= "b_generic"
+sound_alt2      = "-"
+helptext	= _("\
+The seventh day, Saturn's day, the day of rest: \"in it thou shalt not\
+ do any work\". The Saturnalia of the Romans remembered it too, when\
+ slaves sat at their masters' tables and the Golden Age came back for a\
+ day. Shield production is halved and 2 unhappy citizens are made\
+ content. It lasts one turn in every seven.\
+")
+
+[building_darkness_of_saturn]
+name		= _("Darkness of Saturn")
+genus		= "Improvement"
+flags		= "Unsellable"
+reqs	=
+    { "type", "name", "range"
+      "Nation", "Animal Kingdom", "Player"
+    }
+graphic         = "b.darkness_of_saturn"
+graphic_alt     = "b.police_station"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range"
+    }
+build_cost	= 999
+upkeep		= 0
+sabotage	= 0
+sound		= "b_generic"
+sound_alt	= "b_generic"
+sound_alt2      = "-"
+helptext	= _("\
+Saturn has come back into the sky, but not as he was: a black disc with a\
+ burning rim, the white stone turned black. Under his darkness trade\
+ dwindles (every tile gives a third less trade) and the people are afraid\
+ (1 content citizen is made unhappy). His priests demand sacrifice. It\
+ lasts until Jupiter takes the throne.\
+")
+
 [building_palace]
 name		= _("Palace")
 genus		= "SmallWonder"

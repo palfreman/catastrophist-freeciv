@@ -166,6 +166,23 @@ A new settlement can be founded only while Saturn favours it. Saturn's\
  settlements no longer need it.\
 ")
 
+[advance_the_question]
+name     = _("The Question")
+rule_name = "The Question"
+req1     = "None"
+req2     = "None"
+root_req = "The Question"
+flags    = "NoUpkeep", "Hidden"
+graphic     = "a.the_question"
+graphic_alt = "a.mysticism"
+helptext = _("\
+\"Whom does the Grail serve?\" Your people found the castle of the\
+ Fisher King in the waters above and asked the question that heals the\
+ wounded king and ends the Wasteland. Only a people that has asked it can\
+ raise the Grail among men. It cannot be researched, and it is lost in\
+ the Flood, when the Grail is withdrawn.\
+")
+
 [advance_woodworking]
 name     = _("Woodworking")
 req1     = "None"
