@@ -188,6 +188,7 @@ files =
   "hexemplio/activities.spec",
   "hexemplio/bases.spec",
   "hexemplio/monument.spec",
+  "hexemplio/ark_building.spec",
   "hexemplio/cities.spec",
   "hexemplio/grid.spec",
   "hexemplio/embellishments.spec",
@@ -384,6 +385,7 @@ styles =
       "base.buoy",     "3layer"
       "extra.ruins",   "3layer"
       "extra.monument", "3layer"
+      "extra.ark_building", "3layer"
       "ts.gold",       "Single1"
       "ts.iron",       "Single1"
       "ts.tundra_game", "Single1"

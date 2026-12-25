@@ -189,6 +189,7 @@ files =
   "amplio2/cities.spec",
   "amplio2/bases.spec",
   "amplio2/monument.spec",
+  "amplio2/ark_building.spec",
   "amplio2/select.spec",
   "amplio2/grid.spec",
   "misc/cursors.spec",
@@ -375,6 +376,7 @@ styles =
       "base.castle2",  "3Layer"
       "extra.ruins",   "3Layer"
       "extra.monument", "3Layer"
+      "extra.ark_building", "3Layer"
       "extra.transport_hub", "3Layer"
       "ts.gold",       "Single1"
       "ts.iron",       "Single1"
