@@ -48,6 +48,16 @@ pkgdata_DATA =          \
 	wonders-large.spec	\
 	saturn.spec	\
 	saturn_venus.png	\
-	saturn_favour.png
+	saturn_favour.png	\
+	sky.spec	\
+	sky_grail.png	\
+	sky_wasteland.png	\
+	sky_column.png	\
+	sky_bands.png	\
+	sky_new.png	\
+	sky_black_saturn.png	\
+	sky_jupiter.png	\
+	fisher_king.png	\
+	grail_won.png
 
 EXTRA_DIST = $(pkgdata_DATA)

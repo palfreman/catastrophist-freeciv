@@ -177,6 +177,7 @@ files =
   "misc/buildings-large.spec",
   "misc/wonders-large.spec",
   "misc/saturn.spec",
+  "misc/sky.spec",
   "misc/space.spec",
   "misc/techs.spec",
   "misc/astrology.spec",

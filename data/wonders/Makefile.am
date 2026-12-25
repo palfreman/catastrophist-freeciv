@@ -7,6 +7,8 @@ pkgdata_DATA =          		\
 	asmiths_trading_co.png		\
 	apollo_program.png		\
 	colossus.png			\
+	fisher_king_castle.png		\
+	grail.png			\
 	copernicus_observatory.png	\
 	cure_for_cancer.png		\
 	darwins_voyage.png		\
