@@ -32,6 +32,8 @@ artists = "
 
   Catastrophist mod
   b.fruit_of_the_tree
+  b.grail
+  b.fisher_king_castle
 
   Paul Zastoupil
   b.asmiths_trading_co
@@ -84,6 +86,8 @@ sprites =
 		"b.michelangelos_chapel", "wonders/michelangelos_chapel"
 		"b.oracle", "wonders/oracle"
 		"b.fruit_of_the_tree", "wonders/fruit_of_the_tree"
+		"b.grail", "wonders/grail"
+		"b.fisher_king_castle", "wonders/fisher_king_castle"
 		"b.pyramids", "wonders/pyramids"
 		"b.seti_program", "wonders/seti_program"
 		"b.shakespeares_theatre", "wonders/shakespeares_theatre"
