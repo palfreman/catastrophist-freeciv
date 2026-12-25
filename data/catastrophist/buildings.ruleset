@@ -945,6 +945,39 @@ A troublesome prophet is dead, and the people are glad of the quiet:\
  2 unhappy citizens are made content. It wears off in time.\
 ")
 
+; Catastrophist: the Wasteland, set in every city by the script while Earth,
+; Saturn and Jupiter stand in one line (see "the grail" in script.lua).
+[building_wasteland]
+name		= _("Wasteland")
+genus		= "Improvement"
+flags		= "Unsellable"
+reqs	=
+    { "type", "name", "range"
+      "Nation", "Animal Kingdom", "Player"
+    }
+graphic         = "b.wasteland"
+graphic_alt     = "b.police_station"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range"
+    }
+build_cost	= 999
+upkeep		= 0
+sabotage	= 0
+sound		= "b_generic"
+sound_alt	= "b_generic"
+sound_alt2      = "-"
+helptext	= _("\
+After the Fall, Saturn stands above the pole as a great bright globe that\
+ gives warmth, but the light that makes things grow comes from Jupiter\
+ behind it. While Earth is a little out of line, a crescent of Jupiter\
+ shows beside Saturn - the grail - and the land is green. When Earth,\
+ Saturn and Jupiter come into one straight line, Saturn hides Jupiter\
+ altogether: nothing grows, and the land is a wasteland. Every tile\
+ gives half its food, and the people grieve (1 content citizen is made\
+ unhappy). It lasts until the crescent shows again.\
+")
+
 [building_palace]
 name		= _("Palace")
 genus		= "SmallWonder"

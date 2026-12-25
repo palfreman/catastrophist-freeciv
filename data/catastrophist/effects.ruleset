@@ -4881,3 +4881,21 @@ reqs    =
     { "type", "name", "range"
       "Building", "Relief", "City"
     }
+
+; Catastrophist: the Wasteland (see buildings.ruleset).
+[effect_wasteland_food]
+type    = "Output_Per_Tile"
+value   = -50
+reqs    =
+    { "type", "name", "range"
+      "Building", "Wasteland", "City"
+      "OutputType", "Food", "Local"
+    }
+
+[effect_wasteland_grief]
+type    = "Make_Content"
+value   = -1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Wasteland", "City"
+    }

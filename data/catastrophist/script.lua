@@ -1427,7 +1427,7 @@ function predators_hunt_cities(turn, year)
   end
   local prey = {}
   for p in players_iterate() do
-    if p ~= animals then
+    if p ~= animals and not is_heavenly(p) then
       for city in p:cities_iterate() do
         if not city_is_defended(city) then
           table.insert(prey, city)
@@ -1854,8 +1854,12 @@ function spawn_people(turn, year)
   edit.create_unit(people, site, woman, 0, nil, -1)
   edit.create_unit(people, site, woman, 0, nil, -1)
   edit.create_unit(people, site, find.unit_type("Warriors"), 0, nil, -1)
-  notify.all(_("Travellers tell of a new people, the %s, in a far land."),
-             people.nation:plural_translation())
+  if flood_state == "waiting" then
+    children_of_cain(people, site)
+  else
+    notify.all(_("Travellers tell of a new people, the %s, in a far land."),
+               people.nation:plural_translation())
+  end
 end
 signal.connect("turn_begin", "spawn_people")
 
@@ -3117,3 +3121,310 @@ function counsel_turn(turn, year)
   end
 end
 signal.connect("turn_begin", "counsel_turn")
+
+
+-- Catastrophist: the earth filled with violence. Between the Fall and the
+-- Flood life and civilization are fluid: new peoples arise strong (the
+-- children of Cain, who build cities and work bronze, and who strike
+-- first, like Lamech); great tribes break apart; the giants take wives of
+-- the daughters of men; and the warrior in the sky before Saturn hurls
+-- thunderbolts. Everything scales with the size of the greatest people, so
+-- a small people is not crushed.
+
+local function largest_cities()
+  local best = 0
+  for p in players_iterate() do
+    if p.is_alive and not not_a_people(p) then
+      best = math.max(best, p:num_cities())
+    end
+  end
+  return best
+end
+
+local function free_land_near(tile, radius_sq)
+  local list = {}
+  for t in tile:circle_iterate(radius_sq) do
+    if t.terrain:class_name() ~= "Oceanic" and t:city() == nil
+       and t:num_units() == 0 then
+      table.insert(list, t)
+    end
+  end
+  if #list == 0 then
+    return nil
+  end
+  return list[random(1, #list)]
+end
+
+-- The children of Cain: a people that arises before the Flood comes with
+-- more women and soldiers the greater the greatest people is, and with
+-- bronze (Tubal-cain, instructer of every artificer in brass and iron).
+local cain_lamech_chance = 3      -- percent a turn, while at peace nearby
+local cain_lamech_reach = 15      -- tiles between nearest cities
+
+function children_of_cain(people, site)
+  local big = largest_cities()
+  local woman = find.unit_type("Settlers")
+  for _i = 1, math.floor(big / 4) do
+    edit.create_unit(people, free_land_near(site, 5) or site, woman, 0, nil, -1)
+  end
+  edit.give_tech(people, find.tech_type("Bronze Working"), 0, false, "cain")
+  local soldier = find.unit_type("Phalanx")
+  for _i = 1, math.floor(big / 3) do
+    edit.create_unit(people, free_land_near(site, 5) or site, soldier, 0, nil, -1)
+  end
+  _G["cainite_" .. people.id] = 1
+  notify.all(_("Travellers tell of a new people, the %s, children of Cain: they build cities, work bronze, and fear no one."),
+             people.nation:plural_translation())
+end
+
+-- Lamech's boast: a people of Cain may break the peace with a neighbour.
+function cain_turn(turn, year)
+  if not fall_done or flood_state ~= "waiting" then
+    return
+  end
+  for c in players_iterate() do
+    if c.is_alive and _G["cainite_" .. c.id] == 1 then
+      for p in players_iterate() do
+        if p ~= c and p.is_alive and not not_a_people(p)
+           and c:diplstate(p) == "Peace" then
+          local d = nearest_cities(c, p)
+          if d ~= nil and d < cain_lamech_reach
+             and random(1, 100) <= cain_lamech_chance then
+            edit.set_diplstate(c, p, "War")
+            notify.all(_("The %s break the peace with the %s. \"If Cain shall be avenged sevenfold,\" they boast, \"truly Lamech seventy and sevenfold.\""),
+                       c.nation:plural_translation(),
+                       p.nation:plural_translation())
+          end
+        end
+      end
+    end
+  end
+end
+signal.connect("turn_begin", "cain_turn")
+
+-- Families scatter: a great tribe does not hold together. Each turn a city
+-- far from the capital of a people with many cities may break away, to a
+-- neighbour or as a people of its own; less likely if soldiers (not just
+-- men) keep it.
+local scatter_from = 6          -- cities before any break away
+local scatter_reach = 8         -- tiles from the capital that tribal rule holds
+local scatter_rate = 0.002      -- per extra city, per unit of distance beyond reach
+local scatter_max = 0.015
+
+local function capital_of(p)
+  for c in p:cities_iterate() do
+    if is_capital(c) then
+      return c
+    end
+  end
+  return nil
+end
+
+local function has_soldier(city)
+  for u in city.tile:units_iterate() do
+    local n = u.utype:rule_name()
+    if u.utype:has_flag("Male") and n ~= "Man" then
+      return true
+    end
+  end
+  return false
+end
+
+function scatter_turn(turn, year)
+  if not fall_done or flood_state ~= "waiting" then
+    return
+  end
+  local tribal = { Tribal = true, Despotism = true }
+  for p in players_iterate() do
+    local n = p:num_cities()
+    if p.is_alive and not not_a_people(p) and n > scatter_from
+       and tribal[p.government:rule_name()] then
+      local capital = capital_of(p)
+      if capital ~= nil then
+        local leaving
+        for c in p:cities_iterate() do
+          local d = math.sqrt(c.tile:sq_distance(capital.tile))
+          if c ~= capital and d > scatter_reach then
+            local chance = math.min(scatter_max, scatter_rate * (n - scatter_from)
+                                    * (d / scatter_reach))
+            if has_soldier(c) then
+              chance = chance / 3
+            end
+            if leaving == nil and random(1, 10000) <= 10000 * chance then
+              leaving = c
+            end
+          end
+        end
+        if leaving ~= nil then
+          local to = breakaway_to(leaving)
+          if to ~= nil then
+            city_goes_over(leaving, to,
+                           _("Far from their chief, the families scatter"))
+          end
+        end
+      end
+    end
+  end
+end
+signal.connect("turn_begin", "scatter_turn")
+
+-- The Nephilim. "The sons of God saw the daughters of men that they were
+-- fair; and they took them wives." A wild giant close to a city may carry
+-- off one of its people; then, now and then, a new giant is born into the
+-- world. Each such deed adds to the grief.
+local nephilim_chance = 10      -- percent a turn, giant within two tiles
+local nephilim_birth = 50       -- percent a taking leads to a new giant
+local nephilim_cap = 12         -- most wild giants
+local weight_nephilim = 2
+
+function nephilim_turn(turn, year)
+  if not fall_done or flood_state ~= "waiting" then
+    return
+  end
+  local animals = find_animal_player()
+  if animals == nil then
+    return
+  end
+  local giants = {}
+  for u in animals:units_iterate() do
+    if u.utype:rule_name() == "Giant" then
+      table.insert(giants, u)
+    end
+  end
+  local count = #giants
+  for _i, g in ipairs(giants) do
+    for t in g.tile:circle_iterate(5) do
+      local c = t:city()
+      if c ~= nil and not not_a_people(c.owner) and c.size > 1
+         and random(1, 100) <= nephilim_chance then
+        c:change_size(-1, nil)
+        grief = grief + weight_nephilim
+        notify.event(c.owner, c.tile, E.DISASTER,
+                     _("A giant comes to %s and takes one of its daughters to wife."),
+                     c.name)
+        if count < nephilim_cap and random(1, 100) <= nephilim_birth then
+          local site = free_land_near(g.tile, 8)
+          if site ~= nil then
+            edit.create_unit(animals, site, find.unit_type("Giant"), 0, nil, -1)
+            count = count + 1
+            notify.event(c.owner, site, E.GLOBAL_ECO,
+                         _("There were giants in the earth in those days: a new one is seen near %s."),
+                         c.name)
+          end
+        end
+        break
+      end
+    end
+  end
+end
+signal.connect("turn_begin", "nephilim_turn")
+
+-- Thunderbolts. Before Saturn stands the warrior (Mars), who hurls bolts
+-- down the polar column, the more as the grief grows. A bolt strikes men
+-- out in the open, most often on hills and mountains, or sets a forest
+-- burning.
+local bolt_base = 4             -- percent a turn
+local bolt_grief = 30           -- more percent at a full grief meter
+local bolt_heights = { Hills = 3, Mountains = 4 }
+
+function thunderbolt_turn(turn, year)
+  if not fall_done or flood_state ~= "waiting" then
+    return
+  end
+  local chance = bolt_base + bolt_grief * math.min(1, flood_ratio or 0)
+  if random(1, 100) > chance then
+    return
+  end
+  local targets = {}
+  for p in players_iterate() do
+    if p.is_alive and not not_a_people(p) then
+      for u in p:units_iterate() do
+        local t = u.tile
+        if t:city() == nil and t.terrain:class_name() ~= "Oceanic" then
+          table.insert(targets, { u, bolt_heights[t.terrain:rule_name()] or 1 })
+        end
+      end
+    end
+  end
+  if #targets > 0 and random(1, 100) <= 70 then
+    local u = weighted_pick(targets)
+    local owner, tile = u.owner, u.tile
+    local what = u.utype:name_translation()
+    edit.unit_kill(u, "hp_loss", nil)
+    notify.event(owner, tile, E.UNIT_LOST_MISC,
+                 _("A thunderbolt falls from the warrior before Saturn and strikes down your %s."),
+                 what)
+    return
+  end
+  -- Or a forest catches fire.
+  local forests = {}
+  for t in whole_map_iterate() do
+    if t.terrain:rule_name() == "Forest" and t:num_units() == 0 then
+      table.insert(forests, t)
+    end
+  end
+  if #forests > 0 then
+    local t = forests[random(1, #forests)]
+    edit.change_terrain(t, find.terrain("Plains"))
+    if t.owner ~= nil then
+      notify.event(t.owner, t, E.DISASTER,
+                   _("A thunderbolt falls from the sky and the forest burns."))
+    end
+  end
+end
+signal.connect("turn_begin", "thunderbolt_turn")
+
+-- The grail and the Wasteland. After the Fall Saturn is a great bright
+-- globe above the pole that gives warmth but not the light by which things
+-- grow; that comes from Jupiter behind it. While Earth is a little out of
+-- line a crescent of Jupiter shows beside Saturn - the grail - and the land
+-- is green. When Earth, Saturn and Jupiter come into one straight line
+-- Saturn hides Jupiter wholly, and the land is a wasteland until the
+-- crescent shows again. (Percival and the Fisher King - the wounded Saturn,
+-- fishing in the waters above - are for later.) Until the Flood.
+grail_state = "grail"           -- "grail" or "waste"
+grail_next = 0                  -- the turn the alignment changes
+local grail_turns = { 15, 30 }  -- green spells
+local waste_turns = { 3, 7 }    -- waste spells
+
+local function set_wasteland(on)
+  local waste = find.building_type("Wasteland")
+  for p in players_iterate() do
+    for c in p:cities_iterate() do
+      if on and not c:has_building(waste) and not not_a_people(p) then
+        edit.create_building(c, waste)
+      elseif not on and c:has_building(waste) then
+        edit.remove_building(c, waste)
+      end
+    end
+  end
+end
+
+function grail_turn(turn, year)
+  if not fall_done or flood_state ~= "waiting" then
+    if grail_state == "waste" then
+      grail_state = "grail"
+      set_wasteland(false)
+    end
+    return
+  end
+  if grail_next == 0 then
+    grail_next = turn + random(grail_turns[1], grail_turns[2])
+  elseif turn >= grail_next then
+    if grail_state == "grail" then
+      grail_state = "waste"
+      -- The nearer the Flood, the longer the waste.
+      local extra = math.floor(4 * math.min(1, flood_ratio or 0))
+      grail_next = turn + random(waste_turns[1], waste_turns[2]) + extra
+      notify.event(nil, nil, E.GLOBAL_ECO,
+                   _("Earth, Saturn and Jupiter stand in one line: the crescent behind Saturn is gone, and nothing grows. The land is a wasteland."))
+    else
+      grail_state = "grail"
+      grail_next = turn + random(grail_turns[1], grail_turns[2])
+      notify.event(nil, nil, E.GLOBAL_ECO,
+                   _("The crescent of Jupiter shows again beside Saturn - the grail - and the land grows green."))
+    end
+  end
+  set_wasteland(grail_state == "waste")
+end
+signal.connect("turn_begin", "grail_turn")
