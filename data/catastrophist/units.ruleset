@@ -78,7 +78,7 @@ class_flags =
 ; What are the names of the levels?
 ; "There were giants in the earth in those days... mighty men which were
 ; of old, men of renown" (Genesis 6:4).
-veteran_names = _("green"), _("blooded"), _("mighty"), _("renowned")
+veteran_names = _("naive"), _("blooded"), _("mighty"), _("renowned")
 
 ; The percentage chance of increasing level through combat
 veteran_base_raise_chance = 50, 33, 20, 0
@@ -585,7 +585,7 @@ tp_defense    = "Alight"
 flags         = "Workers", "Cant_Fortify", "NonMil", "HasNoZOC", "AddToCity",
                 "Cities", "Fortress"
 ; No veteran levels (level name is never displayed)
-veteran_names = _("green")
+veteran_names = _("naive")
 veteran_base_raise_chance = 0
 veteran_work_raise_chance = 0
 veteran_power_fact = 100
@@ -642,7 +642,7 @@ tp_defense    = "Alight"
 flags         = "Workers", "Cant_Fortify", "NonMil", "HasNoZOC", "AddToCity",
                 "Capturable", "Fortress"
 ; No veteran levels (level name is never displayed)
-veteran_names = _("green")
+veteran_names = _("naive")
 veteran_base_raise_chance = 0
 veteran_work_raise_chance = 0
 veteran_power_fact = 100
@@ -690,7 +690,7 @@ tp_defense    = "Alight"
 flags         = "Workers", "ArkBuilder", "Cant_Fortify", "NonMil", "HasNoZOC", "Fortress",
                 "ShieldToGold"
 ; No veteran levels (level name is never displayed)
-veteran_names = _("green")
+veteran_names = _("naive")
 veteran_base_raise_chance = 0
 veteran_work_raise_chance = 0
 veteran_power_fact = 100
@@ -2488,7 +2488,7 @@ tp_defense    = "Alight"
 cargo         = "Land", "Small Land", "Big Land", "Merchant"
 flags         = "Male", "Workers", "BadCityDefender", "HasNoZOC",
                 "Provoking", "NonMil", "ShieldToGold"
-veteran_names = _("green"), _("veteran"), _("hardened"), _("elite")
+veteran_names = _("naive"), _("veteran"), _("hardened"), _("elite")
 veteran_base_raise_chance      = 50, 33, 20, 0
 veteran_work_raise_chance = 0, 0, 0, 0
 veteran_power_fact        = 100, 150, 175, 200
@@ -2579,7 +2579,7 @@ uk_gold       = 0
 tp_defense    = "Alight"
 flags         = "Male", "FieldUnit", "OneAttack", "Nuclear", "HasNoZOC", "ShieldToGold"
 ; No veteran levels (level name is never displayed)
-veteran_names = _("green")
+veteran_names = _("naive")
 veteran_base_raise_chance = 0
 veteran_work_raise_chance = 0
 veteran_power_fact = 100
@@ -3120,7 +3120,7 @@ flags         = "IgZOC", "NonMil", "NoBuild", "NoHome", "SuperSpy",
                 "EvacuateFirst", "Unbribable", "GameLoss", "Unique",
                 "Provoking"
 ; No veteran levels (level name is never displayed)
-veteran_names = _("green")
+veteran_names = _("naive")
 veteran_base_raise_chance = 0
 veteran_work_raise_chance = 0
 veteran_power_fact = 100
@@ -3164,7 +3164,7 @@ tp_defense    = "Alight"
 flags         = "IgZOC", "NonMil", "Unbribable", "ProvidesRansom",
                 "EvacuateFirst", "SuperSpy", "NoHome", "NoBuild"
 ; No veteran levels (level name is never displayed)
-veteran_names = _("green")
+veteran_names = _("naive")
 veteran_base_raise_chance = 0
 veteran_work_raise_chance = 0
 veteran_power_fact = 100
@@ -3283,7 +3283,7 @@ tp_defense    = "Alight"
 flags         = "Beast", "NoBuild", "Cant_Fortify", "Unbribable", "HasNoZOC",
                 "NoVeteran", "Flagless"
 ; No veteran levels (level name is never displayed)
-veteran_names = _("green")
+veteran_names = _("naive")
 veteran_base_raise_chance = 0
 veteran_work_raise_chance = 0
 veteran_power_fact = 100
@@ -3328,7 +3328,7 @@ tp_defense    = "Alight"
 flags         = "Beast", "NoBuild", "Cant_Fortify", "Unbribable", "HasNoZOC",
                 "NoVeteran", "Flagless"
 ; No veteran levels (level name is never displayed)
-veteran_names = _("green")
+veteran_names = _("naive")
 veteran_base_raise_chance = 0
 veteran_work_raise_chance = 0
 veteran_power_fact = 100
@@ -3372,7 +3372,7 @@ tp_defense    = "Alight"
 flags         = "Beast", "NoBuild", "Cant_Fortify", "Unbribable", "HasNoZOC",
                 "NoVeteran", "Flagless"
 ; No veteran levels (level name is never displayed)
-veteran_names = _("green")
+veteran_names = _("naive")
 veteran_base_raise_chance = 0
 veteran_work_raise_chance = 0
 veteran_power_fact = 100
@@ -3415,7 +3415,7 @@ tp_defense    = "Alight"
 flags         = "Male", "NoBuild", "Cant_Fortify", "Unbribable", "HasNoZOC",
                 "NoVeteran", "Flagless"
 ; No veteran levels (level name is never displayed)
-veteran_names = _("green")
+veteran_names = _("naive")
 veteran_base_raise_chance = 0
 veteran_work_raise_chance = 0
 veteran_power_fact = 100
@@ -3497,7 +3497,7 @@ tp_defense    = "Alight"
 flags         = "Male", "NoBuild", "Cant_Fortify", "Unbribable", "HasNoZOC",
                 "NoVeteran", "Flagless"
 ; No veteran levels (level name is never displayed)
-veteran_names = _("green")
+veteran_names = _("naive")
 veteran_base_raise_chance = 0
 veteran_work_raise_chance = 0
 veteran_power_fact = 100
@@ -3546,7 +3546,7 @@ vision_layer  = "Stealth"
 flags         = "Beast", "NoBuild", "Cant_Fortify", "Unbribable", "HasNoZOC",
                 "NoVeteran", "Flagless"
 ; No veteran levels (level name is never displayed)
-veteran_names = _("green")
+veteran_names = _("naive")
 veteran_base_raise_chance = 0
 veteran_work_raise_chance = 0
 veteran_power_fact = 100
