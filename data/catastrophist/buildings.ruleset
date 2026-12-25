@@ -414,6 +414,11 @@ sound_alt	= "b_generic"
 sound_alt2      = "-"
 ; /* xgettext:no-c-format */
 helptext	= _("\
+\"Around the island was a fiery rampart, and it was ever wont to turn\
+ around and about it.\" The walled city copies the band that rings the\
+ god in heaven; the Latin urbs, it was said, came from orbis, the\
+ circle.\
+"), _("\
 City Walls make it easier to defend a city. They add a +100% bonus to the \
 intrinsic defense strength of units within the city against land units \
 (that is a two-thirds increase for small cities, or a one-half increase \
@@ -499,6 +504,10 @@ sound		= "b_courthouse"
 sound_alt	= "b_generic"
 sound_alt2      = "-"
 helptext	= _("\
+Judges sit in the name of the steady star. Shamash, the Sun-star that\
+ is Saturn, was justice itself, and every court on earth is a copy of\
+ the Peak of Judgement at the pole.\
+"), _("\
 Halves all kinds of waste in a city (corruption, production waste, and \
 food waste). In your capital, corruption and production waste is \
 eliminated. A Granary together with a Courthouse in a city will \
@@ -561,6 +570,11 @@ sound		= "b_granary"
 sound_alt	= "b_generic"
 sound_alt2      = "-"
 helptext	= _("\
+In Egyptian the same words mean grain, bread, beer and abundance, and\
+ the circle of lights around Saturn was the granary of the gods, where\
+ the blessed eat \"the bread of eternity\" and drink \"the beer of\
+ everlastingness\". Earthly granaries are lesser copies.\
+"), _("\
 When any small city grows or shrinks, 10 food points are saved; this \
 helps cities to grow faster and more easily withstand famine. With a \
 Granary this is extended to cities of size 4 and above. (10 food points \
@@ -671,7 +685,7 @@ sound_alt2      = "-"
 ; /* xgettext:no-c-format */
 helptext	= _("\
 Increases the science output in a city by 50%, or by 100% once the \
-Great Library has been built by any player.\
+Tablets of Sippar have been recovered by any player.\
 ")
 
 [building_monastery]
@@ -999,6 +1013,11 @@ sound		= "b_palace"
 sound_alt	= "b_generic"
 sound_alt2      = "-"
 helptext	= _("\
+The palace is a copy of the throne of the gods - the Egyptian ast\
+ hetep, \"place of rest\", and ast maat, \"place of regularity\" - and\
+ the king who sits in it sits in the god's own circle: \"The King lies\
+ down in your coil, the King sits in your circle.\"\
+"), _("\
 Makes a city the capital and the center of your government. \
 Waste in other cities (corruption, production waste, and food waste) \
 is often related to how far away from the capital they are. On top of \
@@ -1216,7 +1235,7 @@ by 100% once the Internet wonder has been built by any player.\
 _("\
 The total bonus is 150% if a Library, a University and a \
 Research Lab are all present in the same city, increasing to 300% \
-once the Great Library, Isaac Newton's College, and the Internet have \
+once the Tablets of Sippar, Isaac Newton's College, and the Internet have \
 all been built.\
 ")
 
@@ -1563,10 +1582,51 @@ sound		= "b_temple"
 sound_alt	= "b_generic"
 sound_alt2      = "-"
 helptext	= _("\
+Every temple is built upon the Primeval Hill: the sanctuary is a copy\
+ of the Mount of Glory at the pole, where the god sits in his\
+ enclosure. Hatshepsut called Karnak \"the Mount of Glory upon earth\",\
+ the oldest temple of Sumer was Ekur, \"the mountain house\", and the\
+ worshipper cries, \"O very high mountain! I hold myself in thy\
+ enclosure.\"\
+"), _("\
 Makes one unhappy citizen content. The Mysticism advance doubles \
 this effect (except under a Communist government). With both Mysticism \
 and the Temple of Artemis, 4 citizens are made content (3 under \
 Communism). Does not affect citizens made unhappy by aggression.\
+")
+
+[building_sacred_pillar]
+name		= _("Sacred Pillar")
+genus		= "Improvement"
+reqs	=
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Polytheism", "Player", TRUE, FALSE, FALSE
+    }
+graphic         = "b.sacred_pillar"
+graphic_alt     = "b.temple"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range"
+      "Tech", "Theology", "Player"
+    }
+build_cost	= 30
+upkeep		= 1
+sabotage	= 100
+sound		= "b_temple"
+sound_alt	= "b_generic"
+sound_alt2      = "-"
+helptext	= _("\
+A standing stone or carved post set up in the market place, the pillar\
+ of the sky in little: the Djed of Osiris that holds up the disc of Ra;\
+ the Hammanim of Arabia, which carried the disc of the god; the linga\
+ crowned with a golden star; the yupa of the Vedic sacrifice: \"With\
+ thy crest thou hast touched the sky; with thy middle thou hast filled\
+ the air; with thy foot thou hast steadied the earth. Here is\
+ stability... Here is joy.\"\
+"), _("\
+Makes one unhappy citizen content. The old pillars are thrown down\
+ when Apostolic Christianity comes.\
 ")
 
 [building_university]
@@ -1598,7 +1658,7 @@ by 100% once Isaac Newton's College has been built by any player.\
 ; /* xgettext:no-c-format */
 _("\
 The total bonus is 100% if a Library and a University are present \
-together in the same city, increasing to 200% once the Great Library and \
+together in the same city, increasing to 200% once the Tablets of Sippar and \
 Isaac Newton's College have both been built.\
 ")
 
@@ -1688,12 +1748,19 @@ sound		= "w_colossus"
 sound_alt	= "w_generic"
 sound_alt2      = "-"
 helptext	= _("\
+A giant of bronze in the image of Helios - and Helios, the oldest\
+ Greek astronomers said, was first the name of the planet Saturn, \"the\
+ star of Helios\", before copyists corrected it to Kronos. The Colossus\
+ remembers the giant who stood in the sky, and the god who ruled \"from\
+ the summit of Olympus\".\
+"), _("\
 Each tile around the city where this wonder is built that is already\
  generating some trade produces one extra trade resource.\
 ")
 
 [building_copernicus_observatory]
-name		= _("Copernicus' Observatory")
+name		= _("Pillars of Seth")
+rule_name	= "Copernicus' Observatory"
 genus		= "GreatWonder"
 reqs	=
     { "type", "name", "range", "present", "survives", "quiet"
@@ -1714,6 +1781,17 @@ sound		= "w_copernicus_observatory"
 sound_alt	= "w_generic"
 sound_alt2      = "-"
 helptext	= _("\
+The children of Seth, says Josephus, were the first to study the\
+ heavenly bodies and their order. Because Adam had foretold that the\
+ world would be destroyed once by the force of fire and once by the\
+ violence and quantity of water, they made two pillars, one of brick\
+ and one of stone, and wrote their discoveries upon both, so that if\
+ the brick were washed away the stone would remain to teach mankind.\
+ The stone one, he says, stood in the land of Siriad in his own day.\
+"), _("\
+In this world the Flood spares no city: whoever would keep the wisdom\
+ of the Pillars must carry it in living memory.\
+"), _("\
 Each tile worked by the city where this wonder is built produces \
 one extra research point.\
 ")
@@ -1804,7 +1882,8 @@ pollution associated with a single building in each of your cities.\
 ")
 
 [building_great_library]
-name		= _("Great Library")
+name		= _("Tablets of Sippar")
+rule_name	= "Great Library"
 genus		= "GreatWonder"
 reqs	=
     { "type", "name", "range", "present", "survives", "quiet"
@@ -1825,6 +1904,14 @@ sound		= "w_great_library"
 sound_alt	= "w_generic"
 sound_alt2      = "-"
 helptext	= _("\
+Before the Flood, says the Babylonian priest Berossus, the god Kronos\
+ appeared to Xisuthrus in a dream, warned him that mankind would be\
+ destroyed by a deluge, and commanded him to bury all writings - \"the\
+ beginnings, the middles and the ends\" - at Sippar, the city of the\
+ Sun. When the waters had gone down his people returned, dug up the\
+ tablets and taught their wisdom to mankind anew. The Tablets of Sippar\
+ are the knowledge of the old world, recovered.\
+"), _("\
 Gives an immediate technology advance to the player that builds it, \
 and thereafter 4 extra research points every turn to its city.\
 "), _("\
@@ -1833,7 +1920,8 @@ for every player.\
 ")
 
 [building_great_wall]
-name		= _("Great Wall")
+name		= _("Wall of Erech")
+rule_name	= "Great Wall"
 genus		= "GreatWonder"
 reqs	=
     { "type", "name", "range", "present", "survives", "quiet"
@@ -1855,6 +1943,14 @@ sound_alt	= "w_generic"
 sound_alt2      = "-"
 ; /* xgettext:no-c-format */
 helptext	= _("\
+\"Erech, the handiwork of the gods, the great wall touching the sky.\"\
+ Climb the wall of Uruk, says the epic of Gilgamesh, and look: \"Is not\
+ its brickwork of burnt brick? Did not the Seven Sages lay its\
+ foundations?\" - the Seven Sages who came up out of the sea before the\
+ Flood. Asgard too had its wall, and Midgard was ringed by the serpent\
+ \"Stretcher-round-the-World\". The great wall is the band that rings\
+ the god, brought down to earth.\
+"), _("\
 Increases the defense of all your cities by adding a +50% bonus to \
 its units' intrinsic defense strength against land units (this is cumulative \
 with any City Walls), and preventing the loss of population which occurs \
@@ -1862,7 +1958,8 @@ when a defending unit is defeated by a land unit.\
 ")
 
 [building_hanging_gardens]
-name		= _("Hanging Gardens")
+name		= _("Gardens of Dilmun")
+rule_name	= "Hanging Gardens"
 genus		= "GreatWonder"
 reqs	=
     { "type", "name", "range", "present", "survives", "quiet"
@@ -1883,6 +1980,14 @@ sound		= "w_hanging_gardens"
 sound_alt	= "w_generic"
 sound_alt2      = "-"
 helptext	= _("\
+\"In Dilmun the raven croaked not... the lion mangled not, the wolf\
+ snatched not the lamb.\" Dilmun, \"the pure place\", \"the place where\
+ the sun rises\", was the paradise of Sumer, where there was no\
+ sickness and no old age; Eridu, the first city to receive kingship\
+ from heaven, was \"teeming with fertility\", \"the house built of\
+ silver, adorned with lapis lazuli\". The Gardens of Dilmun are the\
+ memory of the Garden, kept green by a people that has lost it.\
+"), _("\
 Makes one unhappy citizen content in every city of the player that \
 owns it (not including citizens unhappy about aggression). This wonder \
 also makes two content citizens happy in the city where it is located \
@@ -2028,7 +2133,8 @@ Upgrades one obsolete unit per game turn.\
 ")
 
 [building_lighthouse]
-name		= _("Lighthouse")
+name		= _("Great Boat of Heaven")
+rule_name	= "Lighthouse"
 genus		= "GreatWonder"
 reqs	=
     { "type", "name", "range", "present", "survives", "quiet"
@@ -2050,6 +2156,15 @@ sound		= "w_lighthouse"
 sound_alt	= "w_generic"
 sound_alt2      = "-"
 helptext	= _("\
+Magula-anna, \"Great Boat of Heaven\", the Sumerians called the ship\
+ of their gods; the Egyptians saw the gods ride round the sky in the\
+ Sektet and Atet boats: \"Hail, Only One! behold thou art in the Sektet\
+ boat as it goeth round about the Mount of Glory.\" After the Flood the\
+ shipwrights of this city build on the pattern of the Ark and of the\
+ boat in the sky, and the god's promise goes with every hull: \"Every\
+ god who is on the border of your enclosure is on the path of your\
+ boat.\"\
+"), _("\
 Gives all your sea units 1 additional movement point (except Triremes \
 while moving on rivers). Makes all your new sea units veterans (for all \
 your cities).\
@@ -2107,7 +2222,8 @@ sound_alt2      = "-"
 ;helptext	=
 
 [building_marco_polos_embassy]
-name		= _("Marco Polo's Embassy")
+name		= _("Mount of Congregation")
+rule_name	= "Marco Polo's Embassy"
 genus		= "GreatWonder"
 reqs	=
     { "type", "name", "range", "present", "survives", "quiet"
@@ -2128,6 +2244,14 @@ sound		= "w_marco_polos_embassy"
 sound_alt	= "w_generic"
 sound_alt2      = "-"
 helptext	= _("\
+\"I will ascend into heaven, I will exalt my throne above the stars of\
+ God: I will sit also upon the mount of the congregation, in the sides\
+ of the north\" (Isaiah 14:13). The gods assembled on the mountain at\
+ the pole - Zaphon of Canaan, Olympus, Meru, Kwen-lun, Hara Berezaiti\
+ \"around which the many stars revolve\" - and every people sent its\
+ word there. Whoever raises its copy on earth hears the speech of all\
+ peoples.\
+"), _("\
 The player who owns it gets an embassy with all players.\
 "), _("\
 TIP: if you're behind in research, this can help you catch up, by \
@@ -2191,6 +2315,11 @@ At Delphi the god speaks through his priestess, and the people of every\
 The Oracle falls silent when Subjective Consciousness comes: once people\
  hear their own thoughts as their own, the voice of the god is heard no\
  more. An Oracle standing when the Flood comes is lost with its city.\
+"), _("\
+Delphi was the omphalos, the navel of the earth, and \"the womb\".\
+ There was kept the stone that Rhea gave Kronos to swallow in place of\
+ his son, which he spewed up again; it was anointed with oil every day,\
+ and at the festivals wrapped in raw wool.\
 ")
 
 [building_statue_of_zeus]
@@ -2249,6 +2378,13 @@ sound		= "w_oracle"
 sound_alt	= "w_generic"
 sound_alt2      = "-"
 helptext	= _("\
+\"What man is there that knoweth not how that the city of the\
+ Ephesians is a worshipper of the great goddess Diana, and of the image\
+ which fell down from Jupiter?\" (Acts 19:35). The image of Artemis at\
+ Ephesus was a stone fallen from the sky, like the stone of Kronos at\
+ Delphi and the black stone of the Ka'ba; her temple housed a goddess\
+ come down from heaven.\
+"), _("\
 Makes 2 additional unhappy citizens content in every city with \
 a Temple. Does not affect citizens made unhappy by aggression.\
 ")
@@ -2275,11 +2411,701 @@ sound		= "w_pyramids"
 sound_alt	= "w_generic"
 sound_alt2      = "-"
 helptext	= _("\
+The pyramid is the Primeval Hill made by hands, and its gilded\
+ capstone is the Benben, the stone on which the god first came to rest.\
+ From the king's chamber a narrow shaft points north, to the\
+ imperishable stars that circle the pole - \"May your face be in the\
+ north of the sky,\" the dead king is told - so that he may join the\
+ god who never sets: \"When Pepi standeth upon the north of heaven with\
+ Ra, he becometh the lord of the universe.\"\
+"), _("\
 Each tile around the city where this wonder is built that is already \
 generating some shield output produces one extra shield resource. \
 Under Despotism or Tribal governments, the Pyramids cancel the penalty \
 to worked tiles with output greater than 2 (for all kinds of output), \
 as if all your cities were always celebrating.\
+")
+
+[building_primeval_hill]
+name		= _("Primeval Hill")
+genus		= "GreatWonder"
+reqs	=
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Polytheism", "Player", TRUE, FALSE, FALSE
+      "Tech", "Masonry", "Player", TRUE, FALSE, FALSE
+    }
+graphic         = "b.primeval_hill"
+graphic_alt     = "b.pyramids"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range", "survives"
+      "Tech", "Theology", "Player", FALSE
+    }
+build_cost	= 180
+upkeep		= 0
+sabotage	= 0
+sound		= "w_generic"
+sound_alt	= "w_generic"
+sound_alt2      = "-"
+helptext	= _("\
+\"I am the Primeval Hill of the land in the midst of the sea.\" The\
+ first land to rise out of the waters of the beginning was a hill under\
+ the god, and the god's mountain stands at the pole for ever: the Mount\
+ of Glory of Egypt, the khut, whose name was mistranslated \"horizon\";\
+ Meru, the golden, three-peaked lotus-mountain of India; Kwen-lun, the\
+ Pearl Mountain, \"Great Peak of Perfect Harmony\"; Hara Berezaiti;\
+ Colhuacan, the White Mountain; Coatepetl, the Serpent Mountain. \"O\
+ very high mountain! I hold myself in thy enclosure.\"\
+"), _("\
+Whoever raises the Primeval Hill on earth makes every temple a copy of\
+ it. Every city of yours with a Temple has one more content citizen,\
+ and every Hills tile your cities work yields one extra shield.\
+"), _("\
+Built before the Flood, it is lost with its city when the waters come,\
+ and no one may raise it again.\
+")
+
+[building_foundation_stone]
+name		= _("Foundation Stone")
+genus		= "GreatWonder"
+reqs	=
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Masonry", "Player", TRUE, FALSE, FALSE
+      "Tech", "Mysticism", "Player", TRUE, FALSE, FALSE
+    }
+graphic         = "b.foundation_stone"
+graphic_alt     = "b.mausoleum"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range", "survives"
+    }
+build_cost	= 200
+upkeep		= 0
+sabotage	= 0
+sound		= "w_generic"
+sound_alt	= "w_generic"
+sound_alt2      = "-"
+helptext	= _("\
+The first solid thing in the world, the stone where the four corners\
+ meet: the Benben of Heliopolis, on which the Bennu bird alighted at\
+ the beginning; the Ebhen Shetiyyah, which the rabbis said came from\
+ the Garden of Eden, and from under which \"all sweet water comes\";\
+ the Stone of the Divisions on the hill of Uisneach, where the\
+ provinces of Ireland meet. Saturn himself is the Foundation Stone, and\
+ the city that holds its copy is a navel of the world.\
+"), _("\
+The city becomes a second centre of government: waste and corruption\
+ in your other cities are reckoned by their distance from it or from\
+ your Palace, whichever is nearer. Its sweet water gives two extra food\
+ on the city centre.\
+"), _("\
+Built before the Flood, it is lost with its city when the waters come,\
+ and no one may raise it again.\
+")
+
+[building_mooring_post]
+name		= _("Great Mooring Post")
+genus		= "GreatWonder"
+reqs	=
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Horseback Riding", "Player", TRUE, FALSE, FALSE
+      "Tech", "Bronze Working", "Player", TRUE, FALSE, FALSE
+    }
+graphic         = "b.mooring_post"
+graphic_alt     = "b.colossus"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range", "survives"
+      "Tech", "Chivalry", "Player", FALSE
+    }
+build_cost	= 160
+upkeep		= 0
+sabotage	= 0
+sound		= "w_generic"
+sound_alt	= "w_generic"
+sound_alt2      = "-"
+helptext	= _("\
+Mena-uret, the Great Mooring Post, the Egyptians called the pillar of\
+ the sky, to which the revolving lights are tied; the word, men said,\
+ lives on in \"minaret\". The Sumerians named it DIM.GAL, \"great\
+ binding post\", the \"bond of heaven and earth\", held by Ninurta; the\
+ peoples of Siberia the Golden Horse Post and the Mighty Tethering\
+ Post: \"There is a mill which grinds by itself... a golden pole with a\
+ golden cage on top which is also the Nail of the North.\"\
+"), _("\
+The horses of heaven run round their post, and the horses of earth run\
+ the better for it: all your Horses, Chariots and Mammoths have one\
+ extra move. It loses its power when Chivalry comes.\
+"), _("\
+Built before the Flood, it is lost with its city when the waters come,\
+ and no one may raise it again.\
+")
+
+[building_frodis_mill]
+name		= _("Frodi's Mill")
+genus		= "GreatWonder"
+reqs	=
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "The Wheel", "Player", TRUE, FALSE, FALSE
+      "Tech", "Currency", "Player", TRUE, FALSE, FALSE
+    }
+graphic         = "b.frodis_mill"
+graphic_alt     = "b.marco_polos_embassy"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range", "survives"
+    }
+build_cost	= 220
+upkeep		= 0
+sabotage	= 0
+sound		= "w_generic"
+sound_alt	= "w_generic"
+sound_alt2      = "-"
+helptext	= _("\
+In the days of Frodi - Saturn, under a Danish name - there was such\
+ peace that a gold ring lay untouched on Jelling heath. Frodi owned the\
+ mill Grotti, which ground whatever its grinder asked: gold, peace and\
+ plenty. He set two giant maidens, Fenja and Menja, to turn it, and\
+ gave them no longer rest than the cuckoo is silent. So they ground out\
+ an army against him: the sea-king Mysing slew Frodi and carried off\
+ the mill, and bade it grind salt until his ship sank. The mill grinds\
+ on at the bottom of the sea, which is why the sea is salt; the Finns\
+ called it the Sampo, with its \"lid of many colours\", and it too was\
+ broken.\
+"), _("\
+Every worked tile of the city that already yields food yields one\
+ more, and the city's gold is increased by half. Frodi's Peace lies on\
+ all your cities: in each, one unit abroad causes no unhappiness. But\
+ the grinders are not content: two citizens of the mill's city are made\
+ unhappy.\
+"), _("\
+Built before the Flood, it is lost with its city when the waters come,\
+ and no one may raise it again.\
+")
+
+[building_kala_cakra]
+name		= _("Kala-cakra")
+genus		= "GreatWonder"
+reqs	=
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Mathematics", "Player", TRUE, FALSE, FALSE
+      "Tech", "Astronomy", "Player", TRUE, FALSE, FALSE
+    }
+graphic         = "b.kala_cakra"
+graphic_alt     = "b.copernicus_observatory"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range", "survives"
+    }
+build_cost	= 220
+upkeep		= 0
+sabotage	= 0
+sound		= "w_generic"
+sound_alt	= "w_generic"
+sound_alt2      = "-"
+helptext	= _("\
+Kala is Time, and Kala is Saturn: Mahakala, \"Great Saturn\" and\
+ \"Great Time\"; Kronos who is Chronos; Zurvan, \"King and Lord of the\
+ Long Dominion\"; Aion, the age. Brahma turns the Kala-cakra, the Wheel\
+ of Time, and the ages roll out from under it. \"We call him Saturnus\
+ because he saturates himself with years.\"\
+"), _("\
+Learning flows from the wheel: the city's science is increased by\
+ half. But Kala is also death - Yama, Daruna \"the terrible\", Kronos\
+ who devoured his children - and plague strikes the city half again as\
+ readily.\
+"), _("\
+Built before the Flood, it is lost with its city when the waters come,\
+ and no one may raise it again.\
+")
+
+[building_sky_pole]
+name		= _("Sky Pole")
+genus		= "GreatWonder"
+reqs	=
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Woodworking", "Player", TRUE, FALSE, FALSE
+      "Tech", "Polytheism", "Player", TRUE, FALSE, FALSE
+    }
+graphic         = "b.sky_pole"
+graphic_alt     = "b.statue_of_zeus"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range", "survives"
+      "Tech", "Theology", "Player", FALSE
+    }
+build_cost	= 150
+upkeep		= 0
+sabotage	= 0
+sound		= "w_generic"
+sound_alt	= "w_generic"
+sound_alt2      = "-"
+helptext	= _("\
+The Kwakiutl raised Kalakuyuwish, the pole that holds up the sky; the\
+ Saxons Irminsul, \"the universal pillar that holds up all things\",\
+ which Charlemagne cut down; the Delaware set a great post in the\
+ middle of the Big House; the Lapps prayed to Veralden Tshould, the\
+ pillar of the world. The Celts told Alexander they feared only one\
+ thing: that the sky might fall.\
+"), _("\
+While the pole stands the sky is held up: every city of yours on the\
+ same continent has one more content citizen. It is thrown down when\
+ Apostolic Christianity comes.\
+"), _("\
+Built before the Flood, it is lost with its city when the waters come,\
+ and no one may raise it again.\
+")
+
+[building_garden_of_hetep]
+name		= _("Garden of Hetep")
+genus		= "GreatWonder"
+reqs	=
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Pottery", "Player", TRUE, FALSE, FALSE
+      "Tech", "Polytheism", "Player", TRUE, FALSE, FALSE
+    }
+graphic         = "b.garden_of_hetep"
+graphic_alt     = "b.hanging_gardens"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range", "survives"
+    }
+build_cost	= 200
+upkeep		= 0
+sabotage	= 0
+sound		= "w_generic"
+sound_alt	= "w_generic"
+sound_alt2      = "-"
+helptext	= _("\
+Sekhet Hetepet, the Garden of Offerings, the Field of Abundance, where\
+ Osiris dwells \"permanent among the imperishable stars\" and the\
+ blessed eat \"the bread of eternity\" and drink \"the beer of\
+ everlastingness\". Hetep is rest and peace: \"Homage to thee, O thou\
+ who art in peace... thou wakest in peace.\"\
+"), _("\
+Every tile the city works yields one extra food. But those who dwell\
+ in Hetep are at rest and do not toil: the city's shields are reduced\
+ by a quarter.\
+"), _("\
+Built before the Flood, it is lost with its city when the waters come,\
+ and no one may raise it again.\
+")
+
+[building_city_of_enoch]
+name		= _("City of Enoch")
+genus		= "GreatWonder"
+reqs	=
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Masonry", "Player", TRUE, FALSE, FALSE
+      "Tech", "Bronze Working", "Player", TRUE, FALSE, FALSE
+    }
+graphic         = "b.city_of_enoch"
+graphic_alt     = "b.great_wall"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range", "survives"
+    }
+build_cost	= 200
+upkeep		= 0
+sabotage	= 0
+sound		= "w_generic"
+sound_alt	= "w_generic"
+sound_alt2      = "-"
+helptext	= _("\
+\"And Cain knew his wife; and she conceived, and bare Enoch: and he\
+ builded a city, and called the name of the city, after the name of his\
+ son, Enoch\" (Genesis 4:17). Cain, says Josephus, was the first to fix\
+ boundaries about lands and to wall a city, and he grew rich by rapine\
+ and violence. The Sumerians remembered Eridu: \"When kingship was\
+ lowered from heaven, the kingship was in Eridu.\"\
+"), _("\
+The first city may grow four sizes beyond what its aqueducts allow,\
+ and its shields are increased by a quarter. But \"the Lord set a mark\
+ upon Cain\": every turn the rulers of other peoples (those played by\
+ the computer) think worse of its builder.\
+"), _("\
+Built before the Flood, it is lost with its city when the waters come,\
+ and no one may raise it again.\
+")
+
+[building_forge_of_tubal_cain]
+name		= _("Forge of Tubal-cain")
+genus		= "GreatWonder"
+reqs	=
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Iron Working", "Player", TRUE, FALSE, FALSE
+    }
+graphic         = "b.forge_of_tubal_cain"
+graphic_alt     = "b.colossus"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range", "survives"
+      "Tech", "Gunpowder", "Player", FALSE
+    }
+build_cost	= 180
+upkeep		= 0
+sabotage	= 0
+sound		= "w_generic"
+sound_alt	= "w_generic"
+sound_alt2      = "-"
+helptext	= _("\
+\"Tubal-cain, an instructer of every artificer in brass and iron\"\
+ (Genesis 4:22), was the son of Lamech the boaster, of the line of\
+ Cain. Smiths were uncanny folk: Hephaestus was lame, like Shani,\
+ Saturn the lame; iron was the metal of heaven and the bones of Set.\
+ \"The earth also was corrupt before God, and the earth was filled with\
+ violence.\"\
+"), _("\
+All new military land units of yours begin one level more experienced.\
+ But every city of yours has one more unhappy citizen. Its fires go out\
+ when Gunpowder comes.\
+"), _("\
+Built before the Flood, it is lost with its city when the waters come,\
+ and no one may raise it again.\
+")
+
+[building_stone_of_fal]
+name		= _("Stone of Fál")
+genus		= "GreatWonder"
+reqs	=
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Ceremonial Burial", "Player", TRUE, FALSE, FALSE
+      "Tech", "Code of Laws", "Player", TRUE, FALSE, FALSE
+    }
+graphic         = "b.stone_of_fal"
+graphic_alt     = "b.mausoleum"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range", "survives"
+    }
+build_cost	= 180
+upkeep		= 0
+sabotage	= 0
+sound		= "w_generic"
+sound_alt	= "w_generic"
+sound_alt2      = "-"
+helptext	= _("\
+The Tuatha Dé Danann, \"the people of the goddess Anu\", came to\
+ Ireland from heaven - or from the four cities of the islands in the\
+ north of the world, Falias, Gorias, Findias and Murias, where they had\
+ learned their wisdom - bringing four treasures. From Falias came the\
+ Lia Fáil, the Stone of Destiny, which cried out beneath the rightful\
+ king. On it the kings of Tara were made, in Meadhon, the Land of the\
+ Middle.\
+"), _("\
+The rightful ruler is never in doubt: there is no anarchy when you\
+ change your government, your people is far less likely to split in\
+ civil war when its capital falls, and your cities cost twice as much\
+ to incite. Two citizens of the city that keeps the stone are made\
+ content.\
+"), _("\
+After the Flood its heir is the Stone of Light. Built before the\
+ Flood, it is lost with its city when the waters come, and no one may\
+ raise it again.\
+")
+
+[building_spear_of_lug]
+name		= _("Spear of Lug")
+genus		= "GreatWonder"
+reqs	=
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Warrior Code", "Player", TRUE, FALSE, FALSE
+      "Tech", "Mysticism", "Player", TRUE, FALSE, FALSE
+    }
+graphic         = "b.spear_of_lug"
+graphic_alt     = "b.statue_of_zeus"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range", "survives"
+    }
+build_cost	= 180
+upkeep		= 0
+sabotage	= 0
+sound		= "w_generic"
+sound_alt	= "w_generic"
+sound_alt2      = "-"
+helptext	= _("\
+The Tuatha Dé Danann, \"the people of the goddess Anu\", came to\
+ Ireland from heaven - or from the four cities of the islands in the\
+ north of the world, Falias, Gorias, Findias and Murias, where they had\
+ learned their wisdom - bringing four treasures. From Gorias came the\
+ spear of Lug, god of thunder: \"never was a battle lost by him who\
+ brandished it.\" It hurled thunder and burned with a fire that had to\
+ be quenched, lest it consume its bearer.\
+"), _("\
+Your military land units attack with a quarter more strength.\
+"), _("\
+After the Flood its heir is the Bleeding Lance. Built before the\
+ Flood, it is lost with its city when the waters come, and no one may\
+ raise it again.\
+")
+
+[building_sword_of_nuadu]
+name		= _("Sword of Nuadu")
+genus		= "GreatWonder"
+reqs	=
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Warrior Code", "Player", TRUE, FALSE, FALSE
+      "Tech", "Bronze Working", "Player", TRUE, FALSE, FALSE
+    }
+graphic         = "b.sword_of_nuadu"
+graphic_alt     = "b.king_richards_crusade"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range", "survives"
+    }
+build_cost	= 180
+upkeep		= 0
+sabotage	= 0
+sound		= "w_generic"
+sound_alt	= "w_generic"
+sound_alt2      = "-"
+helptext	= _("\
+The Tuatha Dé Danann, \"the people of the goddess Anu\", came to\
+ Ireland from heaven - or from the four cities of the islands in the\
+ north of the world, Falias, Gorias, Findias and Murias, where they had\
+ learned their wisdom - bringing four treasures. From Findias came the\
+ invincible and inexorable sword of Nuadu, king of the Tuatha: once\
+ drawn from its sheath, none escaped it and none could stand against\
+ it.\
+"), _("\
+Your military land units rise in experience half again as readily\
+ after battle.\
+"), _("\
+After the Flood its heir is the Sword of David. Built before the\
+ Flood, it is lost with its city when the waters come, and no one may\
+ raise it again.\
+")
+
+[building_cauldron_of_the_dagda]
+name		= _("Cauldron of the Dagda")
+genus		= "GreatWonder"
+reqs	=
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Pottery", "Player", TRUE, FALSE, FALSE
+      "Tech", "Bronze Working", "Player", TRUE, FALSE, FALSE
+    }
+graphic         = "b.cauldron_of_the_dagda"
+graphic_alt     = "b.hanging_gardens"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range", "survives"
+    }
+build_cost	= 180
+upkeep		= 0
+sabotage	= 0
+sound		= "w_generic"
+sound_alt	= "w_generic"
+sound_alt2      = "-"
+helptext	= _("\
+The Tuatha Dé Danann, \"the people of the goddess Anu\", came to\
+ Ireland from heaven - or from the four cities of the islands in the\
+ north of the world, Falias, Gorias, Findias and Murias, where they had\
+ learned their wisdom - bringing four treasures. From Murias came the\
+ cauldron of the Dagda, the Good God, which could satisfy any number of\
+ warriors: no company ever went from it unsatisfied.\
+"), _("\
+Every city of yours gets one extra food on its centre tile, and two of\
+ each city's units are fed free of food upkeep.\
+"), _("\
+After the Flood its heir is the Grail. Built before the Flood, it is\
+ lost with its city when the waters come, and no one may raise it\
+ again.\
+")
+
+[building_tower_of_babel]
+name		= _("Tower of Babel")
+genus		= "GreatWonder"
+reqs	=
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Construction", "Player", TRUE, FALSE, FALSE
+      "Tech", "Monarchy", "Player", TRUE, FALSE, FALSE
+    }
+graphic         = "b.tower_of_babel"
+graphic_alt     = "b.lighthouse"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range", "survives"
+      "Tech", "Philosophy", "Player", FALSE
+    }
+build_cost	= 300
+upkeep		= 0
+sabotage	= 0
+sound		= "w_generic"
+sound_alt	= "w_generic"
+sound_alt2      = "-"
+helptext	= _("\
+\"And the whole earth was of one language, and of one speech... And\
+ they said, Go to, let us build us a city and a tower, whose top may\
+ reach unto heaven; and let us make us a name, lest we be scattered\
+ abroad upon the face of the whole earth\" (Genesis 11). Nimrod, \"a\
+ mighty hunter before the Lord\", began his kingdom at Babel; he built\
+ the tower, says Josephus, too high for the waters to reach, should God\
+ drown the world again. The Babylonians called their tower Etemenanki,\
+ \"House of the Foundation of Heaven and Earth\"; in Mexico the giant\
+ Xelhua raised the great pyramid of Cholula after the flood to reach\
+ the sky, until the gods hurled fire upon it.\
+"), _("\
+\"Go to, let us go down, and there confound their language, that they\
+ may not understand one another's speech.\" The tower makes a name: the\
+ city's shields are increased by half, and every city of yours has one\
+ more content citizen. But its builders' tongue is confounded: they can\
+ hold no diplomacy with any other people, and their people is much\
+ more likely to be scattered in civil war if its capital falls. The\
+ confusion passes when Subjective Consciousness comes, and so does the\
+ tower's glory.\
+")
+
+[building_island_of_fire]
+name		= _("Island of Fire")
+genus		= "GreatWonder"
+reqs	=
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Seafaring", "Player", TRUE, FALSE, FALSE
+      "TerrainClass", "Oceanic", "Adjacent", TRUE, FALSE, FALSE
+    }
+graphic         = "b.island_of_fire"
+graphic_alt     = "b.lighthouse"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range", "survives"
+    }
+build_cost	= 200
+upkeep		= 0
+sabotage	= 0
+sound		= "w_generic"
+sound_alt	= "w_generic"
+sound_alt2      = "-"
+helptext	= _("\
+The Island of Fire, the Egyptians said, was where the gods were born\
+ and the first light came forth, beyond the waters of the beginning.\
+ The Greeks put Ogygia, the island of Kronos, far in the northern sea,\
+ and Hesiod said that Kronos rules the Isles of the Blessed; of the\
+ isle that Maelduin found, \"around the island was a fiery rampart, and\
+ it was ever wont to turn around and about it.\" After the Flood the\
+ sea is wide, and a holy island is its harbour.\
+"), _("\
+Every ocean tile the city works yields one extra shield and one extra\
+ trade, and its fiery rampart doubles the defence of the city against\
+ ships.\
+")
+
+[building_el_caracol]
+name		= _("El Caracol")
+genus		= "GreatWonder"
+reqs	=
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Astronomy", "Player", TRUE, FALSE, FALSE
+      "Tech", "Map Making", "Player", TRUE, FALSE, FALSE
+    }
+graphic         = "b.el_caracol"
+graphic_alt     = "b.copernicus_observatory"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range", "survives"
+    }
+build_cost	= 220
+upkeep		= 0
+sabotage	= 0
+sound		= "w_generic"
+sound_alt	= "w_generic"
+sound_alt2      = "-"
+helptext	= _("\
+The round tower of Chichen Itza, which the Spaniards called the Snail,\
+ belonged to Quetzalcoatl in his form as Ehecatl, the wind: \"Lord of\
+ the four winds\", Yahualli Ehecatl, \"Wheel of the Winds\", whose\
+ emblem was the conch, the jewel of the wind. From its windows the\
+ watchers followed the Great Star, and the god who punished men with\
+ whirlwinds and waterspouts.\
+"), _("\
+All your cities see further, and the watchers add three to the city's\
+ science.\
+")
+
+[building_roma_quadrata]
+name		= _("Roma Quadrata")
+genus		= "GreatWonder"
+reqs	=
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Construction", "Player", TRUE, FALSE, FALSE
+      "Tech", "Map Making", "Player", TRUE, FALSE, FALSE
+    }
+graphic         = "b.roma_quadrata"
+graphic_alt     = "b.great_wall"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range", "survives"
+    }
+build_cost	= 200
+upkeep		= 0
+sabotage	= 0
+sound		= "w_generic"
+sound_alt	= "w_generic"
+sound_alt2      = "-"
+helptext	= _("\
+Every city is a copy of the quartered circle of the sky. Romulus dug a\
+ pit at the centre, the mundus, threw in first fruits and earth from\
+ his men's homelands, and ploughed the sacred furrow round it; Ekbatana\
+ was ringed by seven walls painted in the colours of the planets, the\
+ king in the middle; Cuzco was the navel of the earth, from which four\
+ roads ran to the four quarters of the empire of Tawantinsuyu.\
+"), _("\
+Order flows from a city built like the sky: waste and corruption in\
+ all your cities are reduced by a quarter. But Remus leapt the furrow\
+ and was slain - \"So perish whoever else shall leap over my walls!\" -\
+ and one citizen of the city is unhappy for it.\
+")
+
+[building_ziggurat_of_the_seven_bonds]
+name		= _("Ziggurat of the Seven Bonds")
+genus		= "GreatWonder"
+reqs	=
+    { "type", "name", "range", "present", "survives", "quiet"
+      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
+      "Tech", "Astronomy", "Player", TRUE, FALSE, FALSE
+      "Tech", "Writing", "Player", TRUE, FALSE, FALSE
+    }
+graphic         = "b.ziggurat_of_the_seven_bonds"
+graphic_alt     = "b.pyramids"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range", "survives"
+      "Tech", "Theology", "Player", FALSE
+    }
+build_cost	= 250
+upkeep		= 0
+sabotage	= 0
+sound		= "w_generic"
+sound_alt	= "w_generic"
+sound_alt2      = "-"
+helptext	= _("\
+E-ur-imin-an-ki, \"House of the Seven Bonds of Heaven and Earth\", was\
+ the tower of Borsippa, built in seven stages for the seven wandering\
+ lights; at Nippur the temple was Dur-an-ki, \"Bond of Heaven and\
+ Earth\". Its priests wrote down the omens of the sky on tablets,\
+ against the day when the gods should stir again: \"Lu-Bat Sag-Us\",\
+ they wrote of Saturn, \"the steady planet\".\
+"), _("\
+Every Temple of yours keeps a priest who reads the sky: each city with\
+ a Temple gains two science. It is abandoned when Apostolic\
+ Christianity comes.\
 ")
 
 [building_internet]
