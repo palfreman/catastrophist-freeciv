@@ -21,6 +21,8 @@ pkgdata_DATA =          	\
 	snake.spec		\
 	monk.png		\
 	monk.spec		\
+	mammoth.png		\
+	mammoth.spec		\
 	prophet.png		\
 	prophet.spec		\
 	horse.png		\

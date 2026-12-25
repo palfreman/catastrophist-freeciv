@@ -1416,8 +1416,8 @@ reqs          =
       "Tech", "Polytheism", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Dragoons"
-graphic       = "u.elephants"
-graphic_alt   = "u.chariot"
+graphic       = "u.mammoth"
+graphic_alt   = "u.elephants"
 sound_move    = "m_elephants"
 sound_move_alt = "m_generic"
 sound_fight   = "f_elephants"
@@ -1437,12 +1437,14 @@ uk_shield     = 1
 uk_food       = 1
 uk_gold       = 0
 tp_defense    = "Alight"
-flags         = "Male", "Capturer", "ShieldToGold"
+flags         = "Capturer", "ShieldToGold"
 roles         = "DefendOk", "AttackFastStartUnit", "Hunter"
 helptext	= _("\
 Before the Flood the warm north teems with great beasts, and the\
- mammoths of the Saturnian paradise can be tamed and ridden to war:\
- towering, shaggy and terrible, they make powerful shock troops.\
+ mammoths of the Saturnian paradise can be tamed and driven to war:\
+ towering, shaggy and terrible, they make powerful shock troops. A\
+ mammoth is a beast, not a man: it does not count as a man for a city's\
+ growth.\
 "), _("\
 When the waters came the north froze. Mammoths are found locked in the\
  frozen muck that rings the Arctic, with the grass of the old world\
