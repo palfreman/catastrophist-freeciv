@@ -172,10 +172,18 @@ sound_alt   = "g_generic"
 sound_alt2  = "-"
 ai_better   = "Republic"
 
-ruler_male_title = _("Warlord %s")
-ruler_female_title = _("Warlady %s")
+ruler_male_title = _("Patriarch %s")
+ruler_female_title = _("Matriarch %s")
 
 helptext = _("\
+This is the rule of the patriarchs before the Flood: of Seth and\
+ Enosh, of Enoch who walked with God, of Methuselah who lived nine\
+ hundred and sixty-nine years - and of the children of Cain, the\
+ city-builders and smiths. Ten kings reigned before the Flood, said\
+ Berossus, from Alorus to Xisuthrus, among them Alaparos, \"Bull of the\
+ Foundation\"; and they reigned for a hundred and twenty sars, four\
+ hundred and thirty-two thousand years.\
+"), _("\
 Under a Tribal government, you are part ruler of your people. Your\
  control over your citizens is maintained largely by spiritual counsel.\
 "), _("\
@@ -218,12 +226,19 @@ sound_alt   = "g_generic"
 sound_alt2  = "-"
 ai_better   = "Monarchy"
 
-ruler_male_title = _("Chief %s")
-ruler_female_title = _("?female:Chief %s")
+ruler_male_title = _("Mighty Hunter %s")
+ruler_female_title = _("Mighty Huntress %s")
 
 flags = "ShieldToGold"
 
 helptext = _("\
+\"Cush begat Nimrod: he began to be a mighty one in the earth. He was\
+ a mighty hunter before the Lord... And the beginning of his kingdom\
+ was Babel\" (Genesis 10:8-10). Nimrod, says Josephus, changed the\
+ government into tyranny, \"seeing no other way of turning men from the\
+ fear of God, but to bring them into a constant dependence on his\
+ power\".\
+"), _("\
 Under Despotism, you are the absolute ruler of your people.  Your\
  control over your citizens is maintained largely by martial law.\
 "), _("\
@@ -267,6 +282,12 @@ ruler_female_title = _("Queen %s")
 flags = "ShieldToGold"
 
 helptext = _("\
+\"After the flood had swept over, and the kingship had descended from\
+ heaven...\" The king sits on a copy of the throne of the gods and\
+ rules in the name of the Golden Age that is gone: he turns the wheel\
+ of law, builds his city after the pattern of the city in the sky, and\
+ subdues the forces of darkness. \"Every king is a Messiah.\"\
+"), _("\
 Under Monarchy, a king or queen serves as a hereditary figurehead\
  for your government.\
 "), _("\

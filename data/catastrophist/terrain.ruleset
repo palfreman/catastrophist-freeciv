@@ -2089,7 +2089,8 @@ rmact_gfx_alt  = "-"
 rmact_gfx_alt2 = "-"
 
 [extra_gems]
-name           = _("Gems")
+name           = _("Stones of Fire")
+rule_name	= "Gems"
 category       = "Resource"
 causes         = "Resource"
 ;rmcauses       = ""
@@ -2101,6 +2102,12 @@ act_gfx_alt2   = "-"
 rmact_gfx      = "None"
 rmact_gfx_alt  = "-"
 rmact_gfx_alt2 = "-"
+helptext	= _("\
+\"Thou hast been in Eden the garden of God; every precious stone was\
+ thy covering, the sardius, topaz, and the diamond, the beryl, the\
+ onyx, and the jasper... thou hast walked up and down in the midst of\
+ the stones of fire\" (Ezekiel 28:13-14).\
+")
 
 [extra_buffalo]
 name           = _("Buffalo")
@@ -2131,7 +2138,8 @@ rmact_gfx_alt  = "-"
 rmact_gfx_alt2 = "-"
 
 [extra_oasis]
-name           = _("Oasis")
+name           = _("Fountain of the Sun")
+rule_name	= "Oasis"
 category       = "Resource"
 causes         = "Resource"
 ;rmcauses       = ""
@@ -2144,6 +2152,12 @@ rmact_gfx      = "None"
 rmact_gfx_alt  = "-"
 rmact_gfx_alt2 = "-"
 flags          = "AllowsFarmlandOnDesert"
+helptext	= _("\
+At the oasis of Ammon in the Libyan desert was the Fountain of the\
+ Sun, which, Herodotus says, ran lukewarm at dawn, cold at noon, and\
+ boiling hot at midnight - the hour when the old sun of the night shone\
+ brightest. Every spring in the desert remembers it.\
+")
 
 [extra_peat]
 name           = _("Peat")
@@ -2188,7 +2202,8 @@ rmact_gfx_alt  = "-"
 rmact_gfx_alt2 = "-"
 
 [extra_ivory]
-name           = _("Ivory")
+name           = _("Mammoth Ivory")
+rule_name	= "Ivory"
 category       = "Resource"
 causes         = "Resource"
 ;rmcauses       = ""
@@ -2200,6 +2215,11 @@ act_gfx_alt2   = "-"
 rmact_gfx      = "None"
 rmact_gfx_alt  = "-"
 rmact_gfx_alt2 = "-"
+helptext	= _("\
+Tusks of the mammoths of the warm north, frozen in the ice and the\
+ muck when the old world ended. The ivory hunters of Siberia have dug\
+ them out by the ton.\
+")
 
 [extra_silk]
 name           = _("Silk")

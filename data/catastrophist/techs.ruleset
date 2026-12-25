@@ -191,6 +191,11 @@ flags    = ""
 graphic     = "a.pottery"
 graphic_alt = "-"
 helptext = _("\
+\"Make thee an ark of gopher wood; rooms shalt thou make in the ark,\
+ and shalt pitch it within and without with pitch\" (Genesis 6:14). The\
+ carpenter also raises the sacred poles that stand for the pillar of\
+ the sky.\
+"), _("\
 Allows Slaves to build an Ark, a great vessel that will carry its\
  passengers through the Flood. A man (any male military unit) must be on\
  the same square to supervise: if he leaves, the work stops until he\
@@ -198,12 +203,31 @@ Allows Slaves to build an Ark, a great vessel that will carry its\
 ")
 
 [advance_alphabet]
-name     = _("Alphabet")
+name     = _("Words of Power")
+rule_name = "Alphabet"
 req1     = "None"
 req2     = "None"
 flags    = ""
 graphic     = "a.alphabet"
 graphic_alt = "-"
+helptext = _("\
+In the beginning was the Word. In the oldest Egyptian creation texts\
+ the god, alone in the Abyss with \"no place to stand\", spoke - and\
+ his speech was fire: an \"ocean of words\" burst out of him, clouded\
+ the heavens and congealed into the circle of the gods that ring him.\
+ Every letter remembers that fiery speech. \"I have made firm my\
+ name,\" says the god, \"and have preserved it that I may have life\
+ through it.\"\
+"), _("\
+Heka, the magic of words, was for the Egyptians the force by which the\
+ world was made and is held together; the Hebrew sages said that heaven\
+ and earth were engraved with twenty-two letters. A people that knows\
+ the Words of Power may send envoys (Diplomats) to carry its word to\
+ other peoples.\
+"), _("\
+The letters are known before the Flood, but Writing - the keeping of\
+ records against the next doom - must wait until after it.\
+")
 
 [advance_amphibious_warfare]
 name     = _("Amphibious Warfare")
@@ -221,7 +245,14 @@ req2     = "Mathematics"
 flags    = ""
 graphic     = "a.astrology"
 graphic_alt = "a.astronomy"
-helptext = _("Increases units' vision when in fortresses.")
+helptext = _("\
+In the age before the Flood Saturn's light hides the lesser stars. The\
+ astrologer watches the one great light at the pole, its glorious band\
+ and the secondary lights that wheel about it - the Never-Resting Ones,\
+ the Imperishable Stars - and reads in their changes the fates of\
+ kings. \"How can anyone hide from that which never sets?\" asked\
+ Heraclitus.\
+"), _("Increases units' vision when in fortresses.")
 
 [advance_atomic_theory]
 name     = _("Atomic Theory")
@@ -254,7 +285,13 @@ req2     = "Construction"
 flags    = "Bridge"
 graphic     = "a.bridge_building"
 graphic_alt = "-"
-helptext = _("Allows roads to be built on river tiles.")
+helptext = _("\
+The dead of Iran cross the Chinvat Bridge, which springs from the Peak\
+ of Judgement on Hara Berezaiti, the mountain at the pole \"around\
+ which the many stars revolve\": for the just it is broad, for the\
+ wicked as thin as a blade. The Norse saw Bifrost burning between\
+ Midgard and Asgard. Every bridge of wood and stone is a humble copy.\
+"), _("Allows roads to be built on river tiles.")
 
 [advance_bronze_working]
 name     = _("Bronze Working")
@@ -263,6 +300,18 @@ req2     = "None"
 flags    = ""
 graphic     = "a.bronze_working"
 graphic_alt = "-"
+helptext = _("\
+\"And Zillah, she also bare Tubal-cain, an instructer of every\
+ artificer in brass and iron\" (Genesis 4:22). The children of Cain\
+ were the first smiths. The Greeks remembered a whole race of Bronze,\
+ men \"terrible and strong\" who \"loved the lamentable works of Ares\
+ and deeds of violence\", and who \"were destroyed by their own hands\"\
+ (Hesiod).\
+"), _("\
+Bronze is remembered through the Flood only by a people that carries\
+ bronze-armed men (a Phalanx or a Legion) through it in an Ark;\
+ otherwise the craft, and the kingship that rests on it, is forgotten.\
+")
 
 [advance_ceremonial_burial]
 name     = _("Divination")
@@ -277,6 +326,12 @@ In the age before subjective consciousness, the voice of God or the gods\
  is heard directly; signs and omens are read, lots are cast, and the gods\
  are asked for answers at their shrines. Allows Temples, and the Delphic\
  Oracle.\
+"), _("\
+Seers of every people turned to the north: the Hawaiian kilo-kilo\
+ \"turned always to the North when observing the heavens for signs\",\
+ and so did the priests of Israel, Harran, India, Iran, Greece,\
+ Scandinavia and China. Job's God works \"on the left hand\" - the\
+ north - \"but I cannot behold him\".\
 ")
 
 [advance_chemistry]
@@ -296,12 +351,25 @@ graphic     = "a.chivalry"
 graphic_alt = "-"
 
 [advance_code_of_laws]
-name     = _("Code of Laws")
+name     = _("Law of Shamash")
+rule_name = "Code of Laws"
 req1     = "Alphabet"
 req2     = "None"
 flags    = ""
 graphic     = "a.code_of_laws"
 graphic_alt = "-"
+helptext = _("\
+The Babylonians called the planet Saturn the Sun-star: \"Saturn is\
+ Shamash\", say their astronomical tablets, and the sun of our day had\
+ to be written \"Shamash of the day\" to tell the two apart. Shamash\
+ was kittum, justice itself, and Saturn was En-Me Sar-ra, \"Lord of the\
+ Law of the Universe\". Hammurabi carved his laws beneath a picture of\
+ himself receiving them from Shamash enthroned.\
+"), _("\
+Law is the steady star brought down to earth: as Saturn stands\
+ unmoving while the heavens turn about it, so the law stands while men\
+ come and go. Allows Courthouses.\
+")
 
 [advance_combined_arms]
 name     = _("Combined Arms")
@@ -351,6 +419,13 @@ flags    = ""
 graphic     = "a.construction"
 graphic_alt = "-"
 helptext = _("\
+Every city is a copy of the city in the sky: a circle quartered by a\
+ cross, with the king at the crossing. Erech was \"the handiwork of the\
+ gods, the great wall touching the sky\"; of the temple of Kes the hymn\
+ asks, \"Indeed it is a city... who knows its interior?\" The builder\
+ lays out streets toward the four quarters and a wall round the whole,\
+ as Saturn's band rings the four streams of light.\
+"), _("\
 Allows Women, Migrants, Slaves, Engineers, and military infantry \
 units to build forts and fortresses.\
 ")
@@ -362,6 +437,14 @@ req2     = "None"
 flags    = ""
 graphic     = "a.currency"
 graphic_alt = "-"
+helptext = _("\
+Under Saturn, the Romans said, \"slavery and private property were\
+ alike unknown\" - and yet Rome kept its treasury, the aerarium\
+ Saturni, in the temple of Saturn at the foot of the Capitol, which had\
+ once been the Mount of Saturn. Gold is the metal of the Golden Age,\
+ and every coin carries a memory of the time when the earth gave freely\
+ and nothing had to be bought.\
+")
 
 [advance_democracy]
 name     = _("Democracy")
@@ -478,6 +561,15 @@ req2     = "None"
 flags    = ""
 graphic     = "a.horseback_riding"
 graphic_alt = "-"
+helptext = _("\
+The pole of the sky is a tethering post. The peoples of Siberia called\
+ it the Golden Horse Post, the Mighty Tethering Post, the Nail of the\
+ North, to which the horses of heaven are tied and round which they\
+ run; \"the planets turn all around like oxen round the stake,\" says\
+ an Indian book of Dhruva, the Fixed One. Men who have watched the\
+ horses of heaven go round their post learn to break in the horses of\
+ earth.\
+")
 
 [advance_industrialization]
 name     = _("Industrialization")
@@ -496,12 +588,25 @@ graphic_alt = "-"
 helptext = _("Halves the upgrade cost of your units.")
 
 [advance_iron_working]
-name     = _("Iron Working")
+name     = _("Metal of Heaven")
+rule_name = "Iron Working"
 req1     = "Bronze Working"
 req2     = "Warrior Code"
 flags    = ""
 graphic     = "a.iron_working"
 graphic_alt = "-"
+helptext = _("\
+The first iron fell from the sky. The Hittites called it ku-an, \"fire\
+ from heaven\"; the Egyptians bia-en-pet, \"metal of heaven\", and said\
+ that iron was the bones of Set, as lodestone was the bones of Horus.\
+ Stones that fell from heaven were kept as images of the gods - the\
+ stone of Kronos at Delphi, the Palladium of Troy, the black stone of\
+ Emesa - and iron tools were forbidden on the altars of the old gods:\
+ \"if thou lift up thy tool upon it, thou hast polluted it.\"\
+"), _("\
+To work the metal of heaven is to work the thunderbolt. Allows the\
+ Legion, and the Forge of Tubal-cain.\
+")
 
 [advance_labor_union]
 name     = _("Labor Union")
@@ -559,6 +664,14 @@ root_req = "The Covenant"
 flags    = ""
 graphic     = "a.map_making"
 graphic_alt = "-"
+helptext = _("\
+When the waters went down the earth had to be measured anew. The sons\
+ of Noah divided it among their peoples, \"every one after his tongue,\
+ after their families, in their nations\" (Genesis 10:5). New land was\
+ consecrated by the old rite: in Egypt and in Mexico the king shot four\
+ arrows to the four quarters, so that each land was laid out like the\
+ quartered circle of the sky.\
+")
 
 [advance_masonry]
 name     = _("Masonry")
@@ -567,6 +680,20 @@ req2     = "None"
 flags    = ""
 graphic     = "a.masonry"
 graphic_alt = "-"
+helptext = _("\
+Every temple stands upon the Primeval Hill. \"I am the Primeval Hill\
+ of the land in the midst of the sea, whose hand no earthlings have\
+ grasped,\" says the god in the Coffin Texts. The first solid thing in\
+ the world was a stone at its centre: the Benben of Heliopolis, on\
+ which the Bennu bird alighted; the Ebhen Shetiyyah of Jerusalem, the\
+ Foundation Stone, said to have come from the Garden of Eden: \"All\
+ sweet water comes from under the Holy Rock.\"\
+"), _("\
+The mason builds copies of it: the hill, the pyramid with its gilded\
+ cap, the cube - the shape of the oldest sanctuaries of the Stable One\
+ - and the stone circle that the British called the Circle of the\
+ World.\
+")
 
 [advance_mass_production]
 name     = _("Mass Production")
@@ -583,6 +710,17 @@ req2     = "Masonry"
 flags    = ""
 graphic     = "a.mathematics"
 graphic_alt = "-"
+helptext = _("\
+\"We call him Saturnus because he saturates himself with years\"\
+ (Cicero). Kronos is Chronos, Time; in India Saturn is Kala, Time, and\
+ Mahakala, Great Time; in Iran he is Zurvan, \"King and Lord of the\
+ Long Dominion\"; to the Canaanites El is \"father of the years\".\
+"), _("\
+In the Garden there was nothing to count: no Moon, no seasons, only\
+ the waxing and waning of Saturn's light. \"Before that time there was\
+ no year.\" After the Fall men begin to number, to measure and to\
+ reckon - \"I am the maker of hours, the creator of days,\" says Ra.\
+")
 
 [advance_medicine]
 name     = _("Medicine")
@@ -635,6 +773,19 @@ root_req = "The Covenant"
 flags    = ""
 graphic     = "a.monarchy"
 graphic_alt = "-"
+helptext = _("\
+\"After the flood had swept over, and the kingship had descended from\
+ heaven, the kingship was in Kish\" (Sumerian King List). Kingship\
+ comes down from the sky, and every king re-enacts the Universal\
+ Monarch of the Golden Age: he \"turns the wheel of law, rides on the\
+ god's own cosmic ship, takes as spouse the great mother, builds\
+ temples and cities patterned after the god's celestial abode, and\
+ subdues the forces of darkness\". \"Every king is a Messiah.\"\
+"), _("\
+A good king makes the land fertile. The king of Siam stood on one leg\
+ to prove himself fit to rule, as the god of the pole stands on his one\
+ leg, the pillar of the sky.\
+")
 
 [advance_monasticism]
 name     = _("Monasticism")
@@ -665,7 +816,14 @@ req2     = "None"
 flags    = ""
 graphic     = "a.mysticism"
 graphic_alt = "-"
-helptext = _("Improves the effect of Temples.")
+helptext = _("\
+\"Thou art to purify thyself with the cool water of the Circumpolar\
+ Stars,\" the dead king is told; \"May your face be in the north of the\
+ sky.\" The mysteries teach the soul its road home to the motionless\
+ god at the pole - \"King is he who rests in the Silent Region\" - and\
+ the rites by which men on earth keep step with the lights that circle\
+ him: \"Go ye round about me, O ye gods.\"\
+"), _("Improves the effect of Temples.")
 
 [advance_navigation]
 name     = _("Navigation")
@@ -736,6 +894,26 @@ req2     = "Ceremonial Burial"
 flags    = ""
 graphic     = "a.polytheism"
 graphic_alt = "-"
+helptext = _("\
+When the Fall has passed and men look up, they see Saturn fixed above\
+ the pole: not the pale point of light of later ages but a great globe,\
+ \"the most conspicuous\" of the planets, the star that never rises and\
+ never sets. Every people gives it a name. Kronos and Saturnus; El and\
+ Elohim; Shamash, Ninurta, Anu and Kaimanu, \"the steady one\" - the\
+ Kaiwan of the Arabs, the Kevan of the Persians, the Chiun of Amos;\
+ Atum, \"the Firm Heart of the Sky\", Ra, Osiris and Ptah; Brahma,\
+ Yama, Dhruva and Shani the slow-moving; Zurvan; the Yellow Emperor\
+ Huang-ti and Shang-ti at the Pivot; Xiuhtecuhtli, the Old, Old One,\
+ Lord of the Pole Star; Odin, Frodi and Seater; Fetu-tea of Tahiti, who\
+ \"was the King\"; and to the Maori, Parearau, \"the encircling band\".\
+"), _("\
+\"In the beginning the ancients knew one supreme god only.\" The\
+ worship of the god at the pole is the first religion of the fallen\
+ world - an archaic monotheism, astral in nature - and from it come\
+ temples on hill tops, sacred pillars, and the taming of the great\
+ beasts of the warm north. When it is first known, men see a kingdom in\
+ the sky above the warm pole.\
+")
 
 [advance_pottery]
 name     = _("Pottery")
@@ -744,6 +922,12 @@ req2     = "None"
 flags    = ""
 graphic     = "a.pottery"
 graphic_alt = "-"
+helptext = _("\
+Out of the clay of the earth the potter makes jars, lamps and ovens,\
+ as Khnum of Egypt shaped men upon his potter's wheel. In the ovens are\
+ baked the sacred cakes, which the Egyptians ate as the body of the\
+ creator.\
+")
 
 [advance_prophecy]
 name     = _("Prophecy")
@@ -859,6 +1043,12 @@ req2     = "Map Making"
 flags    = ""
 graphic     = "a.seafaring"
 graphic_alt = "-"
+helptext = _("\
+Janus, who was paraded as Saturnus, was said to have invented ships,\
+ and the Yellow Emperor built the first; the gods of Egypt sailed round\
+ the sky in boats - \"a golden ship of golden tackle moved about in the\
+ sky.\" After the Flood every hull remembers the Ark.\
+")
 
 [advance_space_flight]
 name     = _("Space Flight")
@@ -939,6 +1129,16 @@ req2     = "Woodworking"
 flags    = ""
 graphic     = "a.the_wheel"
 graphic_alt = "-"
+helptext = _("\
+The wheel is the oldest picture of the sky: Saturn the hub, his\
+ glorious band the rim, the four streams of light the spokes. The\
+ Persian Zurvan's body was the Spihr, a great stationary wheel; the\
+ Indian Chakravartin is the Wheel-Turner, the king whose wheel rolls\
+ before him to the ends of the earth; Triptolemos was \"first of all to\
+ use a single wheel\"; the Yellow Emperor Huang-ti, who is Saturn,\
+ built the first chariot; and Ixion was bound to a wheel and \"set\
+ loose in a celestial conflagration\".\
+")
 
 [advance_theology]
 name     = _("Apostolic Christianity")
@@ -966,6 +1166,12 @@ flags    = ""
 graphic     = "a.trade"
 graphic_alt = "-"
 helptext = _("\
+Dilmun, \"the pure place\", \"the place where the sun rises\", was the\
+ paradise of Sumer, and the merchants of Ur traded with a Dilmun on\
+ earth across the sea, whose ships brought them copper and timber.\
+ Trade carries goods from land to land as the gods once carried the\
+ bread of eternity round the circle of heaven.\
+"), _("\
 Halves the waste of production related to distance from the capital.\
 ")
 
@@ -984,6 +1190,16 @@ req2     = "None"
 flags    = ""
 graphic     = "a.warrior_code"
 graphic_alt = "-"
+helptext = _("\
+\"And Lamech said unto his wives... I have slain a man to my wounding,\
+ and a young man to my hurt. If Cain shall be avenged sevenfold, truly\
+ Lamech seventy and sevenfold\" (Genesis 4:23-24). The first song in\
+ the Bible is a warrior's boast.\
+"), _("\
+In Sumer the warrior was Ninurta - \"the War-god and planet Saturn\" -\
+ whose weapon was hailed as \"who governs the Cosmos and who massacres\
+ the Cosmos\", and \"hurricane which spares nothing\".\
+")
 
 [advance_writing]
 name     = _("Writing")
@@ -993,3 +1209,12 @@ root_req = "The Covenant"
 flags    = ""
 graphic     = "a.writing"
 graphic_alt = "-"
+helptext = _("\
+\"The Priesthoods were born, and with them the world entered into the\
+ Silver Age.\" After the Flood men begin to keep records, so that the\
+ next doom shall not take them unawares. Berossus tells that before the\
+ Flood the god commanded Xisuthrus to bury all writings - \"the\
+ beginnings, the middles and the ends\" - at Sippar, the city of\
+ Shamash, and that when the waters had gone his people dug them up\
+ again.\
+")

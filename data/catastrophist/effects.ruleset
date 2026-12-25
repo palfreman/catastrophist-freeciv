@@ -3531,6 +3531,552 @@ reqs	=
       "Building", "Pyramids", "City"
     }
 
+;------------------------------------------------------------------------
+; Catastrophist: wonders of the Saturnian ages (see buildings.ruleset)
+;------------------------------------------------------------------------
+[effect_sacred_pillar]
+type    = "Make_Content"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Sacred Pillar", "City"
+    }
+
+[effect_sacred_pillar_culture]
+type    = "History"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Sacred Pillar", "City"
+    }
+
+[effect_primeval_hill_temples]
+type    = "Make_Content"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Temple", "City"
+      "Building", "Primeval Hill", "Player"
+    }
+
+[effect_primeval_hill_hills]
+type    = "Output_Add_Tile"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Primeval Hill", "Player"
+      "Terrain", "Hills", "Tile"
+      "OutputType", "Shield", "Local"
+    }
+
+[effect_primeval_hill_culture]
+type    = "History"
+value   = 3
+reqs    =
+    { "type", "name", "range"
+      "Building", "Primeval Hill", "City"
+    }
+
+[effect_foundation_stone_center]
+type    = "Gov_Center"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Foundation Stone", "City"
+    }
+
+[effect_foundation_stone_water]
+type    = "Output_Add_Tile"
+value   = 2
+reqs    =
+    { "type", "name", "range"
+      "Building", "Foundation Stone", "City"
+      "CityTile", "Center", "Tile"
+      "OutputType", "Food", "Local"
+    }
+
+[effect_foundation_stone_culture]
+type    = "History"
+value   = 3
+reqs    =
+    { "type", "name", "range"
+      "Building", "Foundation Stone", "City"
+    }
+
+[effect_mooring_post_horsemen]
+type    = "Move_Bonus"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Great Mooring Post", "Player"
+      "UnitType", "Horsemen", "Local"
+    }
+
+[effect_mooring_post_chariot]
+type    = "Move_Bonus"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Great Mooring Post", "Player"
+      "UnitType", "Chariot", "Local"
+    }
+
+[effect_mooring_post_elephants]
+type    = "Move_Bonus"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Great Mooring Post", "Player"
+      "UnitType", "Elephants", "Local"
+    }
+
+[effect_mooring_post_culture]
+type    = "History"
+value   = 2
+reqs    =
+    { "type", "name", "range"
+      "Building", "Great Mooring Post", "City"
+    }
+
+[effect_frodis_mill_grain]
+type    = "Output_Inc_Tile"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Frodi's Mill", "City"
+      "OutputType", "Food", "Local"
+    }
+
+[effect_frodis_mill_gold]
+type    = "Output_Bonus"
+value   = 50
+reqs    =
+    { "type", "name", "range"
+      "Building", "Frodi's Mill", "City"
+      "OutputType", "Gold", "Local"
+    }
+
+[effect_frodis_peace]
+type    = "Make_Content_Mil"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Frodi's Mill", "Player"
+    }
+
+[effect_frodis_mill_grinders]
+type    = "Make_Content"
+value   = -2
+reqs    =
+    { "type", "name", "range"
+      "Building", "Frodi's Mill", "City"
+    }
+
+[effect_frodis_mill_culture]
+type    = "History"
+value   = 3
+reqs    =
+    { "type", "name", "range"
+      "Building", "Frodi's Mill", "City"
+    }
+
+[effect_kala_cakra_science]
+type    = "Output_Bonus"
+value   = 50
+reqs    =
+    { "type", "name", "range"
+      "Building", "Kala-cakra", "City"
+      "OutputType", "Science", "Local"
+    }
+
+[effect_kala_cakra_death]
+type    = "Health_Pct"
+value   = -50
+reqs    =
+    { "type", "name", "range"
+      "Building", "Kala-cakra", "City"
+    }
+
+[effect_kala_cakra_culture]
+type    = "History"
+value   = 3
+reqs    =
+    { "type", "name", "range"
+      "Building", "Kala-cakra", "City"
+    }
+
+[effect_sky_pole]
+type    = "Make_Content"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Sky Pole", "Continent"
+    }
+
+[effect_sky_pole_culture]
+type    = "History"
+value   = 2
+reqs    =
+    { "type", "name", "range"
+      "Building", "Sky Pole", "City"
+    }
+
+[effect_garden_of_hetep_food]
+type    = "Output_Add_Tile"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Garden of Hetep", "City"
+      "OutputType", "Food", "Local"
+    }
+
+[effect_garden_of_hetep_rest]
+type    = "Output_Bonus"
+value   = -25
+reqs    =
+    { "type", "name", "range"
+      "Building", "Garden of Hetep", "City"
+      "OutputType", "Shield", "Local"
+    }
+
+[effect_garden_of_hetep_culture]
+type    = "History"
+value   = 2
+reqs    =
+    { "type", "name", "range"
+      "Building", "Garden of Hetep", "City"
+    }
+
+[effect_city_of_enoch_size]
+type    = "Size_Adj"
+value   = 4
+reqs    =
+    { "type", "name", "range"
+      "Building", "City of Enoch", "City"
+    }
+
+[effect_city_of_enoch_shields]
+type    = "Output_Bonus"
+value   = 25
+reqs    =
+    { "type", "name", "range"
+      "Building", "City of Enoch", "City"
+      "OutputType", "Shield", "Local"
+    }
+
+[effect_mark_of_cain]
+type    = "Gain_AI_Love"
+value   = -15
+reqs    =
+    { "type", "name", "range"
+      "Building", "City of Enoch", "Player"
+    }
+
+[effect_city_of_enoch_culture]
+type    = "History"
+value   = 2
+reqs    =
+    { "type", "name", "range"
+      "Building", "City of Enoch", "City"
+    }
+
+[effect_forge_of_tubal_cain]
+type    = "Veteran_Build"
+value   = 1
+reqs    =
+    { "type", "name", "range", "present"
+      "Building", "Forge of Tubal-cain", "Player", TRUE
+      "UnitClass", "Land", "Local", TRUE
+      "UnitTypeFlag", "NonMil", "Local", FALSE
+      "UnitTypeFlag", "NoVeteran", "Local", FALSE
+    }
+
+[effect_forge_of_tubal_cain_violence]
+type    = "Make_Content"
+value   = -1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Forge of Tubal-cain", "Player"
+    }
+
+[effect_forge_of_tubal_cain_culture]
+type    = "History"
+value   = 2
+reqs    =
+    { "type", "name", "range"
+      "Building", "Forge of Tubal-cain", "City"
+    }
+
+[effect_stone_of_fal_no_anarchy]
+type    = "No_Anarchy"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Stone of Fál", "Player"
+    }
+
+[effect_stone_of_fal_civil_war]
+type    = "Civil_War_Chance"
+value   = -45
+reqs    =
+    { "type", "name", "range"
+      "Building", "Stone of Fál", "Player"
+    }
+
+[effect_stone_of_fal_incite]
+type    = "Incite_Cost_Pct"
+value   = 100
+reqs    =
+    { "type", "name", "range"
+      "Building", "Stone of Fál", "Player"
+    }
+
+[effect_stone_of_fal_tara]
+type    = "Make_Content"
+value   = 2
+reqs    =
+    { "type", "name", "range"
+      "Building", "Stone of Fál", "City"
+    }
+
+[effect_stone_of_fal_culture]
+type    = "History"
+value   = 3
+reqs    =
+    { "type", "name", "range"
+      "Building", "Stone of Fál", "City"
+    }
+
+[effect_spear_of_lug]
+type    = "Attack_Bonus"
+value   = 25
+reqs    =
+    { "type", "name", "range", "present"
+      "Building", "Spear of Lug", "Player", TRUE
+      "UnitClass", "Land", "Local", TRUE
+      "UnitTypeFlag", "NonMil", "Local", FALSE
+    }
+
+[effect_spear_of_lug_culture]
+type    = "History"
+value   = 3
+reqs    =
+    { "type", "name", "range"
+      "Building", "Spear of Lug", "City"
+    }
+
+[effect_sword_of_nuadu]
+type    = "Veteran_Combat"
+value   = 50
+reqs    =
+    { "type", "name", "range", "present"
+      "Building", "Sword of Nuadu", "Player", TRUE
+      "UnitClass", "Land", "Local", TRUE
+      "UnitTypeFlag", "NonMil", "Local", FALSE
+      "UnitTypeFlag", "NoVeteran", "Local", FALSE
+    }
+
+[effect_sword_of_nuadu_culture]
+type    = "History"
+value   = 3
+reqs    =
+    { "type", "name", "range"
+      "Building", "Sword of Nuadu", "City"
+    }
+
+[effect_cauldron_of_the_dagda_food]
+type    = "Output_Add_Tile"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Cauldron of the Dagda", "Player"
+      "CityTile", "Center", "Tile"
+      "OutputType", "Food", "Local"
+    }
+
+[effect_cauldron_of_the_dagda_upkeep]
+type    = "Unit_Upkeep_Free_Per_City"
+value   = 2
+reqs    =
+    { "type", "name", "range"
+      "Building", "Cauldron of the Dagda", "Player"
+      "OutputType", "Food", "Local"
+    }
+
+[effect_cauldron_of_the_dagda_culture]
+type    = "History"
+value   = 3
+reqs    =
+    { "type", "name", "range"
+      "Building", "Cauldron of the Dagda", "City"
+    }
+
+[effect_tower_of_babel_shields]
+type    = "Output_Bonus"
+value   = 50
+reqs    =
+    { "type", "name", "range"
+      "Building", "Tower of Babel", "City"
+      "OutputType", "Shield", "Local"
+    }
+
+[effect_tower_of_babel_name]
+type    = "Make_Content"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Tower of Babel", "Player"
+    }
+
+[effect_tower_of_babel_confusion]
+type    = "No_Diplomacy"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Tower of Babel", "Player"
+    }
+
+[effect_tower_of_babel_scattered]
+type    = "Civil_War_Chance"
+value   = 25
+reqs    =
+    { "type", "name", "range"
+      "Building", "Tower of Babel", "Player"
+    }
+
+[effect_tower_of_babel_culture]
+type    = "History"
+value   = 5
+reqs    =
+    { "type", "name", "range"
+      "Building", "Tower of Babel", "City"
+    }
+
+[effect_island_of_fire_shield]
+type    = "Output_Add_Tile"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Island of Fire", "City"
+      "TerrainClass", "Oceanic", "Tile"
+      "OutputType", "Shield", "Local"
+    }
+
+[effect_island_of_fire_trade]
+type    = "Output_Add_Tile"
+value   = 1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Island of Fire", "City"
+      "TerrainClass", "Oceanic", "Tile"
+      "OutputType", "Trade", "Local"
+    }
+
+[effect_island_of_fire_rampart_sea]
+type    = "Defend_Bonus"
+value   = 100
+reqs    =
+    { "type", "name", "range"
+      "Building", "Island of Fire", "City"
+      "UnitClass", "Sea", "Local"
+    }
+
+[effect_island_of_fire_rampart_trireme]
+type    = "Defend_Bonus"
+value   = 100
+reqs    =
+    { "type", "name", "range"
+      "Building", "Island of Fire", "City"
+      "UnitClass", "Trireme", "Local"
+    }
+
+[effect_island_of_fire_culture]
+type    = "History"
+value   = 3
+reqs    =
+    { "type", "name", "range"
+      "Building", "Island of Fire", "City"
+    }
+
+[effect_el_caracol_vision]
+type    = "City_Vision_Radius_Sq"
+value   = 5
+reqs    =
+    { "type", "name", "range"
+      "Building", "El Caracol", "Player"
+    }
+
+[effect_el_caracol_science]
+type    = "Output_Add_Tile"
+value   = 3
+reqs    =
+    { "type", "name", "range"
+      "Building", "El Caracol", "City"
+      "CityTile", "Center", "Tile"
+      "OutputType", "Science", "Local"
+    }
+
+[effect_el_caracol_culture]
+type    = "History"
+value   = 3
+reqs    =
+    { "type", "name", "range"
+      "Building", "El Caracol", "City"
+    }
+
+[effect_roma_quadrata_trade]
+type    = "Output_Waste_Pct"
+value   = 25
+reqs    =
+    { "type", "name", "range"
+      "Building", "Roma Quadrata", "Player"
+      "OutputType", "Trade", "Local"
+    }
+
+[effect_roma_quadrata_shield]
+type    = "Output_Waste_Pct"
+value   = 25
+reqs    =
+    { "type", "name", "range"
+      "Building", "Roma Quadrata", "Player"
+      "OutputType", "Shield", "Local"
+    }
+
+[effect_roma_quadrata_remus]
+type    = "Make_Content"
+value   = -1
+reqs    =
+    { "type", "name", "range"
+      "Building", "Roma Quadrata", "City"
+    }
+
+[effect_roma_quadrata_culture]
+type    = "History"
+value   = 3
+reqs    =
+    { "type", "name", "range"
+      "Building", "Roma Quadrata", "City"
+    }
+
+[effect_ziggurat_of_the_seven_bonds]
+type    = "Output_Add_Tile"
+value   = 2
+reqs    =
+    { "type", "name", "range"
+      "Building", "Temple", "City"
+      "Building", "Ziggurat of the Seven Bonds", "Player"
+      "CityTile", "Center", "Tile"
+      "OutputType", "Science", "Local"
+    }
+
+[effect_ziggurat_of_the_seven_bonds_culture]
+type    = "History"
+value   = 3
+reqs    =
+    { "type", "name", "range"
+      "Building", "Ziggurat of the Seven Bonds", "City"
+    }
+
 [effect_internet]
 type    = "Output_Bonus"
 value   = 50

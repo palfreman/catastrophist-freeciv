@@ -76,7 +76,9 @@ class_flags =
 
 [veteran_system]
 ; What are the names of the levels?
-veteran_names = _("green"), _("veteran"), _("hardened"), _("elite")
+; "There were giants in the earth in those days... mighty men which were
+; of old, men of renown" (Genesis 6:4).
+veteran_names = _("green"), _("blooded"), _("mighty"), _("renowned")
 
 ; The percentage chance of increasing level through combat
 veteran_base_raise_chance = 50, 33, 20, 0
@@ -827,6 +829,9 @@ roles         = "DefendOk", "DefendOkStartUnit", "FirstBuild"
 helptext      = _("\
 This unit may be built from the start of the game. It is the\
  weakest offensive unit.\
+"), _("\
+\"The earth also was corrupt before God, and the earth was filled with\
+ violence\" (Genesis 6:11).\
 ")
 
 [unit_phalanx]
@@ -863,6 +868,9 @@ flags         = "Male", "Capturer", "Fortress", "ShieldToGold"
 roles         = "DefendGood", "DefendGoodStartUnit", "FirstBuild"
 helptext      = _("\
 The Phalanx is armored infantry, suitable for defending your cities.\
+"), _("\
+Bronze-armed men carry the memory of their craft: a people that brings\
+ a Phalanx through the Flood in an Ark remembers Bronze Working.\
 ")
 
 [unit_archers]
@@ -900,6 +908,10 @@ roles         = "DefendOk", "Hut"
 helptext      = _("\
 Archers fight with bows and arrows and have a good offensive\
  value.\
+"), _("\
+The arrow is a ray of the sky. At the Heb-Sed festival the king of\
+ Egypt shot four arrows to the four quarters, and new land in Mexico\
+ was sanctified by \"shooting four arrows\".\
 ")
 
 [unit_legion]
@@ -937,6 +949,9 @@ roles         = "DefendOk", "BarbarianBuild", "BarbarianSea"
 helptext      = _("\
 Legions are heavily armed and well disciplined infantry\
  units with an excellent offensive value.\
+"), _("\
+They are armed with the metal of heaven: iron, which first fell to\
+ earth as fire from the sky.\
 ")
 
 [unit_pikemen]
@@ -1385,10 +1400,15 @@ to build, they cannot take advantage of terrain to defend themselves, \
 they cannot move in rough terrain (mountains, swamps, and jungles) \
 without roads, and they cannot be transported by sea using early ships \
 (Triremes and Caravels).\
+"), _("\
+The Yellow Emperor Huang-ti - who is Saturn - built the first chariot,\
+ and the Romans said that Saturn's own chariot was drawn by winged\
+ serpents.\
 ")
 
 [unit_elephants]
-name          = _("Elephants")
+name          = _("Mammoths")
+rule_name	= "Elephants"
 class         = "Land"
 reqs          =
     { "type", "name", "range", "present", "survives", "quiet"
@@ -1419,9 +1439,15 @@ uk_gold       = 0
 tp_defense    = "Alight"
 flags         = "Male", "Capturer", "ShieldToGold"
 roles         = "DefendOk", "AttackFastStartUnit", "Hunter"
-helptext      = _("\
-Elephants are towering animals trained for war that are often used as\
- powerful shock troops.\
+helptext	= _("\
+Before the Flood the warm north teems with great beasts, and the\
+ mammoths of the Saturnian paradise can be tamed and ridden to war:\
+ towering, shaggy and terrible, they make powerful shock troops.\
+"), _("\
+When the waters came the north froze. Mammoths are found locked in the\
+ frozen muck that rings the Arctic, with the grass of the old world\
+ still in their mouths; the few that walk the earth after the Flood are\
+ the last of their kind.\
 ")
 
 [unit_crusaders]
@@ -1651,6 +1677,9 @@ While powerful, Catapults (and their successors) are bulky and awkward; \
 they require roads to move in rough terrain (mountains, swamps, and \
 jungles), are difficult to defend, and are too big for early ships \
 (Triremes and Caravels).\
+"), _("\
+The first artillery was in the sky: when the warrior before Saturn\
+ drew near, he hurled stones and thunderbolts upon the earth.\
 ")
 
 [unit_cannon]
