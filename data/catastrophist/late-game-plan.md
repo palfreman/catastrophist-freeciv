@@ -112,8 +112,7 @@ exact].** An unprepared people is wiped out.
   reaches it **[agreed]**. Coal, oil and hydro plants do not help.
 - A city with one stays warm through the night.
 - Units outside a warm city lose health every turn: on foot they last about 3
-  turns, in vehicles about 5. This is a little kinder than "a turn or two", so
-  that a march between warm cities is possible at all.
+  turns, in vehicles about 5. **[agreed]**
 
 ### Food
 
@@ -139,7 +138,8 @@ There is no income during the night **[agreed]**.
 
 - Building upkeep still has to be paid. When a people has no gold left, the
   game sells its buildings **at random**, one after another, and that can
-  include the Nuclear Plant. A bankrupt people can lose its heat by bad luck.
+  include the Nuclear Plant. A bankrupt people can lose its heat by bad luck
+  **[agreed: players must husband their resources]**.
 - So a people must save a treasury, and sell its theatres and banks early.
 - Nuclear Plants can also have accidents, as they can today. In a city that
   nobody can leave, that is a disaster.
@@ -173,7 +173,8 @@ are lost one after another. The game already does this. Two changes needed:
 
 ### War on the ice
 
-- The frozen sea can be crossed on foot. Ships at sea are crushed.
+- The frozen sea can be crossed on foot. Ships at sea are crushed
+  **[agreed]**.
 - Anyone still on the ice when it melts drowns.
 - A captured atomic city still gives heat, so peoples with no warm city will
   come for yours. A refuge needs a garrison, and most soldiers have to be
@@ -192,15 +193,35 @@ make one refuge: a Nuclear Plant, a Deep Store and enough gold.
 - They face the same dark as you and may still fail.
 - After Day One new peoples arise slowly, as they did after the Flood.
 
-## 6. The spaceship
+## 6. The spaceship and the stock wonders
 
-Today the spaceship arriving wins the game, and it is the only victory. Under
-this plan it no longer ends the game. It becomes a second Ark:
+**[agreed]** The spaceship no longer wins the game. Whether it stays as an empty
+gesture or goes altogether is open.
 
-- Launched before the leaving, it carries its people's knowledge ahead to the
-  new sun.
-- During the night its crew radios home, the only voice in the dark.
-- On Day One its people get back the techs it carried.
+Proposal: remove it. Nobody can escape the New Sun by leaving, and the Seed
+Vault takes over saving knowledge.
+
+- Space Flight stays: it starts the hidden count to the New Sun.
+- Apollo Program stays for its other power, seeing the whole map. Today its
+  completion also ends the effects of the United Nations and the Eiffel Tower;
+  that should go.
+- Superconductors (Maglev), Environmentalism (Solar Plant) and Fusion Power
+  (transforming terrain) keep other uses.
+- Until the ledger ending exists, removing the spaceship leaves the game with no
+  victory at all, only the turn limit of 5000.
+
+William is also considering removing some stock Freeciv wonders. Proposed:
+
+| Remove | Why |
+|---|---|
+| Women's Suffrage, King Richard's Crusade | both mainly soften war unhappiness, like the Statue of Zeus |
+| Eiffel Tower | makes AI peoples friendlier, like the United Nations |
+| Hoover Dam | little more than a Hydro Plant |
+| A.Smith's Trading Co. | a small saving in upkeep |
+| Magellan's Expedition | better ships, nothing more |
+
+A.Smith's also raises tax collectors' output to 3 for every nation, so that has
+to be given some other way (for example by its tech).
 
 ## 7. Day One and the ledger **[agreed as the ending]**
 
@@ -229,7 +250,7 @@ In this order, on the `late-game` branch:
 2. The New Sun's stages, ice, night, thaw and burning, with the map restored.
 3. Cold, heat, Deep Stores, money and tech loss.
 4. The secret believers.
-5. The ledger read out, and the spaceship changes.
+5. The ledger read out, and the spaceship and chosen wonders removed.
 6. Effective Altruism: techs, unit, wonders.
 7. Pictures and sky pages for each stage, as before the Flood.
 
@@ -256,8 +277,6 @@ Steps 2-5 can be tested by starting a game late, without playing up to it.
 - **Naming the winner must not use the game's own victory call,** because that
   ends the game. It should be an announcement, with a real end only if nobody
   survives. The Heavenly Kingdom and the animals must not count as survivors.
-- **The spaceship** needs `endspaceship` turned off, and a small server change
-  so that the script hears about a launch.
 
 ### Copyright
 
