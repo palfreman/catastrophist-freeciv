@@ -1,7 +1,7 @@
 # Late Game plan: the counting of good, and the New Sun
 
-Status: design only. Nothing here is built. All numbers are first guesses, to
-be tuned by playing.
+Status: design only, except the lifetime ledger (section 7), which is built. All
+numbers are first guesses, to be tuned by playing.
 
 Items marked **[agreed]** were decided by William. Everything else is a
 proposal.
@@ -75,7 +75,7 @@ turn is fixed secretly at that moment.
 | # | Stage | Turns | Sky and land |
 |---|---|---|---|
 | 1 | The new star | 10-15 | A supernova is reported, thousands of light years off. Then it is called a comet. Mars leaves the solar system and falls silent. |
-| 2 | The bright nights | 8-10 | Night fades; the star shows by day. Some unrest. Prophets come out of the wilderness again. |
+| 2 | The bright nights | 8-10 | Night fades; the star shows by day. Some unrest. Prophets come out of the wilderness again (unless Darwin's Voyage has put an end to them). |
 | 3 | The leaving | 10-15 | Ice spreads from both poles. The equator is last. |
 | 4 | The long night | 15-25 | Everything is ice and the seas are solid. No food, no income. |
 | 5 | The thaw | 5-8 | The equator warms first. The seas melt. |
@@ -193,35 +193,94 @@ make one refuge: a Nuclear Plant, a Deep Store and enough gold.
 - They face the same dark as you and may still fail.
 - After Day One new peoples arise slowly, as they did after the Flood.
 
-## 6. The spaceship and the stock wonders
+## 6. What is removed
 
-**[agreed]** The spaceship no longer wins the game. Whether it stays as an empty
-gesture or goes altogether is open.
+### The spaceship **[agreed]**
 
-Proposal: remove it. Nobody can escape the New Sun by leaving, and the Seed
-Vault takes over saving knowledge.
+Removed completely: the three kinds of parts, the ship and the victory. Nobody
+can escape the New Sun by leaving. The Seed Vault takes over saving knowledge.
 
 - Space Flight stays: it starts the hidden count to the New Sun.
-- Apollo Program stays for its other power, seeing the whole map. Today its
-  completion also ends the effects of the United Nations and the Eiffel Tower;
-  that should go.
 - Superconductors (Maglev), Environmentalism (Solar Plant) and Fusion Power
   (transforming terrain) keep other uses.
-- Until the ledger ending exists, removing the spaceship leaves the game with no
-  victory at all, only the turn limit of 5000.
+- Until Day One exists, the game then has no victory, only the turn limit of
+  5000 and the ledger read out when the last human player is gone.
 
-William is also considering removing some stock Freeciv wonders. Proposed:
+Possible later **[idea]**: a Rocket unit that puts up Satellites, if they serve
+a purpose. One they could serve: each satellite shows its owner part of the
+world, which would replace the Apollo Program, showing the whole map at a
+stroke.
 
-| Remove | Why |
-|---|---|
-| Women's Suffrage, King Richard's Crusade | both mainly soften war unhappiness, like the Statue of Zeus |
-| Eiffel Tower | makes AI peoples friendlier, like the United Nations |
-| Hoover Dam | little more than a Hydro Plant |
-| A.Smith's Trading Co. | a small saving in upkeep |
-| Magellan's Expedition | better ships, nothing more |
+### Seven stock wonders **[agreed]**
 
-A.Smith's also raises tax collectors' output to 3 for every nation, so that has
-to be given some other way (for example by its tech).
+Women's Suffrage, King Richard's Crusade, Eiffel Tower, Hoover Dam, A.Smith's
+Trading Co., Magellan's Expedition and the Cure For Cancer.
+
+To take care of:
+
+- A.Smith's also raises tax collectors to 3 gold for every nation; give that by
+  its tech instead.
+- The rules for power plants and police stations mention Hoover Dam and Women's
+  Suffrage and must be tidied.
+- Apollo's completion must no longer end the United Nations' effects.
+
+J.S. Bach's Cathedral stays **[agreed]**.
+
+## 6a. What is changed
+
+### Darwin's Voyage: the blind alley
+
+The teaching that everything changes slowly, and always has. It makes the world
+forget catastrophe. Once anyone completes it:
+
+- **A new branch of science opens to every people [agreed].** It is quick,
+  prestigious and leads nowhere. No tech in it gives a building, a unit or an
+  effect, and nothing useful depends on it. The help does not say so; it only
+  has nothing to list under "Allows".
+
+  | Tech | Requires (besides Darwin's Voyage) |
+  |---|---|
+  | Genetic Engineering (exists; its only use was the Cure For Cancer) | Refrigeration + The Corporation, as now |
+  | Relativity | Theory of Gravity + Electricity |
+  | Dark Matter | Relativity + Radio |
+  | String Theory | Relativity + Computers |
+  | The Multiverse | String Theory + Dark Matter |
+
+- **Science goes faster [agreed].** Proposed: +25% bulbs for the people that
+  built it, +10% for all others.
+- **No more prophets [agreed].** Proposed: none arise anywhere again. Those
+  already in the world remain.
+- **No more warnings [agreed].** Proposed: for its owner only, who will not hear
+  of the approaching star even with Existential Risk.
+- **Cathedrals do half as much [agreed as an example].** Proposed: for every
+  people.
+
+A side effect: every tech known adds to the upkeep in the long night, but the
+game forgets techs that nothing else depends on. So a people with a head full of
+String Theory may lose that before it loses anything it needs.
+
+### Unit: the Scientist
+
+- Weak in attack and defence, and paid in gold rather than supplies **[agreed]**.
+- Proposed use: adds bulbs to the city he stands in, and a prophet cannot turn
+  that city while he is there.
+- In the long night he must be paid like everyone else.
+
+### Isaac Newton's College **[agreed: kept, reworded]**
+
+Effects unchanged. Draft help text:
+
+> Newton spent more of his life on ancient chronology, prophecy and alchemy than
+> on anything else. In *The Chronology of Ancient Kingdoms Amended* he argued
+> that the Greeks and Egyptians had made their histories centuries too long. He
+> searched the Book of Daniel and the Apocalypse for the times appointed, and
+> copied and tested alchemical recipes by the furnace for thirty years. Little
+> of this was printed in his lifetime, and his heirs did not advertise it. He is
+> more widely known today for some work in physics.
+
+### Manhattan Project **[agreed: kept]**
+
+As now: permits nuclear weapons to every player with the techs.
 
 ## 7. Day One and the ledger **[agreed as the ending]**
 
@@ -231,6 +290,14 @@ The best is named the winner. You may then carry on in the new world.
 
 If nobody survives, the ledger is read to an empty world and the game ends
 **[agreed]**.
+
+It is also read out when the last human player's people is killed **[agreed,
+built]**. The game now counts, for every people and for ever: the Fruit eaten,
+lives carried through the Flood, the question asked, men slain in war (and how
+many of them in wars that people began), wars begun, cities taken, cities
+destroyed, prophets killed and hosts of heaven slain. How these weigh against
+one another is a first guess and can still change in a game under way. The rows
+below about the New Sun and refugees are to be added with it.
 
 | Good | Evil |
 |---|---|
@@ -244,24 +311,25 @@ The dead are read out too, but only a surviving people can win.
 
 ## 8. Building it
 
-In this order, on the `late-game` branch:
+In this order, on the `late-game` branch. The removals in section 6 do not depend
+on the rest and can be done at any time:
 
-1. **The lifetime ledger.** See the first note below; the sooner the better.
+1. The lifetime ledger. **Built.**
 2. The New Sun's stages, ice, night, thaw and burning, with the map restored.
 3. Cold, heat, Deep Stores, money and tech loss.
 4. The secret believers.
-5. The ledger read out, and the spaceship and chosen wonders removed.
+5. Day One and the final reading of the ledger.
 6. Effective Altruism: techs, unit, wonders.
-7. Pictures and sky pages for each stage, as before the Flood.
+7. Darwin's Voyage, the blind alley and the Scientist.
+8. Pictures and sky pages for each stage, as before the Flood.
 
 Steps 2-5 can be tested by starting a game late, without playing up to it.
 
 ### What the engine check showed
 
-- **The present wickedness score cannot be the ledger.** It fades by 4% a turn,
-  so deeds of the early ages are long gone by the end. A second score that never
-  fades has to be kept from the start of the game. Games begun before it is
-  added will have no early history.
+- **The present wickedness score could not be the ledger.** It fades by 4% a
+  turn, so a second record that never fades is now kept. Games begun before it
+  was added have no early history.
 - **The map can be restored.** The script can save the terrain as one long text
   value in the saved game, one letter per tile. Roads, mines and irrigation may
   not survive the ice; to be tested.
