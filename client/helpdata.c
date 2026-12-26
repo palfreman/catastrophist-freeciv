@@ -3937,42 +3937,15 @@ void helptext_extra(char *buf, size_t bufsz, struct player *pplayer,
   group_start = strlen(buf);
 
   if (pextra->buildable) {
-    if (is_extra_caused_by(pextra, EC_IRRIGATION)) {
-      CATLSTR(buf, bufsz,
-              _("Build by issuing an \"irrigate\" order.\n"));
-    }
-    if (is_extra_caused_by(pextra, EC_MINE)) {
-      CATLSTR(buf, bufsz,
-              _("Build by issuing a \"mine\" order.\n"));
-    }
-    if (is_extra_caused_by(pextra, EC_ROAD)) {
-      CATLSTR(buf, bufsz,
-              _("Build by issuing a \"road\" order.\n"));
-    }
-    if (is_extra_caused_by(pextra, EC_BASE)) {
-      fc_assert(pbase != NULL);
-
-      if (pbase->gui_type == BASE_GUI_OTHER) {
-        cat_snprintf(buf, bufsz,
-                _("Build by issuing a \"build base\" order.\n"));
-      } else {
-        const char *order = "";
-
-        switch (pbase->gui_type) {
-        case BASE_GUI_FORTRESS:
-          order = Q_(terrain_control.gui_type_base0);
-          break;
-        case BASE_GUI_AIRBASE:
-          order = Q_(terrain_control.gui_type_base1);
-          break;
-        default:
-          fc_assert(FALSE);
-          break;
-        }
-        cat_snprintf(buf, bufsz,
-                     /* TRANS: %s is a gui_type base string from a ruleset */
-                     _("Build by issuing a \"%s\" order.\n"), order);
-      }
+    if (is_extra_caused_by(pextra, EC_IRRIGATION)
+        || is_extra_caused_by(pextra, EC_MINE)
+        || is_extra_caused_by(pextra, EC_ROAD)
+        || is_extra_caused_by(pextra, EC_BASE)) {
+      cat_snprintf(buf, bufsz,
+                   /* TRANS: %s is the name of an extra; the order is named
+                    * as in the menus, e.g., "Build Fortress" */
+                   _("Build by issuing a \"Build %s\" order.\n"),
+                   extra_name_translation(pextra));
     }
   }
 

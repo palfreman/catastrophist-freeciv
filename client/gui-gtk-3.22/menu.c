@@ -2425,6 +2425,35 @@ static const char *get_tile_change_menu_text(struct tile *ptile,
 }
 
 /************************************************************************//**
+  Name the menu item for building bases of the gui type after the base that
+  the focused units would actually build ("Build Fort", "Build Ark"...), or
+  give it its generic name from the ruleset if they can build none.
+****************************************************************************/
+static void rename_base_item(const char *key, struct unit_list *punits,
+                             enum base_gui_type gui_type,
+                             const char *generic_name)
+{
+  /* FIXME: this overloading doesn't work well with multiple focus
+   * units. */
+  unit_list_iterate(punits, punit) {
+    struct base_type *pbase = get_base_by_gui_type(gui_type, punit,
+                                                   unit_tile(punit));
+
+    if (pbase != NULL) {
+      char base_item[500];
+
+      /* TRANS: Build base of specific type (Fort/Fortress/Airbase...) */
+      fc_snprintf(base_item, sizeof(base_item), _("Build %s"),
+                  extra_name_translation(base_extra_get(pbase)));
+      menus_rename(key, base_item);
+      return;
+    }
+  } unit_list_iterate_end;
+
+  menus_rename(key, generic_name);
+}
+
+/************************************************************************//**
   Updates the menus.
 ****************************************************************************/
 void real_menus_update(void)
@@ -2807,6 +2836,11 @@ void real_menus_update(void)
   } else {
     menus_rename("BUILD_ROAD", _("Build _Road"));
   }
+
+  rename_base_item("BUILD_FORTRESS", punits, BASE_GUI_FORTRESS,
+                   Q_(terrain_control.gui_type_base0));
+  rename_base_item("BUILD_AIRBASE", punits, BASE_GUI_AIRBASE,
+                   Q_(terrain_control.gui_type_base1));
 
   if (units_all_same_type) {
     struct unit *punit = unit_list_get(punits, 0);
