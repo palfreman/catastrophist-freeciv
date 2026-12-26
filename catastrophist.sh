@@ -41,17 +41,34 @@ cmd_deps() {
   echo
   echo "  sudo apt install build-essential meson ninja-build pkg-config gettext python3 \\"
   echo "    libcurl4-openssl-dev zlib1g-dev liblzma-dev libzstd-dev libbz2-dev \\"
-  echo "    libsqlite3-dev libreadline-dev libicu-dev libgtk-3-dev"
+  echo "    libsqlite3-dev libreadline-dev libicu-dev libgtk-3-dev \\"
+  echo "    libsdl2-mixer-dev"
+  echo
+  echo "(libsdl2-mixer-dev is only for sound; without it the game is built silent.)"
 }
 
 cmd_build() {
   for tool in gcc meson ninja pkg-config; do
     command -v "$tool" >/dev/null || { echo "Missing $tool. Run: $0 deps"; exit 1; }
   done
+  # Sound needs SDL2_mixer; without it the game is built silent.
+  local audio=none
+  if pkg-config --exists SDL2_mixer; then
+    audio=sdl2
+    echo "Sound: on"
+  else
+    echo "Sound: off (for sound, install libsdl2-mixer-dev and build again)"
+  fi
   if [ ! -d "$BUILD_DIR" ]; then
     meson setup "$BUILD_DIR" "$REPO" \
-      -Dclients=gtk3.22 -Dfcmp=gtk3 -Dtools=manual,ruleup -Daudio=none \
+      -Dclients=gtk3.22 -Dfcmp=gtk3 -Dtools=manual,ruleup -Daudio="$audio" \
       --prefix="$PREFIX"
+  elif ! meson introspect --buildoptions "$BUILD_DIR" \
+         | python3 -c 'import json, sys
+sys.exit(not any(o["name"] == "audio" and o["value"] == sys.argv[1]
+                 for o in json.load(sys.stdin)))' "$audio"; then
+    # SDL2_mixer was installed or removed since the last build.
+    meson configure "$BUILD_DIR" -Daudio="$audio"
   fi
   ninja -C "$BUILD_DIR" install
   echo "Built and installed to $PREFIX"
