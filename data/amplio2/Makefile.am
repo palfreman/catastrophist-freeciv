@@ -19,12 +19,8 @@ pkgdata_DATA =          	\
 	explosions.png		\
 	explosions.spec		\
 	extra_units.png		\
-	snake.png		\
-	snake.spec		\
 	monk.png		\
 	monk.spec		\
-	mammoth.png		\
-	mammoth.spec		\
 	ark.png		\
 	ark.spec		\
 	prophet.png		\
