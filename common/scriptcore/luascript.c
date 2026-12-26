@@ -770,7 +770,32 @@ void luascript_vars_load(struct fc_lua *fcl, struct section_file *file,
   fc_assert_ret(fcl->state);
 
   vars = secfile_lookup_str_default(file, "", "%s", section);
-  luascript_do_string(fcl, vars, section);
+
+  /* Catastrophist: older saves may hold names like "wicked_3.0", which are
+   * a syntax error and so would lose all the variables. Read them as
+   * "wicked_3". */
+  {
+    char *fixed = fc_malloc(strlen(vars) + 1);
+    const char *in = vars;
+    char *out = fixed;
+    bool in_name = TRUE;
+
+    while (*in != '\0') {
+      if (in_name && strncmp(in, ".0=", 3) == 0) {
+        in += 2;
+      }
+      if (*in == '=') {
+        in_name = FALSE;
+      } else if (*in == '\n') {
+        in_name = TRUE;
+      }
+      *out++ = *in++;
+    }
+    *out = '\0';
+
+    luascript_do_string(fcl, fixed, section);
+    free(fixed);
+  }
 }
 
 /* FIXME: tolua-5.2 does not create a destructor for dynamically

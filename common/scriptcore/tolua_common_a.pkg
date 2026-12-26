@@ -140,6 +140,14 @@ function _freeciv_state_dump()
   local res = ''
 
   for k, v in pairs(_G) do
+    -- Not every global's name can be written as a plain identifier. One
+    -- that cannot be read back would lose all the variables at loading.
+    local key = k
+
+    if type(k) == 'string' and not string.match(k, '^[%a_][%w_]*$') then
+      key = string.format('_G[%q]', k)
+    end
+
     if k == '_VERSION' then
       -- ignore _VERSION variable.
     elseif type(v) == 'boolean'
@@ -148,15 +156,15 @@ function _freeciv_state_dump()
       -- comma as radix point, whereas we always want '.'. HRM #722300
       local rvalue = tostring(v)
 
-      res = res .. k .. '=' .. rvalue .. '\n'
+      res = res .. key .. '=' .. rvalue .. '\n'
     elseif type(v) == 'string' then
       local rvalue = string.format('%q', v)
 
-      res = res .. k .. '=' .. rvalue .. '\n'
+      res = res .. key .. '=' .. rvalue .. '\n'
     elseif type(v) == 'userdata' then
       local method = string.lower(tolua.type(v))
 
-      res = res .. k .. '=find.' .. method
+      res = res .. key .. '=find.' .. method
       if method == 'city' or method == 'unit' then
         res = res .. '(nil,' .. string.format("%d", v.id) .. ')'
       elseif type(v.rule_name) == 'function' then
