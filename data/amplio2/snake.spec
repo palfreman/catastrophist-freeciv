@@ -24,5 +24,5 @@ dy = 48
 pixel_border = 0
 
 tiles = { "row", "column", "tag"
-  0,  0, "u.snake_Idle:0"
+  0,  0, "u.garden_snake_Idle:0"
 }

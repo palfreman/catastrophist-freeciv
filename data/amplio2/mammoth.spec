@@ -24,5 +24,5 @@ dy = 48
 pixel_border = 0
 
 tiles = { "row", "column", "tag"
-  0,  0, "u.mammoth_Idle:0"
+  0,  0, "u.woolly_mammoth_Idle:0"
 }

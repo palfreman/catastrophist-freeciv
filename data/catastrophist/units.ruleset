@@ -1416,7 +1416,7 @@ reqs          =
       "Tech", "Polytheism", "Player", TRUE, FALSE, FALSE
     }
 obsolete_by   = "Dragoons"
-graphic       = "u.mammoth"
+graphic       = "u.woolly_mammoth"
 graphic_alt   = "u.elephants"
 sound_move    = "m_elephants"
 sound_move_alt = "m_generic"
@@ -3523,7 +3523,7 @@ name          = _("Snake")
 class         = "Beast"
 ; reqs          =
 obsolete_by   = "None"
-graphic       = "u.snake"
+graphic       = "u.garden_snake"
 graphic_alt   = "u.dinosaur"
 sound_move    = "m_generic"
 sound_move_alt = "-"
