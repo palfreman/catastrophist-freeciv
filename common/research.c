@@ -802,6 +802,37 @@ int research_goal_bulbs_required(const struct research *presearch,
 }
 
 /************************************************************************//**
+  Whether the players may choose what they research. If the ruleset gives
+  the user tech flag "FreeChoice" to any tech, only those who know such a
+  tech may; for the others it is up to a script what is researched.
+  (Catastrophist: before Subjective Consciousness nobody plans ahead, and
+  techs catch on by themselves.)
+
+  'presearch' may be nullptr.
+****************************************************************************/
+bool research_choice_allowed(const struct research *presearch)
+{
+  enum tech_flag_id flag = tech_flag_id_by_name("FreeChoice", fc_strcasecmp);
+  bool exists = FALSE;
+
+  if (presearch == nullptr || !tech_flag_id_is_valid(flag)) {
+    return TRUE;
+  }
+
+  advance_index_iterate(A_FIRST, tech) {
+    if (valid_advance_by_number(tech) != nullptr
+        && advance_has_flag(tech, flag)) {
+      if (research_invention_state(presearch, tech) == TECH_KNOWN) {
+        return TRUE;
+      }
+      exists = TRUE;
+    }
+  } advance_index_iterate_end;
+
+  return !exists;
+}
+
+/************************************************************************//**
   Returns if the given tech has to be researched to reach the goal. The
   goal itself isn't a requirement of itself.
 

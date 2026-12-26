@@ -192,6 +192,21 @@ static void science_report_combo_set_active(GtkComboBox *combo,
 }
 
 /************************************************************************//**
+  Whether the player may choose what to research. If not, say why.
+****************************************************************************/
+static bool science_choice_allowed(void)
+{
+  if (research_choice_allowed(research_get(client_player()))) {
+    return TRUE;
+  }
+
+  output_window_append(ftc_client,
+                       _("Your people do not yet plan what they will learn: "
+                         "a new craft catches on when it will."));
+  return FALSE;
+}
+
+/************************************************************************//**
   Change tech goal, research or open help dialog.
 ****************************************************************************/
 static gboolean science_diagram_button_release_callback(GtkWidget *widget,
@@ -211,7 +226,9 @@ static gboolean science_diagram_button_release_callback(GtkWidget *widget,
                                                               tech),
                             HELP_TECH);
   } else {
-    if (event->button == 1 && can_client_issue_orders()) {
+    if (event->button == 1 && can_client_issue_orders()
+        && research_invention_state(presearch, tech) != TECH_KNOWN
+        && science_choice_allowed()) {
       /* LMB: set research or research goal */
       switch (research_invention_state(research_get(client_player()),
                                        tech)) {
@@ -531,7 +548,7 @@ static void science_report_current_callback(GtkComboBox *combo,
 
   if (gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(data))) {
     popup_help_dialog_typed(tech_name, HELP_TECH);
-  } else if (can_client_issue_orders()) {
+  } else if (can_client_issue_orders() && science_choice_allowed()) {
     dsend_packet_player_research(&client.conn, tech);
   }
 
@@ -566,7 +583,7 @@ static void science_report_goal_callback(GtkComboBox *combo, gpointer data)
 
   if (gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(data))) {
     popup_help_dialog_typed(tech_name, HELP_TECH);
-  } else if (can_client_issue_orders()) {
+  } else if (can_client_issue_orders() && science_choice_allowed()) {
     dsend_packet_player_tech_goal(&client.conn, tech);
   }
 

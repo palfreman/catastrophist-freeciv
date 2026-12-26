@@ -572,11 +572,18 @@ void found_new_tech(struct research *presearch, Tech_type_id tech_found,
 
   free_current_governments_data(could_switch);
 
-  if (tech_found == presearch->tech_goal) {
+  if (tech_found == presearch->tech_goal
+      || !research_choice_allowed(presearch)) {
     presearch->tech_goal = A_UNSET;
   }
 
-  if (tech_found == presearch->researching) {
+  if (tech_found == presearch->researching
+      && !research_choice_allowed(presearch)) {
+    /* What catches on next is up to a script. */
+    notify_research(presearch, nullptr, E_TECH_LEARNED, ftc_server,
+                    _("Learned %s."), advance_name);
+    presearch->researching = A_UNSET;
+  } else if (tech_found == presearch->researching) {
     /* Try to pick new tech to research. */
     Tech_type_id next_tech = research_goal_step(presearch,
                                                 presearch->tech_goal);
@@ -1422,6 +1429,10 @@ void handle_player_research(struct player *pplayer, int tech)
     return;
   }
 
+  if (!research_choice_allowed(research)) {
+    return;
+  }
+
   if (tech != A_FUTURE
       && research_invention_state(research, tech) != TECH_PREREQS_KNOWN) {
     return;
@@ -1440,6 +1451,10 @@ void handle_player_research(struct player *pplayer, int tech)
 void handle_player_tech_goal(struct player *pplayer, int tech_goal)
 {
   struct research *research = research_get(pplayer);
+
+  if (!research_choice_allowed(research)) {
+    return;
+  }
 
   /* Set the tech goal to a defined state if it is
    * - not a future tech and not a valid goal

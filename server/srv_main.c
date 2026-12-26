@@ -1513,7 +1513,8 @@ static void end_phase(void)
   phase_players_iterate(pplayer) {
     struct research *presearch = research_get(pplayer);
 
-    if (A_UNSET == presearch->researching) {
+    if (A_UNSET == presearch->researching
+        && research_choice_allowed(presearch)) {
       Tech_type_id next_tech = research_goal_step(presearch,
                                                   presearch->tech_goal);
 

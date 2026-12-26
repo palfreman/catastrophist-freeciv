@@ -138,6 +138,7 @@ int research_goal_unknown_techs(const struct research *presearch,
                                 Tech_type_id goal);
 int research_goal_bulbs_required(const struct research *presearch,
                                  Tech_type_id goal);
+bool research_choice_allowed(const struct research *presearch);
 bool research_goal_tech_req(const struct research *presearch,
                             Tech_type_id goal, Tech_type_id tech);
 

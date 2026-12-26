@@ -81,6 +81,7 @@ bool api_edit_city_change_production(lua_State *L, City *pcity,
 bool api_edit_set_contact_diplstate(lua_State *L, const char *state);
 bool api_edit_set_diplstate(lua_State *L, Player *pplayer1,
                             Player *pplayer2, const char *state);
+void api_edit_set_research(lua_State *L, Player *pplayer, Tech_Type *ptech);
 void api_edit_change_government(lua_State *L, Player *pplayer,
                                 Government *pgov);
 void api_edit_set_conquest_victory(lua_State *L, bool enabled);

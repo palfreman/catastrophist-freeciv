@@ -23,11 +23,15 @@ format_version = 50
 ;  }
 ; Catastrophist: "NoUpkeep" techs (given and taken away by the script, never
 ; researched) cost no tech upkeep; "Hidden" techs appear in the technology
-; tree only while the player knows them.
+; tree only while the player knows them. Only a player who knows a
+; "FreeChoice" tech may choose what to research; for the others the script
+; decides what catches on (see "how crafts catch on" in script.lua).
 flags =
   { "name", "helptxt"
     "NoUpkeep", ""
     "Hidden", ""
+    "FreeChoice", _("Your people begin to plan ahead: you may choose what \
+they research.")
   }
 
 ; /* <-- avoid gettext warnings
@@ -855,7 +859,7 @@ name     = _("Subjective Consciousness")
 rule_name = "Philosophy"
 req1     = "Prophecy"
 req2     = "Literacy"
-flags    = "Bonus_Tech"
+flags    = "Bonus_Tech", "FreeChoice"
 bonus_message = _("Your people are the first to hear their own thoughts \
 as their own: looking ahead in their minds, they learn %s immediately.")
 graphic     = "a.philosophy"
@@ -868,6 +872,11 @@ The psychologist Julian Jaynes argued that early humans had a \"bicameral\"\
 Subjective consciousness - an inner self that can rehearse the future and\
  tell over the past - is, in Jaynes's account, learned: parents teach it to\
  their children. With it come reasoning and the arts of the mind.\
+"), _("\
+Until then no people plans what it will learn. A craft catches on when it\
+ will, helped along by how the people live: those among forests take to\
+ working wood, those at war to bronze, and neighbours learn from one\
+ another. A people that can imagine a future can choose its path.\
 ")
 
 [advance_physics]

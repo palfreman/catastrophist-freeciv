@@ -953,6 +953,23 @@ bool api_edit_set_diplstate(lua_State *L, Player *pplayer1,
 }
 
 /**********************************************************************//**
+  Set what a player is researching, and clear their goal.
+**************************************************************************/
+void api_edit_set_research(lua_State *L, Player *pplayer, Tech_Type *ptech)
+{
+  struct research *presearch;
+
+  LUASCRIPT_CHECK_STATE(L);
+  LUASCRIPT_CHECK_ARG_NIL(L, pplayer, 2, Player);
+  LUASCRIPT_CHECK_ARG_NIL(L, ptech, 3, Tech_Type);
+
+  presearch = research_get(pplayer);
+  choose_tech_goal(presearch, A_UNSET);
+  choose_tech(presearch, advance_number(ptech));
+  send_research_info(presearch, nullptr);
+}
+
+/**********************************************************************//**
   Put a player under the given government at once, with no revolution.
 **************************************************************************/
 void api_edit_change_government(lua_State *L, Player *pplayer,

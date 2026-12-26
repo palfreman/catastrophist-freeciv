@@ -345,6 +345,11 @@ void dai_manage_tech(struct ai_type *ait, struct player *pplayer)
    * wants correctly calculated. Add effect values in */
   dai_tech_effect_values(ait, pplayer);
 
+  /* Not ours to choose; a script does. */
+  if (!research_choice_allowed(research)) {
+    return;
+  }
+
   /* If there are humans in our team, they will choose the techs */
   research_players_iterate(research, aplayer) {
     if (!is_ai(aplayer)) {

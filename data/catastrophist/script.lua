@@ -16,6 +16,17 @@
 
 
 -- Place Ruins at the location of the destroyed city.
+-- The id of a player, city or unit as a whole number, for the names of
+-- globals kept for each of them ("wicked_3"). The id itself is a floating
+-- point number, and "wicked_3.0" cannot be read back from a saved game.
+function id_of(thing)
+  return math.floor(thing.id)
+end
+
+-- (Connected here so that it runs before all else in the turn; it is
+-- defined at the end of this file.)
+signal.connect("turn_begin", "rescue_lost_state")
+
 function city_destroyed_callback(city, loser, destroyer)
   city.tile:create_extra("Ruins", NIL)
   city.tile:remove_extra("Maglev")
@@ -2360,7 +2371,7 @@ local prophet_unsettle_city = 1    -- percent a turn: a city breaks away
 local prophet_return_wild = 1      -- percent a turn: a prophet in service leaves
 
 local function wicked_key(p)
-  return "wicked_" .. p.id
+  return "wicked_" .. id_of(p)
 end
 
 function wickedness(p)
@@ -2718,10 +2729,10 @@ local function mark_city(city, kind, turns)
   local other_building = find.building_type(names[other])
   if city:has_building(other_building) then
     edit.remove_building(city, other_building)
-    _G[other .. "_until_" .. city.id] = nil
+    _G[other .. "_until_" .. id_of(city)] = nil
   end
   edit.create_building(city, find.building_type(names[kind]))
-  _G[kind .. "_until_" .. city.id] = game.current_turn() + turns
+  _G[kind .. "_until_" .. id_of(city)] = game.current_turn() + turns
 end
 
 local function nearest_cities_of(p, tile, n)
@@ -2768,7 +2779,7 @@ function prophet_marks_fade(turn, year)
     for c in p:cities_iterate() do
       for kind, building in pairs(marks) do
         if c:has_building(building) then
-          local key = kind .. "_until_" .. c.id
+          local key = kind .. "_until_" .. id_of(c)
           local until_turn = _G[key]
           if until_turn == nil or turn >= until_turn then
             edit.remove_building(c, building)
@@ -3186,7 +3197,7 @@ function children_of_cain(people, site)
   for _i = 1, math.floor(big / 3) do
     edit.create_unit(people, free_land_near(site, 5) or site, soldier, 0, nil, -1)
   end
-  _G["cainite_" .. people.id] = 1
+  _G["cainite_" .. id_of(people)] = 1
   notify.all(_("Travellers tell of a new people, the %s, children of Cain: they build cities, work bronze, and fear no one."),
              people.nation:plural_translation())
 end
@@ -3197,7 +3208,7 @@ function cain_turn(turn, year)
     return
   end
   for c in players_iterate() do
-    if c.is_alive and _G["cainite_" .. c.id] == 1 then
+    if c.is_alive and _G["cainite_" .. id_of(c)] == 1 then
       for p in players_iterate() do
         if p ~= c and p.is_alive and not not_a_people(p)
            and c:diplstate(p) == "Peace" then
@@ -3853,7 +3864,7 @@ local function seeker_at(castle)
     for u in t:units_iterate() do
       local p = u.owner
       if not not_a_people(p)
-         and (_G["fisher_curse_" .. p.id] or 0) <= turn then
+         and (_G["fisher_curse_" .. id_of(p)] or 0) <= turn then
         return u
       end
     end
@@ -3885,7 +3896,7 @@ local function end_wasteland(p)
   if not p:knows_tech(q) then
     edit.give_tech(p, q, 0, false, "grail")
   end
-  _G["grail_asked_" .. p.id] = (_G["grail_asked_" .. p.id] or 0) + 1
+  _G["grail_asked_" .. id_of(p)] = (_G["grail_asked_" .. id_of(p)] or 0) + 1
   grail_asked_total = grail_asked_total + 1
   add_wickedness(p, -10)
   red_tower_falls(nil)
@@ -3912,10 +3923,10 @@ function grail_quest_turn(turn, year)
   if grail_asked_total >= quest_max_per_age then
     return    -- seven times the question was asked; the castle stays hidden
   end
-  local failed_key = "fisher_failed_" .. p.id
+  local failed_key = "fisher_failed_" .. id_of(p)
   if _G[failed_key] == nil then
     _G[failed_key] = 1
-    _G["fisher_curse_" .. p.id] = game.current_turn() + quest_curse_turns
+    _G["fisher_curse_" .. id_of(p)] = game.current_turn() + quest_curse_turns
     grail_next = grail_next + quest_fail_extra
     local away = far_wild_tile(castle.tile)
     show_sky("fisher", p:is_human() and p or nil)
@@ -4371,3 +4382,318 @@ end
 signal.connect("turn_begin", "age_of_gods_turn")
 
 end)()
+
+
+-- ===========================================================================
+-- Catastrophist: how crafts catch on. Before Subjective Consciousness
+-- (rule name Philosophy) nobody, human or AI, chooses what to research
+-- (see research_choice_allowed() in the server). Instead something catches
+-- on: picked at random among what the people could learn, weighted by how
+-- they live. Now and then it is something quite unlooked for. What a player
+-- was already researching when these rules came in is finished first.
+-- caught_<player id> is the rule name of what has caught on.
+-- ===========================================================================
+;(function()
+
+local unlooked_for = 15          -- percent: picked without regard to the weights
+local neighbour_pull = 1         -- added to the factor per people met who know it
+local neighbour_pull_max = 4
+local flood_pull = 10            -- Woodworking, as the omens of the Flood grow
+
+-- What is seen when each craft catches on; %s is a city.
+local signs = {
+  ["Woodworking"] = _("In %s the people have begun to shape wood with edge and wedge."),
+  ["Bronze Working"] = _("In %s bright metal has run out of the stones of a hearth, and the people are trying to make it run again."),
+  ["Masonry"] = _("In %s they are setting stone upon stone, and finding that it stands."),
+  ["Horseback Riding"] = _("The young of %s are daring one another to sit on a horse's back."),
+  ["Pottery"] = _("The children of %s left clay in the fire, and it came out hard."),
+  ["Warrior Code"] = _("In %s the men have taken to boasting, and to practising with spears."),
+  ["Alphabet"] = _("In %s they say that certain sounds have power, and they are giving each its mark."),
+  ["Ceremonial Burial"] = _("In %s they cast lots and look for signs, and bury their dead with care."),
+  ["Mysticism"] = _("In %s some sit apart with their eyes closed, and say that they see more so."),
+  ["Polytheism"] = _("The people of %s stand on the hill at dusk and lift up their arms to Saturn."),
+  ["Writing"] = _("In %s they are scratching marks in wet clay, and others can say what they mean."),
+  ["Code of Laws"] = _("The elders of %s have begun to judge like cases alike."),
+  ["Literacy"] = _("In %s even the children are learning the marks."),
+  ["The Wheel"] = _("In %s a log was sliced for a table, and it rolled away."),
+  ["Currency"] = _("In %s they are weighing out metal against everything, even cattle."),
+  ["Trade"] = _("Strangers with laden beasts are seen in %s, and they are not driven off."),
+  ["Iron Working"] = _("A stone fell from the sky near %s. The smiths are beating it."),
+  ["Mathematics"] = _("In %s they quarrelled over a field, and settled it with a knotted cord."),
+  ["Astronomy"] = _("In %s someone is counting the wandering stars, and will not come in to eat."),
+  ["Construction"] = _("In %s they have leaned stones together over a doorway, and it has not fallen."),
+  ["Bridge Building"] = _("The people of %s are tired of wading."),
+  ["Seafaring"] = _("From %s a boat went out of sight of land, and came back."),
+  ["Map Making"] = _("In %s a traveller drew the way home in the sand, and others knelt to look."),
+  ["Prophecy"] = _("In %s one cries out in the street in a voice that is not his own."),
+  ["Monotheism"] = _("In %s they are saying that there is one God, and no other."),
+  ["Monarchy"] = _("The people of %s want a king, to judge them and go out before them."),
+  ["Philosophy"] = _("In %s a child asked, \"Who is it that speaks when I think?\""),
+}
+
+local function each_tech()
+  local id = 0
+  return function()
+    id = id + 1
+    return find.tech_type(id)
+  end
+end
+
+-- How a people lives: what is around its cities, and whom it knows.
+local function way_of_life(p)
+  local w = { land = {}, water = 0, river = 0, horses = 0, beasts = 0,
+              cities = 0, war = false, met = {} }
+  local animals = animal_kingdom()
+  local centres = {}
+  for c in p:cities_iterate() do
+    w.cities = w.cities + 1
+    table.insert(centres, c.tile)
+    for t in c.tile:circle_iterate(5) do
+      local name = t.terrain:rule_name()
+      w.land[name] = (w.land[name] or 0) + 1
+      if t.terrain:class_name() == "Oceanic" then
+        w.water = w.water + 1
+      end
+      if t:has_extra("River") then
+        w.river = w.river + 1
+      end
+    end
+  end
+  if animals ~= nil then
+    for u in animals:units_iterate() do
+      for _i, t in ipairs(centres) do
+        if u.tile:sq_distance(t) <= 36 then
+          if u.utype:rule_name() == "Horsemen" then
+            w.horses = w.horses + 1
+          else
+            w.beasts = w.beasts + 1
+          end
+          break
+        end
+      end
+    end
+  end
+  for q in players_iterate() do
+    if q ~= p and q.is_alive and not not_a_people(q) then
+      local ds = p:diplstate(q)
+      if ds ~= nil and ds ~= "Never met" then
+        table.insert(w.met, q)
+        if ds == "War" then
+          w.war = true
+        end
+      end
+    end
+  end
+  return w
+end
+
+-- What a way of life adds to the weight (1) of a craft.
+local function share(w, ...)      -- of these terrains around the cities, 0 to 1
+  local n, all = 0, 0
+  for _name, k in pairs(w.land) do
+    all = all + k
+  end
+  for _i, name in ipairs({ ... }) do
+    n = n + (w.land[name] or 0)
+  end
+  return all > 0 and n / all or 0
+end
+
+local function omen()
+  return flood_state == "waiting" and math.min(1, flood_ratio or 0) or 0
+end
+
+local pulls = {
+  ["Woodworking"] = function(w)
+    return 8 * share(w, "Forest", "Jungle") + flood_pull * omen()
+  end,
+  ["Bronze Working"] = function(w)
+    return 10 * share(w, "Hills", "Mountains") + (w.war and 3 or 0)
+  end,
+  ["Iron Working"] = function(w)
+    return 8 * share(w, "Hills", "Mountains") + (w.war and 3 or 0)
+  end,
+  ["Masonry"] = function(w)
+    return 8 * share(w, "Hills", "Mountains", "Desert")
+  end,
+  ["Warrior Code"] = function(w)
+    return (w.war and 4 or 0) + math.min(2, 0.3 * w.beasts)
+  end,
+  ["Horseback Riding"] = function(w)
+    return math.min(5, 1.5 * w.horses) + 2 * share(w, "Plains", "Grassland")
+  end,
+  ["The Wheel"] = function(w)
+    return 3 * share(w, "Plains", "Grassland", "Desert")
+  end,
+  ["Pottery"] = function(w)
+    return math.min(4, 0.3 * w.river) + math.min(1, 0.1 * w.cities)
+  end,
+  ["Bridge Building"] = function(w)
+    return math.min(4, 0.3 * w.river)
+  end,
+  ["Seafaring"] = function(w) return math.min(4, 0.2 * w.water) end,
+  ["Map Making"] = function(w) return math.min(4, 0.2 * w.water) end,
+  ["Currency"] = function(w) return #w.met end,
+  ["Trade"] = function(w) return #w.met end,
+  ["Writing"] = function(w) return 2 + 0.2 * w.cities end,
+  ["Code of Laws"] = function(w) return 0.3 * w.cities end,
+  ["Monarchy"] = function(w) return 0.2 * w.cities + (w.war and 2 or 0) end,
+  ["Ceremonial Burial"] = function(w) return 1 + 3 * omen() end,
+  ["Polytheism"] = function(w) return grail_state == "grail" and 2 or 1 end,
+  ["Mysticism"] = function(w)
+    return (grail_state == "waste" or age_stage == "black") and 4 or 1
+  end,
+  ["Astronomy"] = function(w) return age_stage ~= "" and 3 or 0 end,
+  ["Prophecy"] = function(w) return 6 end,
+  ["Literacy"] = function(w) return 6 end,
+  ["Philosophy"] = function(w) return 12 end,
+}
+
+-- The weight of every craft this people could take up now.
+function craft_weights(p)
+  local w = way_of_life(p)
+  local list = {}
+  for tech in each_tech() do
+    if p:can_research(tech) then
+      local pull = pulls[tech:rule_name()]
+      local weight = 1 + (pull and pull(w) or 0)
+      local known = 0
+      for _i, q in ipairs(w.met) do
+        if q:knows_tech(tech) then
+          known = known + 1
+        end
+      end
+      weight = weight * math.min(neighbour_pull_max, 1 + neighbour_pull * known)
+      table.insert(list, { tech, weight })
+    end
+  end
+  return list
+end
+
+local function craft_catches_on(p)
+  local list = craft_weights(p)
+  if #list == 0 then
+    return
+  end
+  if random(1, 100) <= unlooked_for then
+    for _i, e in ipairs(list) do
+      e[2] = 1
+    end
+  end
+  local tech = weighted_pick(list)
+  _G["caught_" .. id_of(p)] = tech:rule_name()
+  edit.set_research(p, tech)
+  if p:is_human() then
+    local cities = {}
+    for c in p:cities_iterate() do
+      table.insert(cities, c)
+    end
+    if #cities > 0 then
+      local c = cities[random(1, #cities)]
+      local sign = signs[tech:rule_name()]
+      if sign ~= nil then
+        notify.event(p, c.tile, E.TECH_GOAL, sign .. " (%s)", c.name,
+                     tech:name_translation())
+      else
+        notify.event(p, c.tile, E.TECH_GOAL,
+                     _("In %s a new thing has caught on: %s."), c.name,
+                     tech:name_translation())
+      end
+    else
+      notify.event(p, nil, E.TECH_GOAL, _("A new thing has caught on: %s."),
+                   tech:name_translation())
+    end
+  end
+end
+
+function crafts_turn(turn, year)
+  local mind = find.tech_type("Philosophy")
+  for p in players_iterate() do
+    if p.is_alive and not not_a_people(p) then
+      local key = "caught_" .. id_of(p)
+      local chooses = p:knows_tech(mind)
+      if chooses then
+        if _G[key] ~= "free" then
+          _G[key] = "free"
+          if p:is_human() then
+            notify.event(p, nil, E.TECH_GOAL,
+                         _("Your people can imagine a future, and plan for it: from now on you choose what they learn."))
+          end
+        end
+      elseif not fall_done then
+        _G[key] = "garden"      -- nothing is learned in the Garden
+      else
+        if _G[key] == "free" and p:is_human() then
+          notify.event(p, nil, E.TECH_GOAL,
+                       _("The inner voice has fallen silent. Your people no longer plan what they will learn."))
+        end
+        local current = p:researching()
+        if type(current) == "string" then
+          current = nil         -- a future tech
+        end
+        if _G[key] == nil and p:is_human() and current ~= nil
+           and p:can_research(current) then
+          _G[key] = current:rule_name()   -- finish what was begun
+        end
+        local caught = find.tech_type(_G[key] or "")
+        if caught ~= nil and p:can_research(caught) then
+          if current ~= caught then
+            edit.set_research(p, caught)
+          end
+        else
+          craft_catches_on(p)
+        end
+      end
+    end
+  end
+end
+signal.connect("turn_begin", "crafts_turn")
+
+end)()
+
+
+-- Catastrophist: rescue. Until 2026-12-26 a saved game could lose all the
+-- script's variables when loaded (see id_of), and the script then took the
+-- world to be in the Garden still. If the peoples have plainly left it, put
+-- things back as well as can be told from the world itself.
+function rescue_lost_state(turn, year)
+  if fall_done then
+    return
+  end
+  local fallen, covenant = false, false
+  local cov = find.tech_type("The Covenant")
+  for p in players_iterate() do
+    if p.is_alive and not not_a_people(p) and p:num_cities() > 0
+       and p.government:rule_name() ~= "Adamic" then
+      fallen = true
+      covenant = covenant or p:knows_tech(cov)
+    end
+  end
+  if not fallen then
+    return
+  end
+  fall_done = true
+  fall_turn = turn
+  flood_state = covenant and "done" or "waiting"
+  -- The cold pole is the one with the most ice.
+  local ice = 0
+  for t in whole_map_iterate() do
+    if t.terrain:rule_name() == "Glacier" then
+      ice = ice + (t:latitude() > 0 and 1 or -1)
+    end
+  end
+  pole_flipped = not covenant and ice > 0
+  local king = heavenly_kingdom()
+  if king ~= nil then
+    heavenly_state = covenant and "restored" or "reigning"
+    heavenly_ruler = king.nation:rule_name()
+  end
+  for p in players_iterate() do
+    if p.is_alive and not p:is_human() and not not_a_people(p)
+       and not covenant then
+      _G["cainite_" .. id_of(p)] = 1
+    end
+  end
+  set_contact_rule()
+  log.normal("Catastrophist: the script's state was lost from this saved game; restored what could be told from the world.")
+end
