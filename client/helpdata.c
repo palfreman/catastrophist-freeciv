@@ -3862,6 +3862,32 @@ const char *helptext_extra_for_terrain_str(struct extra_type *pextra,
 }
 
 /************************************************************************//**
+  Whether the extra's requirements allow it to be built on the terrain at
+  all. Only requirements about the tile itself are considered, not those
+  about its neighbors.
+****************************************************************************/
+static bool extra_buildable_on_terrain(const struct extra_type *pextra,
+                                       struct terrain *pterrain)
+{
+  struct universal for_terr
+    = { .kind = VUT_TERRAIN, .value = { .terrain = pterrain }};
+
+  requirement_vector_iterate(&(pextra->reqs), preq) {
+    if (preq->range == REQ_RANGE_TILE || preq->range == REQ_RANGE_LOCAL) {
+      enum req_item_found found
+        = universal_fulfills_requirement(preq, &for_terr);
+
+      if ((found == ITF_NO && preq->present)
+          || (found == ITF_YES && !preq->present)) {
+        return FALSE;
+      }
+    }
+  } requirement_vector_iterate_end;
+
+  return TRUE;
+}
+
+/************************************************************************//**
   Append misc dynamic text for extras.
   Assumes build time and conflicts are handled in the GUI front-end.
 
@@ -4296,6 +4322,11 @@ void helptext_extra(char *buf, size_t bufsz, struct player *pplayer,
                            : terrain_extra_build_time(t, ACTIVITY_BASE, pextra);
         const char *bonus_text
           = road ? helptext_road_bonus_str(t, proad) : NULL;
+
+        if (pextra->buildable && !extra_buildable_on_terrain(pextra, t)) {
+          continue;
+        }
+
         if (turns > 0 || bonus_text) {
           const char *terrain = terrain_name_translation(t);
           int slen = 12 - (int)get_internal_string_length(terrain);
