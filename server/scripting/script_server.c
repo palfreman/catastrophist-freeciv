@@ -488,6 +488,11 @@ static void script_server_signals_create(void)
   luascript_signal_create(fcl_main, "city_destroyed", 3,
                           API_TYPE_CITY, API_TYPE_PLAYER, API_TYPE_PLAYER);
 
+  /* Catastrophist: a player has broken a treaty and so begun a war.
+   * First player is the one who did it, second is the other. */
+  luascript_signal_create(fcl_main, "war_declared", 2,
+                          API_TYPE_PLAYER, API_TYPE_PLAYER);
+
   /* First player is former owner, second new one. */
   luascript_signal_create(fcl_main, "city_transferred", 4,
                           API_TYPE_CITY, API_TYPE_PLAYER, API_TYPE_PLAYER,

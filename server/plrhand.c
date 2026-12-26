@@ -1042,6 +1042,10 @@ void handle_diplomacy_cancel_pact(struct player *pplayer,
                 nation_plural_for_player(pplayer),
                 diplstate_type_translated_name(new_type));
 
+  if (new_type == DS_WAR) {
+    script_server_signal_emit("war_declared", pplayer, pplayer2);
+  }
+
   /* Check fall-out of a war declaration. */
   players_iterate_alive(other) {
     if (other != pplayer && other != pplayer2

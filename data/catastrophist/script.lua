@@ -3898,6 +3898,7 @@ local function end_wasteland(p)
   end
   _G["grail_asked_" .. id_of(p)] = (_G["grail_asked_" .. id_of(p)] or 0) + 1
   grail_asked_total = grail_asked_total + 1
+  ledger_add(p, "question")
   add_wickedness(p, -10)
   red_tower_falls(nil)
   show_sky("grail_won")
@@ -4697,3 +4698,193 @@ function rescue_lost_state(turn, year)
   set_contact_rule()
   log.normal("Catastrophist: the script's state was lost from this saved game; restored what could be told from the world.")
 end
+
+
+-- Catastrophist: the lifetime ledger. Heaven keeps account of every people
+-- from the Fall to the end. Unlike wickedness, which fades, nothing here is
+-- ever forgotten. Only the deeds themselves are counted, so how they weigh
+-- against one another can still be changed for a game under way. It is read
+-- out when the last human player's people perishes; later also on the day of
+-- judgement (see late-game-plan.md).
+--
+-- Each count is a global, ledger_<deed>_<nation>: only plain values are
+-- saved, and a player's number may pass to another people when it dies.
+-- Shown in this order; { deed, weight, text }.
+;(function()
+
+local deeds = {
+  { "question", 30, _("asked the Fisher King the question: %d") },
+  { "saved",     1, _("carried through the Flood: %d") },
+  { "fruit",   -10, _("ate the Fruit of the Tree of Knowledge") },
+  { "blood",    -1, _("slain in war: %d") },
+  { "begun",    -2, _("of these, slain in wars they began: %d") },
+  { "wars",     -5, _("wars begun: %d") },
+  { "taken",    -2, _("cities taken by force: %d") },
+  { "razed",    -8, _("cities destroyed: %d") },
+  { "prophets", -10, _("prophets killed: %d") },
+  { "heaven",  -15, _("hosts of heaven slain: %d") },
+}
+
+-- A nation's name as part of a variable's name.
+local function ledger_nation(p)
+  return (p.nation:rule_name():gsub("[^%w]", "_"))
+end
+
+local function ledger_key(deed, nation)
+  return "ledger_" .. deed .. "_" .. nation
+end
+
+function ledger_count(p, deed)
+  return _G[ledger_key(deed, ledger_nation(p))] or 0
+end
+
+function ledger_add(p, deed, n)
+  if p == nil or not_a_people(p) then
+    return
+  end
+  local key = ledger_key(deed, ledger_nation(p))
+  _G[key] = (_G[key] or 0) + (n or 1)
+end
+
+function ledger_balance(p)
+  local sum = 0
+  for _i, d in ipairs(deeds) do
+    sum = sum + d[2] * ledger_count(p, d[1])
+  end
+  return sum
+end
+
+-- Who began the war between two peoples: ledger_war_<a>__<b> = 1 if a did.
+local function war_key(a, b)
+  return "ledger_war_" .. ledger_nation(a) .. "__" .. ledger_nation(b)
+end
+
+function ledger_war_declared(aggressor, victim)
+  if not_a_people(aggressor) or not_a_people(victim) then
+    return
+  end
+  ledger_add(aggressor, "wars")
+  _G[war_key(aggressor, victim)] = 1
+  _G[war_key(victim, aggressor)] = nil
+end
+-- A server built before this signal existed goes without it.
+pcall(signal.connect, "war_declared", "ledger_war_declared")
+
+function ledger_unit_lost(unit, owner, reason, killer)
+  if not fall_done or reason ~= "killed" or killer == nil
+     or killer == owner then
+    return
+  end
+  if is_prophet(unit) then
+    ledger_add(killer, "prophets")
+  elseif is_heavenly(owner) then
+    ledger_add(killer, "heaven")
+  elseif not not_a_people(owner) then
+    ledger_add(killer, "blood")
+    if _G[war_key(killer, owner)] == 1 then
+      ledger_add(killer, "begun")
+    end
+  end
+end
+signal.connect("unit_lost", "ledger_unit_lost")
+
+function ledger_city_destroyed(city, loser, destroyer)
+  if fall_done and not packing_up and destroyer ~= nil
+     and destroyer ~= loser then
+    ledger_add(destroyer, "razed")
+  end
+  return false
+end
+signal.connect("city_destroyed", "ledger_city_destroyed")
+
+function ledger_city_transferred(city, loser, winner, reason)
+  if reason == "conquest" and winner ~= loser then
+    ledger_add(winner, "taken")
+  end
+end
+signal.connect("city_transferred", "ledger_city_transferred")
+
+function ledger_building_built(building, city)
+  if building:rule_name() == "Fruit of the Tree of Knowledge" then
+    ledger_add(city.owner, "fruit")
+  end
+end
+signal.connect("building_built", "ledger_building_built")
+
+-- Read the ledger out to every human player, the best people first.
+function ledger_read(head, opening)
+  local peoples = {}
+  for p in players_iterate() do
+    if not not_a_people(p) then
+      table.insert(peoples, { p = p, sum = ledger_balance(p) })
+    end
+  end
+  table.sort(peoples, function(a, b)
+    if a.sum ~= b.sum then
+      return a.sum > b.sum
+    end
+    return a.p.nation:rule_name() < b.p.nation:rule_name()
+  end)
+  local lines = { opening, "" }
+  for _i, e in ipairs(peoples) do
+    table.insert(lines, string.format(e.p.is_alive and _("%s (%d)")
+                                      or _("%s, who are no more (%d)"),
+                                      e.p.nation:plural_translation(), e.sum))
+    local any = false
+    for _j, d in ipairs(deeds) do
+      local n = ledger_count(e.p, d[1])
+      if n > 0 then
+        any = true
+        table.insert(lines, "   " .. string.format(d[3], n))
+      end
+    end
+    if not any then
+      table.insert(lines, "   " .. _("nothing is written"))
+    end
+  end
+  local text = table.concat(lines, "\n")
+  for p in players_iterate() do
+    if p:is_human() then
+      notify.page(p, _("The Ledger"), head, text)
+    end
+  end
+end
+
+ledger_flood_seen = false
+ledger_closed = false
+
+function ledger_turn(turn, year)
+  -- Those who came through the waters are counted once, as they settle.
+  if flood_state == "rising" or flood_state == "flooded"
+     or flood_state == "receding" then
+    ledger_flood_seen = true
+  elseif flood_state == "done" and ledger_flood_seen then
+    ledger_flood_seen = false
+    for p in players_iterate() do
+      if p.is_alive then
+        ledger_add(p, "saved", p:num_units())
+      end
+    end
+  end
+  -- The last human player's people is gone.
+  if ledger_closed then
+    return
+  end
+  local dead = false
+  for p in players_iterate() do
+    if p:is_human() then
+      if p.is_alive then
+        return
+      end
+      dead = true
+    end
+  end
+  if dead then
+    ledger_closed = true
+    ledger_read(_("The ledger is opened"),
+                _("Your people are no more. A book is opened that was never closed, and what is written there is read aloud."))
+  end
+end
+signal.connect("turn_begin", "ledger_turn")
+
+end)()
