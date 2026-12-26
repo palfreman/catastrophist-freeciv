@@ -309,7 +309,8 @@ TERRAIN:
   known.
 
 - The only terrain transformations available before the end of the tech
-  tree are: Jungle -> Swamp; and Plains <-> Forest  <-> Grassland.
+  tree are: Jungle -> Swamp -> Grassland; and Plains <-> Forest  <->
+  Grassland.
 
 - The following diagram shows all the transformations available with
   the discovery of Fusion Power. Redesigned so all useful alterations can
@@ -354,6 +355,7 @@ Mountains 0/1/0  NO        *+2(10)     +0(6)  0/3/0  0/4/0  Hills(36)
 
 F/P/T = Food/Production/Trade output; (t) = turns
 MAX1 = Irrigation/Mine/Road/Harbor; MAX2 = Farmland/Railroad/Oil Well.
+(Swamp can also be drained into Grassland, in 15 turns.)
 * = Changes compared to civ2 ruleset. Most affected are Jungles, Swamps
     and Tundras.
 
