@@ -4401,35 +4401,78 @@ local neighbour_pull = 1         -- added to the factor per people met who know 
 local neighbour_pull_max = 4
 local flood_pull = 10            -- Woodworking, as the omens of the Flood grow
 
--- What is seen when each craft catches on; %s is a city.
+-- What is said when each craft catches on; %s is a city. Nobody plans a craft
+-- yet: each is seen first among the gods, and copied. (Crafts that need The
+-- Covenant come after the Flood, when Saturn's old sky is a memory.)
 local signs = {
-  ["Woodworking"] = _("In %s the people have begun to shape wood with edge and wedge."),
-  ["Bronze Working"] = _("In %s bright metal has run out of the stones of a hearth, and the people are trying to make it run again."),
-  ["Masonry"] = _("In %s they are setting stone upon stone, and finding that it stands."),
-  ["Horseback Riding"] = _("The young of %s are daring one another to sit on a horse's back."),
-  ["Pottery"] = _("The children of %s left clay in the fire, and it came out hard."),
-  ["Warrior Code"] = _("In %s the men have taken to boasting, and to practising with spears."),
-  ["Alphabet"] = _("In %s they say that certain sounds have power, and they are giving each its mark."),
-  ["Ceremonial Burial"] = _("In %s they cast lots and look for signs, and bury their dead with care."),
-  ["Mysticism"] = _("In %s some sit apart with their eyes closed, and say that they see more so."),
-  ["Polytheism"] = _("The people of %s stand on the hill at dusk and lift up their arms to Saturn."),
-  ["Writing"] = _("In %s they are scratching marks in wet clay, and others can say what they mean."),
-  ["Code of Laws"] = _("The elders of %s have begun to judge like cases alike."),
-  ["Literacy"] = _("In %s even the children are learning the marks."),
-  ["The Wheel"] = _("In %s a log was sliced for a table, and it rolled away."),
-  ["Currency"] = _("In %s they are weighing out metal against everything, even cattle."),
-  ["Trade"] = _("Strangers with laden beasts are seen in %s, and they are not driven off."),
-  ["Iron Working"] = _("A stone fell from the sky near %s. The smiths are beating it."),
-  ["Mathematics"] = _("In %s they quarrelled over a field, and settled it with a knotted cord."),
-  ["Astronomy"] = _("In %s someone is counting the wandering stars, and will not come in to eat."),
-  ["Construction"] = _("In %s they have leaned stones together over a doorway, and it has not fallen."),
-  ["Bridge Building"] = _("The people of %s are tired of wading."),
-  ["Seafaring"] = _("From %s a boat went out of sight of land, and came back."),
-  ["Map Making"] = _("In %s a traveller drew the way home in the sand, and others knelt to look."),
-  ["Prophecy"] = _("In %s one cries out in the street in a voice that is not his own."),
-  ["Monotheism"] = _("In %s they are saying that there is one God, and no other."),
-  ["Monarchy"] = _("The people of %s want a king, to judge them and go out before them."),
-  ["Philosophy"] = _("In %s a child asked, \"Who is it that speaks when I think?\""),
+  ["Woodworking"] =
+    _("In %s they tell of the tree that stands at the pole of the world with the stars hung in its branches, and they take up the axe to hew its likeness."),
+  ["Bronze Working"] =
+    _("The smiths of %s have dreamed of Tubal-cain beating out the shining shield of Saturn, and they blow upon their fires until the stones weep metal."),
+  ["Masonry"] =
+    _("The people of %s say that in the beginning one stone stood in the midst of the waters, and the god stood upon it. They are setting stone upon stone to raise it again."),
+  ["Horseback Riding"] =
+    _("The people of %s have watched the white horses of heaven run round the golden post at the pole, and their young have gone out to catch their own."),
+  ["Pottery"] =
+    _("The people of %s say that heaven is a great jar, turning in the hands of the god who shaped the first man out of clay. They are kneading clay to do as he did."),
+  ["Warrior Code"] =
+    _("The men of %s have seen the red warrior stand before the face of Saturn with the lightning in his hand, and they are learning to stand as he stands."),
+  ["Alphabet"] =
+    _("In %s they say that the god spoke, and his words flew out as fire and became the host of heaven. They are learning which sounds have power."),
+  ["Ceremonial Burial"] =
+    _("In %s the dead are laid with their faces to the pole, ready to climb the pillar of fire, and the old women cast bones to learn what the god will say to them."),
+  ["Mysticism"] =
+    _("Some in %s have gazed into the Eye of heaven until it gazed back, and they come home with shining faces."),
+  ["Polytheism"] =
+    _("The people of %s stand on the hill at dusk and lift up their arms, as the crescent lifts its arms about Saturn."),
+  ["Writing"] =
+    _("They say in %s that Thoth came by night and pressed the footprints of the ibis into the wet clay, and that whoever can follow them will hear the dead speak."),
+  ["Code of Laws"] =
+    _("The elders of %s say that Shamash, who never stirs from his seat, holds out the rod and the ring to the just. They mean to judge as he judges."),
+  ["Literacy"] =
+    _("In %s they are reading from the tablets that Xisuthrus buried at Sippar, to save the words of the first age from the Flood."),
+  ["The Wheel"] =
+    _("The people of %s behold the great wheel of heaven, turning about Saturn with shining spokes, and begin to build their own."),
+  ["Currency"] =
+    _("In %s they say that the flesh of the gods is gold and their bones are silver, and they have begun to weigh out bright metal as though it were holy."),
+  ["Trade"] =
+    _("A stranger with wings upon his sandals, who guides travellers and the dead alike, was seen on the road to %s. Laden beasts came after him."),
+  ["Iron Working"] =
+    _("A piece of heaven has fallen near %s, black and burning. The smiths say it is the bone of a god, and they are beating it."),
+  ["Mathematics"] =
+    _("In %s they stretch a cord from a peg and walk the circle, as the goddess Seshat did when she measured out the house of heaven."),
+  ["Astronomy"] =
+    _("A shepherd of %s lies awake numbering the bright ones that circle the throne of Saturn, and gives to each the name of a god."),
+  ["Construction"] =
+    _("The builders of %s say that the gate of heaven stands between two horns of light. They have leaned stone against stone to make a gate like it."),
+  ["Bridge Building"] =
+    _("In %s they tell of Bifrost, the burning bridge by which the gods come down to men, and they are throwing a span across the water."),
+  ["Seafaring"] =
+    _("The old ones of %s remember the crescent ship that sailed round heaven and never sank, and they are building one to follow it."),
+  ["Map Making"] =
+    _("In %s they have drawn the world as the god quartered it: a circle, a cross within it, and four rivers running out from the middle."),
+  ["Prophecy"] =
+    _("A wild man has come to %s out of the wilderness, and a voice that is not his own cries out of his mouth."),
+  ["Monotheism"] =
+    _("In %s they say that the gods of all the nations were only names for One, who sat alone in heaven before the years were counted."),
+  ["Monarchy"] =
+    _("The people of %s remember that Saturn was once king upon the earth, and the land gave freely. They want a king to sit in his seat."),
+  ["Monasticism"] =
+    _("Some of the people of %s have gone up to live on the mountain, near the place where heaven was once moored to the earth, and they keep the hours in silence."),
+  ["The Republic"] =
+    _("In %s they say that when Saturn reigned there was neither master nor slave, and for one feast in the year they change places to remember it. Some ask why it should be only one."),
+  ["Invention"] =
+    _("In %s they speak of the fish-man Oannes, who came up out of the sea and taught men everything there is to know. They have begun to wonder what he left out."),
+  ["Banking"] =
+    _("In %s they tell of Frodi's mill, which ground out gold for as long as it turned. The money-changers say they have found out how it was done."),
+  ["Magnetism"] =
+    _("Near %s lies a black stone that turns its face to the north, where the old god had his seat, and will look nowhere else."),
+  ["Physics"] =
+    _("In %s they ask what held Saturn fast in heaven for all that age, and what it was that let him go."),
+  ["Navigation"] =
+    _("The sailors of %s steer by the Nail of the North, which was driven in, they say, where the throne of Saturn stood."),
+  ["Philosophy"] =
+    _("The gods have fallen silent in %s. In the stillness a child asks, \"Who is it that speaks when I think?\""),
 }
 
 local function each_tech()
@@ -4593,11 +4636,11 @@ local function craft_catches_on(p)
       local c = cities[random(1, #cities)]
       local sign = signs[tech:rule_name()]
       if sign ~= nil then
-        notify.event(p, c.tile, E.TECH_GOAL, sign .. " (%s)", c.name,
+        notify.event(p, c.tile, E.TECH_GOAL, sign .. " " .. _("(Your people are learning: %s)"), c.name,
                      tech:name_translation())
       else
         notify.event(p, c.tile, E.TECH_GOAL,
-                     _("In %s a new thing has caught on: %s."), c.name,
+                     _("In %s they say that a god has shown them a new thing. (Your people are learning: %s)"), c.name,
                      tech:name_translation())
       end
     else

@@ -1136,8 +1136,8 @@ name     = _("The Wheel")
 req1     = "Horseback Riding"
 req2     = "Woodworking"
 flags    = ""
-graphic     = "a.the_wheel"
-graphic_alt = "-"
+graphic     = "a.saturn_wheel"
+graphic_alt = "a.the_wheel"
 helptext = _("\
 The wheel is the oldest picture of the sky: Saturn the hub, his\
  glorious band the rim, the four streams of light the spokes. The\

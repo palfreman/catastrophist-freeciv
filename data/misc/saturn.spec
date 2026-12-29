@@ -18,4 +18,5 @@ sprites =
 	{	"tag", "file"
 		"image.saturn_venus", "misc/saturn_venus"
 		"a.saturns_favour", "misc/saturn_favour"
+		"a.saturn_wheel", "misc/saturn_wheel"
 	}

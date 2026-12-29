@@ -49,6 +49,7 @@ pkgdata_DATA =          \
 	saturn.spec	\
 	saturn_venus.png	\
 	saturn_favour.png	\
+	saturn_wheel.png	\
 	sky.spec	\
 	sky_grail.png	\
 	sky_wasteland.png	\
