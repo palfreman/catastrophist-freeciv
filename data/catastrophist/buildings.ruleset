@@ -1784,11 +1784,6 @@ The entire map becomes permanently visible to the player who owns it \
 cities (but not units) despite fog-of-war.  It allows all players to \
 start building spaceship parts (assuming they have researched the \
 necessary technologies).\
-"), _("\
-Completion of the Apollo Program also allows nuclear-armed powers to \
-declare war without provocation, regardless of the existence of the \
-United Nations, and AI players will no longer be friendly towards the \
-owner of the United Nations or the Eiffel Tower.\
 ")
 
 [building_asmiths_trading_co]
@@ -1892,35 +1887,6 @@ Each tile worked by the city where this wonder is built produces \
 one extra research point.\
 ")
 
-[building_cure_for_cancer]
-name		= _("Cure For Cancer")
-genus		= "GreatWonder"
-reqs	=
-    { "type", "name", "range", "present", "survives", "quiet"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
-      "Tech", "Genetic Engineering", "Player", TRUE, FALSE, FALSE
-    }
-graphic         = "b.cure_for_cancer"
-graphic_alt     = "-"
-graphic_alt2    = "-"
-obsolete_by	=
-    { "type", "name", "range"
-    }
-build_cost	= 600
-upkeep		= 0
-sabotage	= 0
-sound		= "w_cure_for_cancer"
-sound_alt	= "w_generic"
-sound_alt2      = "-"
-; /* xgettext:no-c-format */
-helptext	= _("\
-This stunning technological achievement makes one content citizen \
-happy in each of your cities (2 extra luxury per city). It further \
-reduces your risk of plague (by 10% of the base chance); with \
-knowledge of Medicine, any of your cities with an Aqueduct and a \
-Sewer System will be entirely free of plague.\
-")
-
 [building_darwins_voyage]
 name		= _("Darwin's Voyage")
 genus		= "GreatWonder"
@@ -1948,33 +1914,6 @@ All your cities generate 1 extra science bulb.\
 "), _("\
 Upon completion of this wonder, scientist specialists' research output \
 increases to 3 permanently for every nation.\
-")
-
-[building_eiffel_tower]
-name		= _("Eiffel Tower")
-genus		= "GreatWonder"
-reqs	=
-    { "type", "name", "range", "present", "survives", "quiet"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
-      "Tech", "Railroad", "Player", TRUE, FALSE, FALSE
-    }
-graphic         = "b.eiffel_tower"
-graphic_alt     = "-"
-graphic_alt2    = "-"
-obsolete_by	=
-    { "type", "name", "range"
-    }
-build_cost	= 300
-upkeep		= 0
-sabotage	= 0
-sound		= "w_eiffel_tower"
-sound_alt	= "w_generic"
-sound_alt2      = "-"
-helptext	= _("\
-AI nations are more inclined to be friendly and forgiving toward the \
-owner of this wonder (until the Apollo Program is completed). It also \
-reduces the pollution caused by the population; it counteracts the \
-pollution associated with a single building in each of your cities.\
 ")
 
 [building_great_library]
@@ -2201,31 +2140,6 @@ unhappiness caused by a single military unit (except under Democracy, \
 where a single unit makes two citizens unhappy). Under governments \
 where unit upkeep is paid in gold, it gives two free gold per city \
 towards upkeep every turn.\
-")
-
-[building_leonardos_workshop]
-name		= _("Leonardo's Workshop")
-genus		= "GreatWonder"
-reqs	=
-    { "type", "name", "range", "present", "survives", "quiet"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
-      "Tech", "Invention", "Player", TRUE, FALSE, FALSE
-    }
-graphic         = "b.leonardos_workshop"
-graphic_alt     = "-"
-graphic_alt2    = "-"
-obsolete_by	=
-    { "type", "name", "range", "survives"
-      "Tech", "Combustion", "Player", FALSE
-    }
-build_cost	= 400
-upkeep		= 0
-sabotage	= 0
-sound		= "w_leonardos_workshop"
-sound_alt	= "w_generic"
-sound_alt2      = "-"
-helptext	= _("\
-Upgrades one obsolete unit per game turn.\
 ")
 
 [building_lighthouse]
@@ -3232,123 +3146,6 @@ owner despite fog-of-war.\
 "), _("\
 Completion of this wonder permanently doubles the effect of \
 Research Labs for every player.\
-")
-
-[building_shakespeares_theatre]
-name		= _("Shakespeare's Theater")
-rule_name	= "Shakespeare's Theatre"  ; en_GB spelling used originally
-genus		= "GreatWonder"
-reqs	=
-    { "type", "name", "range", "present", "survives", "quiet"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
-      "Tech", "Sanitation", "Player", TRUE, FALSE, FALSE
-    }
-graphic         = "b.shakespeares_theatre"
-graphic_alt     = "-"
-graphic_alt2    = "-"
-obsolete_by	=
-    { "type", "name", "range"
-    }
-build_cost	= 300
-upkeep		= 0
-sabotage	= 0
-sound		= "w_shakespeares_theatre"
-sound_alt	= "w_generic"
-sound_alt2      = "-"
-helptext	= _("\
-Gives 1 additional luxury to every city, and 6 luxuries to the city \
-where it is located.\
-"), _("\
-Upon completion of this wonder, entertainer specialists' luxury \
-output increases to 3 permanently for every nation.\
-")
-
-[building_statue_of_liberty]
-name		= _("Statue of Liberty")
-genus		= "GreatWonder"
-reqs	=
-    { "type", "name", "range", "present", "survives", "quiet"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
-      "Tech", "Democracy", "Player", TRUE, FALSE, FALSE
-    }
-graphic         = "b.statue_of_liberty"
-graphic_alt     = "-"
-graphic_alt2    = "-"
-obsolete_by	=
-    { "type", "name", "range"
-    }
-build_cost	= 400
-upkeep		= 0
-sabotage	= 0
-sound		= "w_statue_of_liberty"
-sound_alt	= "w_generic"
-sound_alt2      = "-"
-helptext	= _("\
-Allows you to choose any government, including those that have not yet \
-been researched by your civilization, and without the transition \
-period of Anarchy. It also allows unprovoked declaration of war \
-regardless of any senate instituted by a Democracy or Federation \
-government or by the United Nations.\
-")
-
-[building_united_nations]
-name		= _("United Nations")
-genus		= "GreatWonder"
-reqs	=
-    { "type", "name", "range", "present", "survives", "quiet"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
-      "Tech", "Communism", "Player", TRUE, FALSE, FALSE
-    }
-graphic         = "b.united_nations"
-graphic_alt     = "-"
-graphic_alt2    = "-"
-obsolete_by	=
-    { "type", "name", "range"
-    }
-build_cost	= 600
-upkeep		= 0
-sabotage	= 0
-sound		= "w_united_nations"
-sound_alt	= "w_generic"
-sound_alt2      = "-"
-helptext	= _("\
-Creates a world senate that prevents unprovoked declaration of war by \
-any nuclear-capable nation (that is, any nation with knowledge of \
-Nuclear Fission, once the Manhattan Project has been built). \
-AI players are more inclined to be friendly and forgiving toward the \
-owner of this wonder. These effects last until the Apollo Program \
-is completed.\
-"), _("\
-Also, if any player's city is in disorder for more than two turns in \
-a row, that player's government falls (even for governments other than \
-Republic and Democracy).\
-")
-
-[building_womens_suffrage]
-name		= _("Women's Suffrage")
-genus		= "GreatWonder"
-reqs	=
-    { "type", "name", "range", "present", "survives", "quiet"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
-      "Tech", "Conscription", "Player", TRUE, FALSE, FALSE
-    }
-graphic         = "b.womens_suffrage"
-graphic_alt     = "-"
-graphic_alt2    = "-"
-obsolete_by	=
-    { "type", "name", "range"
-    }
-build_cost	= 600
-upkeep		= 0
-sabotage	= 0
-sound		= "w_womens_suffrage"
-sound_alt	= "w_generic"
-sound_alt2      = "-"
-helptext	= _("\
-Neutralizes the unhappiness caused by one aggressively \
-deployed military unit per city. Under Democracy, it additionally \
-halves the unhappiness caused by military units (reducing it to the \
-same level as a Republic).\
 ")
 
 [building_capitalization]

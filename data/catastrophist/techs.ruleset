@@ -1044,6 +1044,7 @@ req2     = "Medicine"
 flags    = ""
 graphic     = "a.sanitation"
 graphic_alt = "-"
+helptext    = _("Entertainers produce three luxury points each instead of two.")
 
 [advance_seafaring]
 name     = _("Seafaring")

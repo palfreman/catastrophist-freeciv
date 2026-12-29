@@ -838,16 +838,6 @@ reqs    =
       "Gov", "Democracy", "Player", TRUE
     }
 
-; ...except Women's Suffrage reduces it back to Republic levels
-[effect_womens_suffrage_1]
-type    = "Unhappy_Factor"
-value   = -1
-reqs    =
-    { "type", "name", "range"
-      "Building", "Women's Suffrage", "Player"
-      "Gov", "Democracy", "Player"
-    }
-
 ; Govs with 1 free unit
 [effect_upkeep_free_mil_1]
 type    = "Make_Content_Mil"
@@ -897,17 +887,6 @@ reqs   =
       "Gov", "Federation", "Player", FALSE
       "Gov", "Republic", "Player", FALSE
       "Gov", "Democracy", "Player", FALSE
-    }
-
-; normally 2 for Democracy, but 1 of these not needed with Women's Suffrage
-; due to reduced Unhappy_Factor
-[effect_womens_suffrage_2]
-type    = "Make_Content_Mil"
-value   = -1
-reqs    =
-    { "type", "name", "range"
-      "Building", "Women's Suffrage", "Player"
-      "Gov", "Democracy", "Player"
     }
 
 [effect_upkeep_free_units_anarchy]
@@ -1587,7 +1566,6 @@ value   = 1
 reqs    =
     { "type", "name", "range", "present"
       "Gov", "Federation", "Player", TRUE
-      "Building", "Statue of Liberty", "Player", FALSE
     }
 
 [effect_senate_democracy]
@@ -1596,7 +1574,6 @@ value   = 1
 reqs    =
     { "type", "name", "range", "present"
       "Gov", "Democracy", "Player", TRUE
-      "Building", "Statue of Liberty", "Player", FALSE
     }
 
 [effect_veteran_communism]
@@ -2504,7 +2481,6 @@ reqs    =
     { "type", "name", "range", "present"
       "Gov", "Democracy", "Player", TRUE
       "Building", "Police Station", "City", TRUE
-      "Building", "Women's Suffrage", "Player", FALSE
     }
 
 [effect_port_facility]
@@ -2993,32 +2969,6 @@ reqs	=
       "Building", "Copernicus' Observatory", "City"
     }
 
-[effect_cure_for_cancer]
-type    = "Output_Add_Tile"
-value   = 2
-reqs    =
-    { "type", "name", "range"
-      "Building", "Cure For Cancer", "Player"
-      "CityTile", "Center", "Tile"
-      "OutputType", "Luxury", "Local"
-    }
-
-[effect_cure_for_cancer_health]
-type    = "Health_Pct"
-value   = 10
-reqs    =
-    { "type", "name", "range"
-      "Building", "Cure For Cancer", "Player"
-    }
-
-[effect_cure_for_cancer_culture]
-type    = "History"
-value	= 6
-reqs	=
-    { "type", "name", "range"
-      "Building", "Cure For Cancer", "City"
-    }
-
 [effect_darwins_voyage]
 type    = "Output_Add_Tile"
 value   = 1
@@ -3046,31 +2996,6 @@ value	= 4
 reqs	=
     { "type", "name", "range"
       "Building", "Darwin's Voyage", "City"
-    }
-
-[effect_eiffel_tower]
-type    = "Gain_AI_Love"
-value   = 10
-reqs    =
-    { "type", "name", "range", "present", "survives"
-      "Building", "Eiffel Tower", "Player", TRUE, FALSE
-      "Building", "Apollo Program", "World", FALSE, TRUE
-    }
-
-[effect_eiffel_tower_1]
-type    = "Pollu_Pop_Pct"
-value   = -25
-reqs    =
-    { "type", "name", "range"
-      "Building", "Eiffel Tower", "Player"
-    }
-
-[effect_eiffel_tower_culture]
-type    = "History"
-value	= 3
-reqs	=
-    { "type", "name", "range"
-      "Building", "Eiffel Tower", "City"
     }
 
 [effect_great_library]
@@ -3285,22 +3210,6 @@ value	= 3
 reqs	=
     { "type", "name", "range"
       "Building", "King Richard's Crusade", "City"
-    }
-
-[effect_leonardos_workshop]
-type    = "Upgrade_Unit"
-value   = 1
-reqs    =
-    { "type", "name", "range"
-      "Building", "Leonardo's Workshop", "Player"
-    }
-
-[effect_leonardos_workshop_culture]
-type    = "History"
-value	= 4
-reqs	=
-    { "type", "name", "range"
-      "Building", "Leonardo's Workshop", "City"
     }
 
 [effect_lighthouse_move]
@@ -4111,125 +4020,17 @@ reqs	=
       "Building", "Internet", "City"
     }
 
-[effect_shakespeares_theatre]
-type    = "Output_Add_Tile"
-value   = 1
-reqs    =
-    { "type", "name", "range"
-      "Building", "Shakespeare's Theatre", "Player"
-      "CityTile", "Center", "Tile"
-      "OutputType", "Luxury", "Local"
-    }
-
-[effect_shakespeares_theatre_1]
-type    = "Output_Add_Tile"
-value   = 5
-reqs    =
-    { "type", "name", "range"
-      "Building", "Shakespeare's Theatre", "City"
-      "CityTile", "Center", "Tile"
-      "OutputType", "Luxury", "Local"
-    }
-
 ;2 + 1 = 3
-[effect_shakespeares_theatre_2]
+[effect_entertainers_sanitation]
 type    = "Specialist_Output"
 value   = 1
 reqs    =
     { "type", "name", "range", "survives"
-      "Building", "Shakespeare's Theatre", "World", TRUE
+      "Tech", "Sanitation", "Player", FALSE
       "Specialist", "Elvis", "Local"
       "OutputType", "Luxury", "Local"
     }
 
-[effect_shakespeares_theatre_culture]
-type    = "History"
-value	= 3
-reqs	=
-    { "type", "name", "range"
-      "Building", "Shakespeare's Theatre", "City"
-    }
-
-; No_Anarchy includes no_senate effect
-[effect_statue_of_liberty]
-type    = "No_Anarchy"
-value   = 1
-reqs    =
-    { "type", "name", "range"
-      "Building", "Statue of Liberty", "Player"
-    }
-
-[effect_statue_of_liberty_1]
-type    = "Any_Government"
-value   = 1
-reqs    =
-    { "type", "name", "range"
-      "Building", "Statue of Liberty", "Player"
-    }
-
-[effect_statue_of_liberty_culture]
-type    = "History"
-value	= 4
-reqs	=
-    { "type", "name", "range"
-      "Building", "Statue of Liberty", "City"
-    }
-
-[effect_united_nations]
-type    = "Has_Senate"
-value   = 1
-reqs    =
-    { "type", "name", "range", "present", "survives"
-      "Building", "United Nations", "World", TRUE, FALSE
-      "Building", "Manhattan Project", "World", TRUE, TRUE
-      "Tech", "Nuclear Fission", "Player", TRUE, FALSE
-      "Building", "Apollo Program", "World", FALSE, TRUE
-    }
-
-[effect_united_nations_1]
-type    = "Revolution_Unhappiness"
-value   = 2
-reqs    =
-    { "type", "name", "range", "present"
-      "Building", "United Nations", "World", TRUE
-; Without negated req UN would make revolution less likely instead
-; of enabling it with Democracy or Republic (value 2 -> 4 instead of 0 -> 2)
-      "Gov", "Democracy", "Player", FALSE
-      "Gov", "Republic", "Player", FALSE
-    }
-
-[effect_united_nations_2]
-type    = "Gain_AI_Love"
-value   = 10
-reqs    =
-    { "type", "name", "range", "present", "survives"
-      "Building", "United Nations", "Player", TRUE, FALSE
-      "Building", "Apollo Program", "World", FALSE, TRUE
-    }
-
-[effect_united_nations_culture]
-type    = "History"
-value	= 6
-reqs	=
-    { "type", "name", "range"
-      "Building", "United Nations", "City"
-    }
-
-[effect_womens_suffrage]
-type    = "Make_Content_Mil"
-value   = 1
-reqs    =
-    { "type", "name", "range"
-      "Building", "Women's Suffrage", "Player"
-    }
-
-[effect_womens_suffrage_culture]
-type    = "History"
-value	= 6
-reqs	=
-    { "type", "name", "range"
-      "Building", "Women's Suffrage", "City"
-    }
 ;pow(2, value/1000) -> Base = 50%
 [effect_base_trade_revenue_reduce]
 type    = "Trade_Revenue_Bonus"

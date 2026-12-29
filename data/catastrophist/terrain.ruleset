@@ -1420,9 +1420,7 @@ production, as will a Recycling Center.\
 The city's population starts adding to pollution with the Factory, \
 Super Highways, Offshore Platform, and Mfg. Plant buildings; each \
 building causes the population to add more to pollution. A Mass \
-Transit will counteract the pollution from two buildings in a city, \
-and the Eiffel Tower wonder will counteract the pollution from one \
-building in all the owner's cities.\
+Transit will counteract the pollution from two buildings in a city.\
 "), _("\
 The contribution of these factors can be seen in the city dialog; once \
 it exceeds a threshold, the excess is the percent chance of pollution \

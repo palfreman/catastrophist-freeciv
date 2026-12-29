@@ -193,8 +193,8 @@ CORE CHANGES:
   continent sighted), Entire Map Known, and Spaceship Launch.
 
 - Enabled risk of plague at cities with population greater than 4.
-  Chances reduced by the buildings Aqueduct and Sewer System, the tech
-  Medicine, and the wonder Cure for Cancer.
+  Chances reduced by the buildings Aqueduct and Sewer System, and the
+  tech Medicine.
 
 - Added other random disasters: Earthquake (city on Hills), Fire (city
   larger than 8), Flood (city near rivers), Industrial Accident (city
@@ -541,10 +541,7 @@ TECHS:
   Delphi renamed to Temple of Artemis (in order to allow all 7 wonders).
 
 - Moved Great Wall to Construction (was Masonry). Moved King Richard's
-  Crusade to Chivalry, so it requires Monarchy and Knights. Women's
-  Suffrage moved to Conscription, so it requires Democracy. Switched
-  Darwin's Voyage and Eiffel Tower (Darwin was earlier than Eiffel).
-  Shakespeare's Theatre available with Sanitation (was Medicine).
+  Crusade to Chivalry, so it requires Monarchy and Knights.
 
 - Diplomats available with Alphabet (was Writing), and Migrants with
   Pottery, so every initial tech allows some unit or building.
@@ -574,6 +571,7 @@ TECHS:
 Special effects:
 - Astrology: Increases units vision when in Fortress.
 - Invention: Halves upgrade cost of your units.
+- Sanitation: Increases the output of Entertainers to 3.
 - Medicine: Reduces by 30% the chance of plague in your cities.
 - Electricity: Allows irrigation without adjacent water, increases city
   vision radius, and improves the effect of Amphitheatres.
@@ -592,8 +590,8 @@ addressed in the new tree:
 - It was possible to research Pikemen before Phalanxs; Musketeers before
   Pikemen; Ironclads before Frigates; Destroyers before Ironclads;
   Armors before Artillery; Mech Infantry without Barracks III.
-- Cathedrals did not require Construction nor Masonry. Ironclads and
-  Eiffel Tower were available without Iron Working. Chivalry and Pikemen
+- Cathedrals did not require Construction nor Masonry. Ironclads were
+  available without Iron Working. Chivalry and Pikemen
   did not need Iron nor Bronze.
 - Pottery was not needed to research Trade, Economics, Explosives,
   Invention, or Sanitation.
@@ -904,12 +902,6 @@ FULL LIST OF WONDERS
 
 - "J.S. Bach's Cathedral" 400:
   +2 Luxury in all your cities.
-- "Cure For Cancer" 600:
-  +2 Luxury in all your cities. -10% chance of plague.
-
-- (#)"Shakespeare's Theatre" 300:
-  Entertainer specialists output increases to 3 for every nation.
-  +1 Luxury in all your cities, +6 Luxury where it is built.
 - (#)"A.Smith's Trading Co" 400. Requires Stock Exchange:
   Taxman specialists output increases to 3 for every nation. Free upkeep
   for buildings that cost 1 coin, in all your cities with Stock Exchange.
@@ -944,28 +936,14 @@ FULL LIST OF WONDERS
   +1 Military Content, +1 free shield per city for upkeep of units.
 - "King Richard's Crusade" 300. Obsolete by Communism (Police Station):
   +1 Military Content, +2 free coins per city for upkeep of units.
-- "Women's Suffrage" 600:
-  +1 Military Content (cumulative to Police Stations). Under Democracy it
-  halves the unhappiness caused by each military unit.
 
 - "Marco Polo's Embassy" 200. Obsolete by Democracy:
   Embassy with all players (tech costs are reduced depending on the
   number of players which already know them).
-- "Eiffel Tower" 300:
-  +10 to AI love for the owner. Reduces -25% the pollution caused by the
-  population in all your cities.
-- "Statue of Liberty" 400:
-  Disables Has Senate effect. Any government available. No Anarchy
-  periods when government changes.
-- (#)"United Nations" 600:
-  +10 to AI love for the owner. Revolution when unhappy effect for every
-  nation.
 
 - "Great Wall" 300. Obsolete by Machine Tools (Artillery):
   +50% Defense bonus against ground units in all your cities, and no loss
   of population due to attacks.
-- "Leonardo's Workshop" 400. Obsolete by Combustion:
-  Upgrades one obsolete unit per game turn.
 - "Hoover Dam" 600. Requires Factory (and adjacent river):
   Gives to to all your Hydro Plants the same effect as Solar Plants (-25%
   pollution caused by production).
@@ -974,10 +952,6 @@ FULL LIST OF WONDERS
 - (#)"Apollo Program" 600:
   Enables space race for every nation. Makes entire map permanently
   visible for the owner.
-
-Special "Cold War" effect: if Manhattan Project and United Nations were
-built, every nation with nuclear power receives the Has Senate effect,
-until the Apollo Program is finished.
 
 
 THANKS:

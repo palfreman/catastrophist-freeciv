@@ -216,6 +216,11 @@ stroke.
 Women's Suffrage, King Richard's Crusade, Eiffel Tower, Hoover Dam, A.Smith's
 Trading Co., Magellan's Expedition and the Cure For Cancer.
 
+**[done 2026-12-29]** Women's Suffrage, the Eiffel Tower and the Cure For Cancer
+are gone, and with them Leonardo's Workshop, Shakespeare's Theatre, the Statue
+of Liberty and the United Nations. Sanitation now raises Entertainers to 3. Still
+to go: King Richard's Crusade, Hoover Dam, A.Smith's and Magellan's Expedition.
+
 To take care of:
 
 - A.Smith's also raises tax collectors to 3 gold for every nation; give that by
