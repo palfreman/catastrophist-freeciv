@@ -24,6 +24,7 @@ pkgdata_DATA =          		\
 	leonardos_workshop.png		\
 	lighthouse.png			\
 	magellans_expedition.png	\
+	columbus_voyage.png	\
 	manhattan_project.png		\
 	marco_polos_embassy.png		\
 	mausoleum_of_halicarnassus.png	\

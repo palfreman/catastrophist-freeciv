@@ -2880,33 +2880,15 @@ reqs	=
       "Building", "Apollo Program", "City"
     }
 
-[effect_asmiths_trading_co]
-type    = "Upkeep_Free"
-value   = 1
-reqs    =
-    { "type", "name", "range", "present"
-      "Building", "A.Smith's Trading Co.", "Player", TRUE
-      "Building", "Stock Exchange", "City", TRUE
-      "Gov", "Communism", "Player", FALSE
-    }
-
-;2 + 1 = 3
-[effect_asmiths_trading_co_1]
+; 2 + 1 = 3
+[effect_taxmen_economics]
 type    = "Specialist_Output"
 value   = 1
 reqs    =
     { "type", "name", "range", "survives"
-      "Building", "A.Smith's Trading Co.", "World", TRUE
+      "Tech", "Economics", "Player", FALSE
       "Specialist", "Taxman", "Local"
       "OutputType", "Gold", "Local"
-    }
-
-[effect_asmiths_trading_co_culture]
-type    = "History"
-value	= 4
-reqs	=
-    { "type", "name", "range"
-      "Building", "A.Smith's Trading Co.", "City"
     }
 
 [effect_colossus]

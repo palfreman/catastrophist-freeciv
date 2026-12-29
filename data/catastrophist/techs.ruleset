@@ -465,6 +465,7 @@ req2     = "University"
 flags    = ""
 graphic     = "a.economics"
 graphic_alt = "-"
+helptext    = _("Tax collectors bring in three gold each instead of two.")
 
 [advance_electricity]
 name     = _("Electricity")

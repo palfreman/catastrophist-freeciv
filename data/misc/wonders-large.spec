@@ -28,6 +28,7 @@ artists = "
   b.isaac_newtons_college
   b.js_bachs_cathedral
   b.magellans_expedition
+  b.columbus_voyage
   b.michelangelos_chapel
 
   Catastrophist mod
@@ -80,6 +81,7 @@ sprites =
 		"b.leonardos_workshop", "wonders/leonardos_workshop"
 		"b.lighthouse", "wonders/lighthouse"
 		"b.magellans_expedition", "wonders/magellans_expedition"
+		"b.columbus_voyage", "wonders/columbus_voyage"
 		"b.manhattan_project", "wonders/manhattan_project"
 		"b.marco_polos_embassy", "wonders/marco_polos_embassy"
                 "b.mausoleum", "wonders/mausoleum_of_halicarnassus"

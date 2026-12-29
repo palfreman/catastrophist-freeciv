@@ -572,6 +572,7 @@ Special effects:
 - Astrology: Increases units vision when in Fortress.
 - Invention: Halves upgrade cost of your units.
 - Sanitation: Increases the output of Entertainers to 3.
+- Economics: Increases the output of Tax Collectors to 3.
 - Medicine: Reduces by 30% the chance of plague in your cities.
 - Electricity: Allows irrigation without adjacent water, increases city
   vision radius, and improves the effect of Amphitheatres.
@@ -901,9 +902,6 @@ FULL LIST OF WONDERS
 
 - "J.S. Bach's Cathedral" 400:
   +2 Luxury in all your cities.
-- (#)"A.Smith's Trading Co" 400. Requires Stock Exchange:
-  Taxman specialists output increases to 3 for every nation. Free upkeep
-  for buildings that cost 1 coin, in all your cities with Stock Exchange.
 - (#)"Darwin's Voyage" 400:
   Scientist specialists output increases to 3 for every nation.
   +1 Science in all your cities.
@@ -922,7 +920,7 @@ FULL LIST OF WONDERS
   (Destroyer):
   +1 Move point for all your naval units, and they are built veteran in
   all your cities.
-- "Magellan's Expedition" 400, Obsolete by Nuclear Power (that
+- "Columbus' Voyage of Discovery" 400, Obsolete by Nuclear Power (that
   increases even more movement of naval units):
   +1 Move point, and +50% chance to become veteran after a battle, for
   Sea units (no Triremes).

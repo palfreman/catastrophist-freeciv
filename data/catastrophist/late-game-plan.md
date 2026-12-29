@@ -218,16 +218,13 @@ Trading Co., Magellan's Expedition and the Cure For Cancer.
 
 **[done 2026-12-29]** Women's Suffrage, the Eiffel Tower and the Cure For Cancer
 are gone, and with them Leonardo's Workshop, Shakespeare's Theatre, the Statue
-of Liberty and the United Nations. Sanitation now raises Entertainers to 3. Still
-to go: A.Smith's and Magellan's Expedition. The Hoover Dam went the same day.
+of Liberty and the United Nations. Sanitation now raises Entertainers to 3. The
+Hoover Dam and A.Smith's went the same day (Economics now raises Tax Collectors
+to 3). Magellan's Expedition is kept, as Columbus' Voyage of Discovery (Noah's
+voyage told again, after Fomenko and Nosovsky).
 King Richard's Crusade is to be kept after all and renamed, later, after the
 Byzantine ruler whom Fomenko takes King Richard to be a reflection of (to be
 looked up).
-
-To take care of:
-
-- A.Smith's also raises tax collectors to 3 gold for every nation; give that by
-  its tech instead.
 
 J.S. Bach's Cathedral stays **[agreed]**.
 

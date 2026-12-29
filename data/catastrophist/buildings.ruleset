@@ -1784,37 +1784,6 @@ start building spaceship parts (assuming they have researched the \
 necessary technologies).\
 ")
 
-[building_asmiths_trading_co]
-name		= _("A.Smith's Trading Co.")
-genus		= "GreatWonder"
-reqs	=
-    { "type", "name", "range", "present", "survives", "quiet"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
-      "Tech", "Economics", "Player", TRUE, FALSE, FALSE
-      "Building", "Stock Exchange", "City", TRUE, FALSE, FALSE
-    }
-graphic         = "b.asmiths_trading_co"
-graphic_alt     = "-"
-graphic_alt2    = "-"
-obsolete_by	=
-    { "type", "name", "range"
-    }
-build_cost	= 400
-upkeep		= 0
-sabotage	= 0
-sound		= "w_asmiths_trading_co"
-sound_alt	= "w_generic"
-sound_alt2      = "-"
-helptext	= _("\
-In every city with a Stock Exchange, city improvements which would \
-normally have an upkeep of 1 become free of upkeep. (Communist \
-governments inherently give this benefit, so there is no bonus under \
-Communism.)\
-"), _("\
-Upon completion of this wonder, tax collector specialists' gold output \
-increases to 3 permanently for every nation.\
-")
-
 [building_colossus]
 name		= _("Colossus")
 genus		= "GreatWonder"
@@ -2150,7 +2119,8 @@ your cities).\
 ")
 
 [building_magellans_expedition]
-name		= _("Magellan's Expedition")
+name		= _("Columbus' Voyage of Discovery")
+rule_name	= "Magellan's Expedition"
 genus		= "GreatWonder"
 reqs	=
     { "type", "name", "range", "present", "survives", "quiet"
@@ -2158,8 +2128,8 @@ reqs	=
       "Tech", "Magnetism", "Player", TRUE, FALSE, FALSE
       "TerrainFlag", "Sea", "Adjacent", TRUE, FALSE, FALSE
     }
-graphic         = "b.magellans_expedition"
-graphic_alt     = "-"
+graphic         = "b.columbus_voyage"
+graphic_alt     = "b.magellans_expedition"
 graphic_alt2    = "-"
 obsolete_by	=
     { "type", "name", "range", "survives"
@@ -2172,9 +2142,28 @@ sound		= "w_magellans_expedition"
 sound_alt	= "w_generic"
 sound_alt2      = "-"
 helptext	= _("\
-Gives all your sea units 1 additional movement point. The chance\
- of a sea unit getting the next veteran level after a battle\
- increases by half.\
+A chosen man, warned of the end of an age, builds ships, takes his\
+ people aboard, crosses the great waters and sets foot on a new world.\
+ Fomenko and Nosovsky say that this was told twice. Once it was written\
+ as Genesis, and the man was called Noah; once it was written as the year\
+ 1492, and he was called Columbus. His ships were the Ark, the ocean was\
+ the Flood, and the fleet was sent out by the Great Empire, the Horde and\
+ the Ottomans together, to settle the far side of the earth.\
+"), _("\
+His very name keeps the secret. Christopher is the Christ-bearer, the\
+ giant who carried the child across the river; Colombo is the dove that\
+ Noah sent out over the waters to look for land. He sailed with letters\
+ for the Great Khan. The Book of Mormon tells of the voyage a third time,\
+ and the Popol Vuh remembers those who came from the other side of the\
+ sea.\
+"), _("\
+Others who follow the New Chronology make him a prince of the house of\
+ David, sailing for gold to raise up Jerusalem again. He did fill a Book\
+ of Prophecies with such hopes, and wrote of himself that God had made\
+ him \"the messenger of the new heaven and the new earth\".\
+"), _("\
+All your ships move 1 further each turn, and after a battle they are half\
+ as likely again to reach the next veteran level.\
 ")
 
 [building_manhattan_project]
