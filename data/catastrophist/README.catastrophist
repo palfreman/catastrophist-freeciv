@@ -541,7 +541,7 @@ TECHS:
   Delphi renamed to Temple of Artemis (in order to allow all 7 wonders).
 
 - Moved Great Wall to Construction (was Masonry). Moved King Richard's
-  Crusade to Chivalry, so it requires Monarchy and Knights.
+  Crusade (now The Vengeance for Andronicus) to Chivalry, so it requires Monarchy and Knights.
 
 - Diplomats available with Alphabet (was Writing), and Migrants with
   Pottery, so every initial tech allows some unit or building.
@@ -931,7 +931,7 @@ FULL LIST OF WONDERS
 - "Statue of Zeus" 200. Obsolete by Conscription (that enables wonder
   with similar effect):
   +1 Military Content, +1 free shield per city for upkeep of units.
-- "King Richard's Crusade" 300. Obsolete by Communism (Police Station):
+- "The Vengeance for Andronicus" 300. Obsolete by Communism (Police Station):
   +1 Military Content, +2 free coins per city for upkeep of units.
 
 - "Marco Polo's Embassy" 200. Obsolete by Democracy:

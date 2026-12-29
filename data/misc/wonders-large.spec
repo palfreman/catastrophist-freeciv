@@ -29,6 +29,7 @@ artists = "
   b.js_bachs_cathedral
   b.magellans_expedition
   b.columbus_voyage
+  b.vengeance_for_andronicus
   b.michelangelos_chapel
 
   Catastrophist mod
@@ -82,6 +83,7 @@ sprites =
 		"b.lighthouse", "wonders/lighthouse"
 		"b.magellans_expedition", "wonders/magellans_expedition"
 		"b.columbus_voyage", "wonders/columbus_voyage"
+		"b.vengeance_for_andronicus", "wonders/vengeance_for_andronicus"
 		"b.manhattan_project", "wonders/manhattan_project"
 		"b.marco_polos_embassy", "wonders/marco_polos_embassy"
                 "b.mausoleum", "wonders/mausoleum_of_halicarnassus"

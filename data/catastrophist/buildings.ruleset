@@ -2051,15 +2051,16 @@ it (2 extra luxury points per city).\
 ")
 
 [building_king_richards_crusade]
-name		= _("King Richard's Crusade")
+name		= _("The Vengeance for Andronicus")
+rule_name	= "King Richard's Crusade"
 genus		= "GreatWonder"
 reqs	=
     { "type", "name", "range", "present", "survives", "quiet"
       "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
       "Tech", "Chivalry", "Player", TRUE, FALSE, FALSE
     }
-graphic         = "b.king_richards_crusade"
-graphic_alt     = "-"
+graphic         = "b.vengeance_for_andronicus"
+graphic_alt     = "b.king_richards_crusade"
 graphic_alt2    = "-"
 obsolete_by	=
     { "type", "name", "range", "survives"
@@ -2072,6 +2073,22 @@ sound		= "w_king_richards_crusade"
 sound_alt	= "w_generic"
 sound_alt2      = "-"
 helptext	= _("\
+In the year 1185 the sun went dark over Czar-Grad, which is\
+ Constantinople, and outside the walls the Emperor Andronicus died upon a\
+ cross. So say Fomenko and Nosovsky, and they say that this was the\
+ Christ, the city the Jerusalem of the Gospels, and the darkness the\
+ darkness at noon.\
+"), _("\
+The Crusades were his vengeance. Host after host took the cross and\
+ marched upon the city that had killed him, until in 1204 it fell and\
+ burned. The poets sang of that same war as the fall of Troy.\
+"), _("\
+Andronicus was a name that emperors went on bearing. When Byzantium fell\
+ at last in 1453, those who fled to Britain carried their chronicles with\
+ them, and in time the English took the old emperors for kings of their\
+ own. Andronicus III Palaiologos they remembered as Richard, the\
+ Lionheart, and the crusade as his.\
+"), _("\
 Reduces the unhappiness caused by aggressively deployed military \
 units owned by the city by 1 -- in other words, it neutralizes the \
 unhappiness caused by a single military unit (except under Democracy, \

@@ -222,9 +222,9 @@ of Liberty and the United Nations. Sanitation now raises Entertainers to 3. The
 Hoover Dam and A.Smith's went the same day (Economics now raises Tax Collectors
 to 3). Magellan's Expedition is kept, as Columbus' Voyage of Discovery (Noah's
 voyage told again, after Fomenko and Nosovsky).
-King Richard's Crusade is to be kept after all and renamed, later, after the
-Byzantine ruler whom Fomenko takes King Richard to be a reflection of (to be
-looked up).
+King Richard's Crusade is kept too, as The Vengeance for Andronicus (Richard is
+Andronicus III Palaiologos, and the Crusades avenged Andronicus-Christ, crucified
+at Czar-Grad in 1185: see ~/books/notes/fomenko-notes.md).
 
 J.S. Bach's Cathedral stays **[agreed]**.
 
