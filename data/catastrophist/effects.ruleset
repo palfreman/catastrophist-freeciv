@@ -2105,7 +2105,6 @@ reqs    =
       "Building", "Hydro Plant", "City", TRUE
       "OutputType", "Shield", "Local", TRUE
       "Building", "Solar Plant", "City", FALSE
-      "Building", "Hoover Dam", "City", FALSE
     }
 
 [effect_hydro_plant_1]
@@ -2117,7 +2116,6 @@ reqs    =
       "Building", "Hydro Plant", "City", TRUE
       "OutputType", "Shield", "Local", TRUE
       "Building", "Solar Plant", "City", FALSE
-      "Building", "Hoover Dam", "City", FALSE
     }
 
 [effect_hydro_plant_2]
@@ -2127,7 +2125,6 @@ reqs    =
     { "type", "name", "range", "present"
       "Building", "Hydro Plant", "City", TRUE
       "Building", "Solar Plant", "City", FALSE
-      "Building", "Hoover Dam", "City", FALSE
     }
 
 [effect_hydro_plant_3]
@@ -2138,18 +2135,6 @@ reqs    =
       "Building", "Recycling Center", "City", TRUE
       "Building", "Hydro Plant", "City", TRUE
       "Building", "Solar Plant", "City", FALSE
-      "Building", "Hoover Dam", "City", FALSE
-    }
-
-[effect_hydro_plant_4]
-type    = "Pollu_Prod_Pct"
-value   = -25
-reqs    =
-    { "type", "name", "range", "present"
-      "Building", "Hoover Dam", "Player", TRUE
-      "Building", "Hydro Plant", "City", TRUE
-      "Building", "Solar Plant", "City", FALSE
-      "Building", "Hoover Dam", "City", FALSE
     }
 
 [effect_library]
@@ -2223,7 +2208,6 @@ reqs    =
       "OutputType", "Shield", "Local", TRUE
       "Building", "Hydro Plant", "City", FALSE
       "Building", "Solar Plant", "City", FALSE
-      "Building", "Hoover Dam", "City", FALSE
     }
 
 [effect_nuclear_plant_1]
@@ -2236,7 +2220,6 @@ reqs    =
       "OutputType", "Shield", "Local", TRUE
       "Building", "Hydro Plant", "City", FALSE
       "Building", "Solar Plant", "City", FALSE
-      "Building", "Hoover Dam", "City", FALSE
     }
 
 [effect_nuclear_plant_2]
@@ -2247,7 +2230,6 @@ reqs    =
       "Building", "Nuclear Plant", "City", TRUE
       "Building", "Hydro Plant", "City", FALSE
       "Building", "Solar Plant", "City", FALSE
-      "Building", "Hoover Dam", "City", FALSE
     }
 
 [effect_nuclear_plant_3]
@@ -2259,7 +2241,6 @@ reqs    =
       "Building", "Nuclear Plant", "City", TRUE
       "Building", "Hydro Plant", "City", FALSE
       "Building", "Solar Plant", "City", FALSE
-      "Building", "Hoover Dam", "City", FALSE
     }
 
 [effect_offshore_platform]
@@ -2534,7 +2515,6 @@ reqs    =
       "Building", "Nuclear Plant", "City", FALSE
       "Building", "Hydro Plant", "City", FALSE
       "Building", "Solar Plant", "City", FALSE
-      "Building", "Hoover Dam", "City", FALSE
     }
 
 [effect_power_plant_1]
@@ -2548,7 +2528,6 @@ reqs    =
       "Building", "Nuclear Plant", "City", FALSE
       "Building", "Hydro Plant", "City", FALSE
       "Building", "Solar Plant", "City", FALSE
-      "Building", "Hoover Dam", "City", FALSE
     }
 
 ; Recycling Center gives a lesser additional bonus with plants
@@ -2561,7 +2540,6 @@ reqs    =
       "Building", "Nuclear Plant", "City", FALSE
       "Building", "Hydro Plant", "City", FALSE
       "Building", "Solar Plant", "City", FALSE
-      "Building", "Hoover Dam", "City", FALSE
     }
 
 [effect_research_lab]
@@ -2661,7 +2639,6 @@ reqs    =
       "Building", "Factory", "City", TRUE
       "Building", "Solar Plant", "City", TRUE
       "OutputType", "Shield", "Local", TRUE
-      "Building", "Hoover Dam", "City", FALSE
     }
 
 [effect_solar_plant_1]
@@ -2672,7 +2649,6 @@ reqs    =
       "Building", "Mfg. Plant", "City", TRUE
       "Building", "Solar Plant", "City", TRUE
       "OutputType", "Shield", "Local", TRUE
-      "Building", "Hoover Dam", "City", FALSE
     }
 
 [effect_solar_plant_2]
@@ -2681,7 +2657,6 @@ value   = -75
 reqs    =
     { "type", "name", "range", "present"
       "Building", "Solar Plant", "City", TRUE
-      "Building", "Hoover Dam", "City", FALSE
     }
 
 [effect_solar_plant_3]
@@ -2691,7 +2666,6 @@ reqs    =
     { "type", "name", "range", "present"
       "Building", "Recycling Center", "City", TRUE
       "Building", "Solar Plant", "City", TRUE
-      "Building", "Hoover Dam", "City", FALSE
     }
 
 [effect_space_component]
@@ -3085,52 +3059,6 @@ value	= 2
 reqs	=
     { "type", "name", "range"
       "Building", "Hanging Gardens", "City"
-    }
-
-; Hoover Dam behaves like a (self-enhanced) Hydro Plant in its own city
-[effect_hoover_dam]
-type    = "Output_Bonus"
-value   = 25
-reqs    =
-    { "type", "name", "range"
-      "Building", "Factory", "City"
-      "Building", "Hoover Dam", "City"
-      "OutputType", "Shield", "Local"
-    }
-
-[effect_hoover_dam_1]
-type    = "Output_Bonus"
-value   = 25
-reqs    =
-    { "type", "name", "range"
-      "Building", "Mfg. Plant", "City"
-      "Building", "Hoover Dam", "City"
-      "OutputType", "Shield", "Local"
-    }
-
-[effect_hoover_dam_2]
-type    = "Pollu_Prod_Pct"
-value   = -75
-reqs    =
-    { "type", "name", "range"
-      "Building", "Hoover Dam", "City"
-    }
-
-[effect_hoover_dam_3]
-type    = "Pollu_Prod_Pct"
-value   = -25
-reqs    =
-    { "type", "name", "range"
-      "Building", "Recycling Center", "City"
-      "Building", "Hoover Dam", "City"
-    }
-
-[effect_hoover_dam_culture]
-type    = "History"
-value	= 6
-reqs	=
-    { "type", "name", "range"
-      "Building", "Hoover Dam", "City"
     }
 
 [effect_isaac_newtons_college]

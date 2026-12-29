@@ -664,7 +664,6 @@ BUILDINGS:
                  Cost  Upkeep  Pollution (+Recycling)
 Power plant      130   4       100%(50%)
 Hydro plant      180   4       50% (25%)
-(+Hoover Dam)    (=)  (=)      25% (0%)
 Nuclear plant    240   2       50% (25%)
 Solar plant      320   4       25% (0%)
 
@@ -944,9 +943,6 @@ FULL LIST OF WONDERS
 - "Great Wall" 300. Obsolete by Machine Tools (Artillery):
   +50% Defense bonus against ground units in all your cities, and no loss
   of population due to attacks.
-- "Hoover Dam" 600. Requires Factory (and adjacent river):
-  Gives to to all your Hydro Plants the same effect as Solar Plants (-25%
-  pollution caused by production).
 - (#)"Manhattan Project" 600:
   Enables nuclear units for every nation.
 - (#)"Apollo Program" 600:

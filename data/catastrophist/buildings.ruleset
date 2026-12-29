@@ -653,10 +653,8 @@ pollution.\
 _("\
 However, a Hydro Plant also reduces the pollution associated with shield \
 production to 50% of its normal value, or 25% in combination with a \
-Recycling Center; pollution is reduced further for the player who owns \
-the Hoover Dam. (A Hydro Plant's effect is the same as that of a \
-Nuclear Plant; with the Hoover Dam, its effect is increased to that of \
-a Solar Plant.)\
+Recycling Center. (A Hydro Plant's effect is the same as that of a \
+Nuclear Plant.)\
 "), _("\
 In each city, only one Power Plant, Hydro Plant, Nuclear Plant, or \
 Solar Plant can take effect at any one time.\
@@ -2027,35 +2025,6 @@ Makes one unhappy citizen content in every city of the player that \
 owns it (not including citizens unhappy about aggression). This wonder \
 also makes two content citizens happy in the city where it is located \
 (4 extra luxury points).\
-")
-
-[building_hoover_dam]
-name		= _("Hoover Dam")
-genus		= "GreatWonder"
-reqs	=
-    { "type", "name", "range", "present", "survives", "quiet"
-      "Building", "Fruit of the Tree of Knowledge", "World", TRUE, TRUE, TRUE
-      "Tech", "Electronics", "Player", TRUE, FALSE, FALSE
-      "Extra", "River", "Adjacent", TRUE, FALSE, FALSE
-      "Building", "Factory", "City", TRUE, FALSE, FALSE
-    }
-graphic         = "b.hoover_dam"
-graphic_alt     = "-"
-graphic_alt2    = "-"
-obsolete_by	=
-    { "type", "name", "range"
-    }
-build_cost	= 600
-upkeep		= 0
-sabotage	= 0
-sound		= "w_hoover_dam"
-sound_alt	= "w_generic"
-sound_alt2      = "-"
-; /* xgettext:no-c-format */
-helptext	= _("\
-Acts as a Hydro Plant in the city where it is built, and reduces \
-pollution from shield production by a further 25% in all cities \
-with Hydro Plants, making them equivalent to Solar Plants.\
 ")
 
 [building_isaac_newtons_college]
