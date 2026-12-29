@@ -70,6 +70,9 @@ struct science_report {
   struct gui_dialog *shell;
   GtkComboBox *reachable_techs;
   GtkComboBox *reachable_goals;
+  GtkLabel *researching_label;  /* In place of reachable_techs when the
+                                 * player may not choose. */
+  GtkWidget *help_button;
   GtkWidget *button_show_all;
   GtkLabel *main_label;         /* Gets science_dialog_text(). */
   GtkProgressBar *progress_bar;
@@ -409,6 +412,7 @@ static void science_report_update(struct science_report *preport)
   double pct;
   Tech_type_id tech;
   Tech_type_id ac = advance_count();
+  bool may_choose;
 
   fc_assert_ret(NULL != preport);
   fc_assert_ret(NULL != presearch);
@@ -426,6 +430,18 @@ static void science_report_update(struct science_report *preport)
   gtk_progress_bar_set_fraction(preport->progress_bar, pct);
   /* Work around GTK+ refresh bug? */
   gtk_widget_queue_resize(GTK_WIDGET(preport->progress_bar));
+
+  /* Offer the menus only to a player who may choose; otherwise just say
+   * what is being researched. */
+  may_choose = research_choice_allowed(presearch);
+  gtk_label_set_text(preport->researching_label,
+                     A_UNSET == presearch->researching ? ""
+                     : research_advance_name_translation(presearch,
+                                                presearch->researching));
+  gtk_widget_set_visible(GTK_WIDGET(preport->researching_label), !may_choose);
+  gtk_widget_set_visible(GTK_WIDGET(preport->reachable_techs), may_choose);
+  gtk_widget_set_visible(GTK_WIDGET(preport->reachable_goals), may_choose);
+  gtk_widget_set_visible(preport->help_button, may_choose);
 
   /* Update reachable techs. */
   store = GTK_LIST_STORE(gtk_combo_box_get_model(preport->reachable_techs));
@@ -481,7 +497,8 @@ static void science_report_update(struct science_report *preport)
 
   /* Update the tech goal. */
   gtk_label_set_text(preport->goal_label,
-                     get_science_goal_text(presearch->tech_goal));
+                     may_choose
+                     ? get_science_goal_text(presearch->tech_goal) : "");
 
   /* Collect all techs which are reachable in next 10 steps. */
   advance_index_iterate_max(A_FIRST, i, ac) {
@@ -631,6 +648,9 @@ static void science_report_init(struct science_report *preport)
 
   help_button = gtk_check_button_new_with_label(_("Help"));
   gtk_grid_attach(GTK_GRID(table), help_button, 5, 0, 1, 1);
+  /* Shown or hidden by science_report_update(). */
+  gtk_widget_set_no_show_all(help_button, TRUE);
+  preport->help_button = help_button;
 
   store = science_report_store_new();
   w = gtk_combo_box_new_with_model(GTK_TREE_MODEL(store));
@@ -644,7 +664,15 @@ static void science_report_init(struct science_report *preport)
   g_signal_connect(w, "changed", G_CALLBACK(science_report_current_callback),
                    help_button);
   gtk_grid_attach(GTK_GRID(table), w, 0, 0, 1, 1);
+  gtk_widget_set_no_show_all(w, TRUE);
   preport->reachable_techs = GTK_COMBO_BOX(w);
+
+  w = gtk_label_new(NULL);
+  gtk_widget_set_margin_start(w, 6);
+  gtk_widget_set_margin_end(w, 12);
+  gtk_grid_attach(GTK_GRID(table), w, 1, 0, 1, 1);
+  gtk_widget_set_no_show_all(w, TRUE);
+  preport->researching_label = GTK_LABEL(w);
 
   w = gtk_progress_bar_new();
   gtk_widget_set_hexpand(w, TRUE);
@@ -677,6 +705,7 @@ static void science_report_init(struct science_report *preport)
   g_signal_connect(w, "changed", G_CALLBACK(science_report_goal_callback),
                    help_button);
   gtk_grid_attach(GTK_GRID(table), w, 0, 0, 1, 1);
+  gtk_widget_set_no_show_all(w, TRUE);
   preport->reachable_goals = GTK_COMBO_BOX(w);
 
   w = gtk_label_new(NULL);
