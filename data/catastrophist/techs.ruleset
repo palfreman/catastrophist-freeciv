@@ -192,8 +192,8 @@ name     = _("Woodworking")
 req1     = "None"
 req2     = "None"
 flags    = ""
-graphic     = "a.pottery"
-graphic_alt = "-"
+graphic     = "a.tech_woodworking"
+graphic_alt = "a.pottery"
 helptext = _("\
 \"Make thee an ark of gopher wood; rooms shalt thou make in the ark,\
  and shalt pitch it within and without with pitch\" (Genesis 6:14). The\
@@ -212,8 +212,8 @@ rule_name = "Alphabet"
 req1     = "None"
 req2     = "None"
 flags    = ""
-graphic     = "a.alphabet"
-graphic_alt = "-"
+graphic     = "a.tech_alphabet"
+graphic_alt = "a.alphabet"
 helptext = _("\
 In the beginning was the Word. In the oldest Egyptian creation texts\
  the god, alone in the Abyss with \"no place to stand\", spoke - and\
@@ -247,8 +247,8 @@ rule_name = "Astronomy"
 req1     = "Mysticism"
 req2     = "Mathematics"
 flags    = ""
-graphic     = "a.astrology"
-graphic_alt = "a.astronomy"
+graphic     = "a.tech_astronomy"
+graphic_alt = "a.astrology"
 helptext = _("\
 In the age before the Flood Saturn's light hides the lesser stars. The\
  astrologer watches the one great light at the pole, its glorious band\
@@ -287,8 +287,8 @@ name     = _("Bridge Building")
 req1     = "The Wheel"
 req2     = "Construction"
 flags    = "Bridge"
-graphic     = "a.bridge_building"
-graphic_alt = "-"
+graphic     = "a.tech_bridge_building"
+graphic_alt = "a.bridge_building"
 helptext = _("\
 The dead of Iran cross the Chinvat Bridge, which springs from the Peak\
  of Judgement on Hara Berezaiti, the mountain at the pole \"around\
@@ -302,8 +302,8 @@ name     = _("Bronze Working")
 req1     = "None"
 req2     = "None"
 flags    = ""
-graphic     = "a.bronze_working"
-graphic_alt = "-"
+graphic     = "a.tech_bronze_working"
+graphic_alt = "a.bronze_working"
 helptext = _("\
 \"And Zillah, she also bare Tubal-cain, an instructer of every\
  artificer in brass and iron\" (Genesis 4:22). The children of Cain\
@@ -323,8 +323,8 @@ rule_name = "Ceremonial Burial"
 req1     = "None"
 req2     = "None"
 flags    = ""
-graphic     = "a.ceremonial_burial"
-graphic_alt = "-"
+graphic     = "a.tech_ceremonial_burial"
+graphic_alt = "a.ceremonial_burial"
 helptext = _("\
 In the age before subjective consciousness, the voice of God or the gods\
  is heard directly; signs and omens are read, lots are cast, and the gods\
@@ -360,8 +360,8 @@ rule_name = "Code of Laws"
 req1     = "Alphabet"
 req2     = "None"
 flags    = ""
-graphic     = "a.code_of_laws"
-graphic_alt = "-"
+graphic     = "a.tech_code_of_laws"
+graphic_alt = "a.code_of_laws"
 helptext = _("\
 The Babylonians called the planet Saturn the Sun-star: \"Saturn is\
  Shamash\", say their astronomical tablets, and the sun of our day had\
@@ -420,8 +420,8 @@ name     = _("Construction")
 req1     = "Masonry"
 req2     = "Iron Working"
 flags    = ""
-graphic     = "a.construction"
-graphic_alt = "-"
+graphic     = "a.tech_construction"
+graphic_alt = "a.construction"
 helptext = _("\
 Every city is a copy of the city in the sky: a circle quartered by a\
  cross, with the king at the crossing. Erech was \"the handiwork of the\
@@ -439,8 +439,8 @@ name     = _("Currency")
 req1     = "Bronze Working"
 req2     = "None"
 flags    = ""
-graphic     = "a.currency"
-graphic_alt = "-"
+graphic     = "a.tech_currency"
+graphic_alt = "a.currency"
 helptext = _("\
 Under Saturn, the Romans said, \"slavery and private property were\
  alike unknown\" - and yet Rome kept its treasury, the aerarium\
@@ -563,8 +563,8 @@ name     = _("Horseback Riding")
 req1     = "None"
 req2     = "None"
 flags    = ""
-graphic     = "a.horseback_riding"
-graphic_alt = "-"
+graphic     = "a.tech_horseback_riding"
+graphic_alt = "a.horseback_riding"
 helptext = _("\
 The pole of the sky is a tethering post. The peoples of Siberia called\
  it the Golden Horse Post, the Mighty Tethering Post, the Nail of the\
@@ -597,8 +597,8 @@ rule_name = "Iron Working"
 req1     = "Bronze Working"
 req2     = "Warrior Code"
 flags    = ""
-graphic     = "a.iron_working"
-graphic_alt = "-"
+graphic     = "a.tech_iron_working"
+graphic_alt = "a.iron_working"
 helptext = _("\
 The first iron fell from the sky. The Hittites called it ku-an, \"fire\
  from heaven\"; the Egyptians bia-en-pet, \"metal of heaven\", and said\
@@ -682,8 +682,8 @@ name     = _("Masonry")
 req1     = "None"
 req2     = "None"
 flags    = ""
-graphic     = "a.masonry"
-graphic_alt = "-"
+graphic     = "a.tech_masonry"
+graphic_alt = "a.masonry"
 helptext = _("\
 Every temple stands upon the Primeval Hill. \"I am the Primeval Hill\
  of the land in the midst of the sea, whose hand no earthlings have\
@@ -712,8 +712,8 @@ name     = _("Mathematics")
 req1     = "Woodworking"
 req2     = "Masonry"
 flags    = ""
-graphic     = "a.mathematics"
-graphic_alt = "-"
+graphic     = "a.tech_mathematics"
+graphic_alt = "a.mathematics"
 helptext = _("\
 \"We call him Saturnus because he saturates himself with years\"\
  (Cicero). Kronos is Chronos, Time; in India Saturn is Kala, Time, and\
@@ -818,8 +818,8 @@ name     = _("Mysticism")
 req1     = "Ceremonial Burial"
 req2     = "None"
 flags    = ""
-graphic     = "a.mysticism"
-graphic_alt = "-"
+graphic     = "a.tech_mysticism"
+graphic_alt = "a.mysticism"
 helptext = _("\
 \"Thou art to purify thyself with the cool water of the Circumpolar\
  Stars,\" the dead king is told; \"May your face be in the north of the\
@@ -901,8 +901,8 @@ rule_name = "Polytheism"
 req1     = "Horseback Riding"
 req2     = "Ceremonial Burial"
 flags    = ""
-graphic     = "a.polytheism"
-graphic_alt = "-"
+graphic     = "a.tech_polytheism"
+graphic_alt = "a.polytheism"
 helptext = _("\
 When the Fall has passed and men look up, they see Saturn fixed above\
  the pole: not the pale point of light of later ages but a great globe,\
@@ -929,8 +929,8 @@ name     = _("Pottery")
 req1     = "None"
 req2     = "None"
 flags    = ""
-graphic     = "a.pottery"
-graphic_alt = "-"
+graphic     = "a.tech_pottery"
+graphic_alt = "a.pottery"
 helptext = _("\
 Out of the clay of the earth the potter makes jars, lamps and ovens,\
  as Khnum of Egypt shaped men upon his potter's wheel. In the ovens are\
@@ -1172,8 +1172,8 @@ name     = _("Trade")
 req1     = "Currency"
 req2     = "Pottery"
 flags    = ""
-graphic     = "a.trade"
-graphic_alt = "-"
+graphic     = "a.tech_trade"
+graphic_alt = "a.trade"
 helptext = _("\
 Dilmun, \"the pure place\", \"the place where the sun rises\", was the\
  paradise of Sumer, and the merchants of Ur traded with a Dilmun on\
@@ -1197,8 +1197,8 @@ name     = _("Warrior Code")
 req1     = "None"
 req2     = "None"
 flags    = ""
-graphic     = "a.warrior_code"
-graphic_alt = "-"
+graphic     = "a.tech_warrior_code"
+graphic_alt = "a.warrior_code"
 helptext = _("\
 \"And Lamech said unto his wives... I have slain a man to my wounding,\
  and a young man to my hurt. If Cain shall be avenged sevenfold, truly\

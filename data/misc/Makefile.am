@@ -50,6 +50,24 @@ pkgdata_DATA =          \
 	saturn_venus.png	\
 	saturn_favour.png	\
 	saturn_wheel.png	\
+	tech_polytheism.png	\
+	tech_ceremonial_burial.png	\
+	tech_mysticism.png	\
+	tech_warrior_code.png	\
+	tech_woodworking.png	\
+	tech_bronze_working.png	\
+	tech_masonry.png	\
+	tech_horseback_riding.png	\
+	tech_pottery.png	\
+	tech_alphabet.png	\
+	tech_code_of_laws.png	\
+	tech_currency.png	\
+	tech_trade.png	\
+	tech_iron_working.png	\
+	tech_mathematics.png	\
+	tech_astronomy.png	\
+	tech_construction.png	\
+	tech_bridge_building.png	\
 	sky.spec	\
 	sky_grail.png	\
 	sky_wasteland.png	\
