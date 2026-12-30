@@ -3521,6 +3521,11 @@ local sky_reports = {
     head = _("The black Saturn"),
     text = _("Saturn has come back into the sky - but not as he was. He is a black disc with a thin burning rim: the white stone has turned black. The old god of the Golden Age has become a god of death. Trade dwindles under his darkness, the people are afraid, and his priests go from city to city demanding children for his altars."),
   },
+  mars = {
+    tag = "image.sky_mars",
+    head = _("Mars comes near"),
+    text = _("The red star has left his road. He hangs over the Earth as large as a shield, dark at the edges and burning, with a tail of dust like a sword and two small moons racing before him: Phobos and Deimos, Terror and Rout. The Babylonians call him Nergal, the burner; the Romans say he is their father.\n\nHe passes in narrow streaks of fire and wind. Cities and camps that lie under one may be burned to the ground or may come through, and a mile away the corn is standing. Walls fall. Armies in the open are in more danger than men in cities. Dust is heaped into hills, iron falls glowing out of the sky, and coasts are eaten away or pushed out. Then the peoples, half mad with fear, turn on one another.\n\nHe will be back in fifteen years."),
+  },
   jupiter = {
     tag = "image.sky_jupiter",
     head = _("Jupiter takes the throne"),
@@ -4096,11 +4101,14 @@ signal.connect("turn_begin", "grail_withdrawn")
 age_stage = ""
 age_next = 0
 age_started = 0
-local age_new_turns = { 30, 50 }
-local age_black_turns = { 15, 25 }
+-- The years after the Flood in which the stages end. One turn is one year
+-- (see effect_calendar_covenant); Venus is to come in the 52nd.
+local age_new_ends = { 18, 22 }
+local age_black_ends = { 37, 43 }
 
-local stage_catastrophe = { new = 4, black = 8, jupiter = 10 }   -- percent a turn
-local wrath_catastrophe = 0.1    -- more percent per point of world wrath
+-- Between the visits of the planets the land is mostly left in peace.
+local stage_catastrophe = { new = 1, black = 2, jupiter = 2 }   -- percent a turn
+local wrath_catastrophe = 0.03   -- more percent per point of world wrath
 local sacrifice_chance = 8       -- percent a turn, per city with a Temple
 
 local function all_cities_building(name, on)
@@ -4342,6 +4350,514 @@ local function sacrifices()
   end
 end
 
+-- ---------------------------------------------------------------------------
+-- Mars. Every 15 years he brushes past the Earth (Velikovsky, "Worlds in
+-- Collision"; see venus-mars-plan.md). Venus will be a flood; Mars is a
+-- raider: he passes in narrow streaks of fire and wind, draws towards armies
+-- in the open and rich or wicked cities, and leaves the nations fighting.
+-- What he touches has a varying chance of coming through, and sometimes
+-- nothing happens at all. Iron falls from him (de Grazia, "The Iron Age of
+-- Mars"), and his lightning seeks out high places.
+-- ---------------------------------------------------------------------------
+mars_visits = 0             -- how many times he has come
+mars_wolf_until = 0         -- the turn the "wolf-time" ends
+local mars_period = 15
+local mars_streaks = { { 0, 20 }, { 1, 35 }, { 2, 30 }, { 3, 15 } }   -- { number, weight }
+local mars_blast = 30       -- percent a visit: a camped army dies in the night
+local mars_blast_size = 4   -- units it takes to be called an army
+local mars_walls = 40       -- percent a visit: walls fall in several cities
+local mars_bolt = 8         -- percent a visit: the bolt seeks the richest city
+local mars_iron = 50        -- percent a streak: iron comes down with it
+local mars_wolf_turns = 6
+local mars_wolf_chance = 3  -- percent a turn, for each peace of an AI people
+local mars_wolf_reach = 40  -- tiles between their nearest cities
+
+local function city_wealth(c)
+  local n = c.size
+  for id = 0, 200 do
+    local b = find.building_type(id)
+    if b == nil then
+      break
+    end
+    if c:has_building(b) and not city_states[b:rule_name()] then
+      n = n + (b:is_improvement() and 1 or 4)
+    end
+  end
+  return n
+end
+
+-- Armies standing outside the cities: { tile, how many, who is besieged }.
+local function armies_in_the_open()
+  local seen, list = {}, {}
+  for p in players_iterate() do
+    if p.is_alive and not not_a_people(p) then
+      for u in p:units_iterate() do
+        local t = u.tile
+        if seen[t.id] == nil and t:city() == nil
+           and t.terrain:class_name() ~= "Oceanic" then
+          seen[t.id] = true
+          local n = t:num_units()
+          local besieged
+          for adj in t:square_iterate(1) do
+            local c = adj:city()
+            if c ~= nil and c.owner ~= p and p:diplstate(c.owner) == "War" then
+              besieged = c
+            end
+          end
+          table.insert(list, { tile = t, units = n, owner = p,
+                               besieged = besieged })
+        end
+      end
+    end
+  end
+  return list
+end
+
+-- Take people and buildings from a city; a small one may be lost outright,
+-- but never a people's capital or last city. Returns what to tell.
+local function mars_burns_city(c, fury)
+  if random(1, 100) > 30 + 60 * fury then
+    return _("The fire goes by %s and leaves it standing.")
+  end
+  local owner = c.owner
+  if c.size <= 3 and owner:num_cities() > 1 and not is_capital(c)
+     and random(1, 100) <= 40 * fury then
+    local tile, name = c.tile, c.name
+    packing_up = true          -- nobody's deed: no grief and no wickedness
+    edit.remove_city(c)
+    packing_up = false
+    notify.event(owner, tile, E.DISASTER,
+                 _("%s is burned out, and those who are left wander away. Of the city there is nothing but ash."),
+                 name)
+    return nil
+  end
+  local fallen = {}
+  local walls = find.building_type("City Walls")
+  if c:has_building(walls) and random(1, 100) <= 100 * fury then
+    edit.remove_building(c, walls)
+    table.insert(fallen, walls:name_translation())
+  end
+  for _i = 1, random(1, 1 + math.floor(2 * fury + 0.5)) do
+    local b = city_loses_building(c)
+    if b ~= nil then
+      table.insert(fallen, b:name_translation())
+    end
+  end
+  local dead = math.floor(c.size * fury * random(30, 80) / 100)
+  if c.size > 1 then
+    c:change_size(-math.max(1, math.min(dead, c.size - 1)), nil)
+  end
+  if #fallen > 0 then
+    return _("%s burns. Fallen: ") .. table.concat(fallen, ", ") .. "."
+  end
+  return _("%s burns, and many of its people with it.")
+end
+
+-- A path of tiles from one place towards another, never quite straight.
+local function wandering_path(from, to, longest)
+  local path, here = { from }, from
+  while #path < longest and here:sq_distance(to) > 0 do
+    local best, best_d
+    for adj in here:square_iterate(1) do
+      if adj.id ~= here.id then
+        local d = adj:sq_distance(to) + random(0, 3)
+        if adj:sq_distance(to) < here:sq_distance(to)
+           and (best_d == nil or d < best_d) then
+          best, best_d = adj, d
+        end
+      end
+    end
+    if best == nil then
+      break
+    end
+    table.insert(path, best)
+    here = best
+  end
+  return path
+end
+
+-- The tiles of a streak through a place: 10 to 20 long, 1 to 3 wide.
+local function mars_streak_tiles(centre)
+  local reach = random(5, 10)
+  local rim = {}
+  for t in centre:circle_iterate(reach * reach) do
+    if t:sq_distance(centre) >= (reach - 1) * (reach - 1) then
+      table.insert(rim, t)
+    end
+  end
+  if #rim == 0 then
+    return {}
+  end
+  local a = rim[random(1, #rim)]
+  local b = a                     -- the far side: as distant from a as can be
+  for _i, t in ipairs(rim) do
+    if t:sq_distance(a) > b:sq_distance(a) then
+      b = t
+    end
+  end
+  local spine = wandering_path(a, centre, 12)
+  for _i, t in ipairs(wandering_path(centre, b, 12)) do
+    table.insert(spine, t)
+  end
+  local seen, tiles = {}, {}
+  local broad = random(0, 70)     -- percent that a tile beside it burns too
+  for _i, t in ipairs(spine) do
+    for adj in t:square_iterate(1) do
+      if seen[adj.id] == nil
+         and (adj.id == t.id or random(1, 100) <= broad) then
+        seen[adj.id] = true
+        table.insert(tiles, adj)
+      end
+    end
+  end
+  return tiles
+end
+
+-- The iron of heaven: a hill in the track of the streak is full of it.
+local function mars_drops_iron(tiles)
+  local list = {}
+  for _i, t in ipairs(tiles) do
+    if t.terrain:class_name() ~= "Oceanic" and t:city() == nil
+       and t:num_units() == 0 and t.terrain:rule_name() ~= "Glacier"
+       and not t:has_extra("Iron") then
+      table.insert(list, t)
+    end
+  end
+  if #list == 0 then
+    return
+  end
+  local t = list[random(1, #list)]
+  if t.terrain:rule_name() ~= "Mountains" then
+    edit.change_terrain(t, find.terrain("Mountains"))
+  end
+  t:create_extra("Iron")
+  local near
+  for x in t:circle_iterate(25) do
+    local c = x:city()
+    if c ~= nil and not not_a_people(c.owner) then
+      near = c
+      break
+    end
+  end
+  if near ~= nil and t:has_extra("Iron") then
+    notify.event(near.owner, t, E.GLOBAL_ECO,
+                 _("Near %s a mountain stands where there was none, black and still hot. The smiths say that it is iron, and that it came down out of Mars."),
+                 near.name)
+  end
+end
+
+local mars_works = { "Farmland", "Irrigation", "Mine", "Oil Well", "Railroad",
+                     "Road", "Fort", "Fortress", "Airstrip", "Airbase" }
+
+-- What the fire and wind do to a tile with no city on it.
+local function mars_burns_land(t, fury)
+  local name = t.terrain:rule_name()
+  local land = t.terrain:class_name() ~= "Oceanic"
+  local shore, sea = false, false
+  for adj in t:square_iterate(1) do
+    if adj.terrain:class_name() == "Oceanic" then
+      sea = true
+    else
+      shore = true
+    end
+  end
+  if land then
+    for _i, x in ipairs(mars_works) do
+      if t:has_extra(x) and random(1, 100) <= 30 + 60 * fury then
+        t:remove_extra(x)
+      end
+    end
+  end
+  if t:num_units() > 0 then
+    return                        -- nobody is drowned or buried by a map change
+  end
+  local to
+  if not land then
+    -- Dust piles up against the shore and the coast grows.
+    if shore and random(1, 100) <= 12 then
+      to = "Desert"
+    end
+  elseif sea and random(1, 100) <= 10 then
+    to = "Lake"                   -- or is cut back
+  elseif (name == "Forest" or name == "Jungle") then
+    if random(1, 100) <= 40 + 50 * fury then
+      to = scorched[name]
+    end
+  elseif name == "Mountains" then
+    if random(1, 100) <= 10 then
+      to = "Hills"                -- half the mountain is thrown down
+    end
+  elseif name ~= "Hills" and name ~= "Glacier" then
+    if random(1, 100) <= 10 then
+      to = "Hills"                -- the dust storms pile up new hills
+    elseif scorched[name] ~= nil and random(1, 100) <= 30 * fury then
+      to = scorched[name]
+    end
+  end
+  if to ~= nil then
+    edit.change_terrain(t, find.terrain(to))
+  end
+end
+
+local function mars_streak(centre)
+  local fury = random(20, 90) / 100
+  local lost, hurt = {}, {}       -- by owner: how many units
+  local where
+  local tiles = mars_streak_tiles(centre)
+  for _i, t in ipairs(tiles) do
+    local city = t:city()
+    local r = t.terrain:rule_name()
+    local high = (r == "Hills" or r == "Mountains") and 1.4 or 1
+    local units = {}
+    for u in t:units_iterate() do
+      table.insert(units, u)
+    end
+    for _j, u in ipairs(units) do
+      if u:exists() then
+        local id = id_of(u.owner)
+        -- Men in a city are sheltered, those in the open are not.
+        local dies = (city ~= nil and 0.25 * fury or fury) * high
+        if random(1, 1000) <= 1000 * dies then
+          lost[id] = (lost[id] or 0) + 1
+          edit.unit_kill(u, "hp_loss", nil)
+        elseif city == nil and random(1, 2) == 1 then
+          hurt[id] = (hurt[id] or 0) + 1
+          edit.unit_add_hitpoints(u, -4, "hp_loss", nil)
+        end
+      end
+    end
+    if city ~= nil then
+      local owner = city.owner
+      if not not_a_people(owner) then
+        where = where or city.name
+        local text = mars_burns_city(city, math.min(1, fury * high))
+        if text ~= nil then
+          notify.event(owner, t, E.DISASTER, text, city.name)
+        end
+      end
+    else
+      mars_burns_land(t, fury)
+    end
+  end
+  if random(1, 100) <= mars_iron then
+    mars_drops_iron(tiles)
+  end
+  for p in players_iterate() do
+    local id = id_of(p)
+    if not not_a_people(p) and (lost[id] or 0) + (hurt[id] or 0) > 0 then
+      notify.event(p, centre, E.UNIT_LOST_MISC,
+                   _("The red star passes over your men in the field: %d are dead and %d scorched."),
+                   lost[id] or 0, hurt[id] or 0)
+    end
+  end
+  if where ~= nil then
+    notify.event(nil, centre, E.DISASTER,
+                 _("A streak of fire and wind goes over the land by %s. \"A fire devoureth before them; and behind them a flame burneth.\""),
+                 where)
+  else
+    notify.event(nil, centre, E.DISASTER,
+                 _("A streak of fire and wind goes over the land. \"A fire devoureth before them; and behind them a flame burneth.\""))
+  end
+end
+
+-- Where a streak falls: armies in the open and rich or wicked cities draw
+-- it; and one in five falls anywhere on land.
+local function mars_target()
+  if random(1, 100) > 20 then
+    local list = {}
+    for _i, a in ipairs(armies_in_the_open()) do
+      if a.units >= 2 then
+        table.insert(list, { a.tile, 2 * a.units })
+      end
+    end
+    for p in players_iterate() do
+      if p.is_alive and not not_a_people(p) then
+        for c in p:cities_iterate() do
+          table.insert(list, { c.tile, city_wealth(c) / 3 + wickedness(p) / 5 })
+        end
+      end
+    end
+    local t = weighted_pick(list)
+    if t ~= nil then
+      -- Not a sure hit: somewhere within three tiles.
+      local near = {}
+      for x in t:circle_iterate(9) do
+        table.insert(near, x)
+      end
+      return near[random(1, #near)]
+    end
+  end
+  local land = {}
+  for t in whole_map_iterate() do
+    if t.terrain:class_name() ~= "Oceanic" then
+      table.insert(land, t)
+    end
+  end
+  return #land > 0 and land[random(1, #land)] or nil
+end
+
+-- "And when the people arose early in the morning, behold, they were all
+-- dead corpses." The greatest army in the open, a besieging one first. One
+-- is left alive to tell of it.
+local function mars_blasts_army()
+  local worst, worst_n
+  for _i, a in ipairs(armies_in_the_open()) do
+    local n = a.units * (a.besieged ~= nil and 2 or 1)
+    if a.units >= mars_blast_size and (worst_n == nil or n > worst_n) then
+      worst, worst_n = a, n
+    end
+  end
+  if worst == nil then
+    return false
+  end
+  local units = {}
+  for u in worst.tile:units_iterate() do
+    table.insert(units, u)
+  end
+  for i = 2, #units do
+    if units[i]:exists() then
+      edit.unit_kill(units[i], "hp_loss", nil)
+    end
+  end
+  notify.event(worst.owner, worst.tile, E.UNIT_LOST_MISC,
+               _("In the night a blast comes down out of a clear sky upon your camp. \"And when the people arose early in the morning, behold, they were all dead corpses.\" One man is left to tell of it: %d are dead."),
+               #units - 1)
+  if worst.besieged ~= nil then
+    notify.event(worst.besieged.owner, worst.tile, E.DISASTER,
+                 _("The host of the %s that lay before %s is dead in its tents. \"Their souls were burnt, though their garments remained intact.\""),
+                 worst.owner.nation:plural_translation(), worst.besieged.name)
+  end
+  return true
+end
+
+-- "Ares, Ares, thou bane of mortals, thou blood-stained stormer of walls."
+local function mars_storms_walls()
+  local walls = find.building_type("City Walls")
+  local list = {}
+  for p in players_iterate() do
+    if p.is_alive and not not_a_people(p) then
+      for c in p:cities_iterate() do
+        if c:has_building(walls) then
+          table.insert(list, c)
+        end
+      end
+    end
+  end
+  for _i = 1, math.min(random(2, 5), #list) do
+    local c = table.remove(list, random(1, #list))
+    edit.remove_building(c, walls)
+    notify.event(c.owner, c.tile, E.DISASTER,
+                 _("The earth quakes under the red star, and the walls of %s fall flat."),
+                 c.name)
+  end
+end
+
+-- The bolt that burned Bolsena, "the richest town in Tuscany".
+local function mars_hurls_bolt()
+  local best, best_n
+  for p in players_iterate() do
+    if p.is_alive and not not_a_people(p) then
+      for c in p:cities_iterate() do
+        local n = city_wealth(c)
+        if best_n == nil or n > best_n then
+          best, best_n = c, n
+        end
+      end
+    end
+  end
+  if best == nil or best.size < 4 then
+    return
+  end
+  for _i = 1, 3 do
+    city_loses_building(best)
+  end
+  best:change_size(-math.floor(best.size / 2), nil)
+  local lake
+  for t in best.tile:square_iterate(1) do
+    if t:city() == nil and t:num_units() == 0
+       and t.terrain:class_name() ~= "Oceanic" then
+      if lake == nil then
+        lake = t
+        edit.change_terrain(t, find.terrain("Lake"))
+      elseif t:sq_distance(lake) <= 2 then   -- its rim is thrown up
+        edit.change_terrain(t, find.terrain("Hills"))
+      end
+    end
+  end
+  notify.event(nil, best.tile, E.DISASTER,
+               _("A bolt leaps from the red star to %s, the richest city in the world. Half of it is gone, and where it struck there is a lake."),
+               best.name)
+end
+
+-- "Axe-time, sword-time, wind-time, wolf-time": fear sets peoples at each
+-- other's throats for some years after he has gone by.
+local function mars_wolf_time(turn)
+  if turn > mars_wolf_until then
+    return
+  end
+  for p in players_iterate() do
+    if p.is_alive and not p:is_human() and not not_a_people(p) then
+      for q in players_iterate() do
+        if q ~= p and q.is_alive and not not_a_people(q)
+           and p:diplstate(q) == "Peace"
+           and random(1, 100) <= mars_wolf_chance then
+          local d = nearest_cities(p, q)
+          if d ~= nil and d <= mars_wolf_reach
+             and edit.set_diplstate(p, q, "War") then
+            notify.all(_("It is wolf-time. The %s, driven out of their wits by the red star, fall upon the %s."),
+                       p.nation:plural_translation(), q.nation:plural_translation())
+          end
+        end
+      end
+    end
+  end
+end
+
+function mars_visit(turn)
+  mars_visits = mars_visits + 1
+  mars_wolf_until = turn + mars_wolf_turns
+  show_sky("mars")
+  local n = weighted_pick(mars_streaks)
+  local struck = n > 0
+  for _i = 1, n do
+    local t = mars_target()
+    if t ~= nil then
+      mars_streak(t)
+    end
+  end
+  if random(1, 100) <= mars_blast and mars_blasts_army() then
+    struck = true
+  end
+  if struck and random(1, 100) <= mars_walls then
+    mars_storms_walls()
+  end
+  if struck and random(1, 100) <= mars_bolt then
+    mars_hurls_bolt()
+  end
+  if not struck then
+    mars_wolf_until = 0
+    notify.all(_("Mars goes by, huge and red, and the people lie on their faces. In the morning he is smaller. Nothing has happened."))
+  end
+end
+
+function mars_turn(turn)
+  local year = turn - age_started
+  if year <= 0 then
+    return
+  end
+  local left = (mars_period - year % mars_period) % mars_period
+  if left == 2 then
+    notify.event(nil, nil, E.GLOBAL_ECO,
+                 _("The red star has grown night by night until it outshines Jupiter. \"Watchman, what of the night?\""))
+  elseif left == 1 then
+    notify.event(nil, nil, E.GLOBAL_ECO,
+                 _("Mars stands in the sky like a drawn sword, and two steeds run before him, Terror and Rout. Do not be caught in the open."))
+  elseif left == 0 then
+    mars_visit(turn)
+  end
+  mars_wolf_time(turn)
+end
+
 function age_of_gods_turn(turn, year)
   if flood_state ~= "done" then
     return
@@ -4349,12 +4865,12 @@ function age_of_gods_turn(turn, year)
   if age_stage == "" then
     age_stage = "new"
     age_started = turn
-    age_next = turn + random(age_new_turns[1], age_new_turns[2])
+    age_next = turn + random(age_new_ends[1], age_new_ends[2])
     show_sky("new")
     notify.all(_("The Age of the Gods begins. Nothing in it will stand still."))
   elseif turn >= age_next and age_stage == "new" then
     age_stage = "black"
-    age_next = turn + random(age_black_turns[1], age_black_turns[2])
+    age_next = age_started + random(age_black_ends[1], age_black_ends[2])
     all_cities_building("Darkness of Saturn", true)
     catastrophe()
     show_sky("black")
@@ -4375,6 +4891,7 @@ function age_of_gods_turn(turn, year)
     sacrifices()
   end
   sabbath_turn(turn)
+  mars_turn(turn)
   local chance = (stage_catastrophe[age_stage] or 0) + wrath_catastrophe * wrath
   if random(1, 1000) <= 10 * chance then
     catastrophe()

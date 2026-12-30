@@ -26,6 +26,7 @@ sprites =
 		"image.sky_new", "misc/sky_new"
 		"image.sky_black_saturn", "misc/sky_black_saturn"
 		"image.sky_jupiter", "misc/sky_jupiter"
+		"image.sky_mars", "misc/sky_mars"
 		"image.fisher_king", "misc/fisher_king"
 		"image.grail_won", "misc/grail_won"
 	}

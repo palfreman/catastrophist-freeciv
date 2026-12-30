@@ -76,6 +76,7 @@ pkgdata_DATA =          \
 	sky_new.png	\
 	sky_black_saturn.png	\
 	sky_jupiter.png	\
+	sky_mars.png	\
 	fisher_king.png	\
 	grail_won.png
 

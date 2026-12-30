@@ -3961,17 +3961,33 @@ reqs    =
 type	= "Trade_Revenue_Bonus"
 value	= 1585
 
+; Catastrophist: from the Covenant on, when the waters have settled, a turn is
+; one year, so that Venus comes every 52 years and Mars every 15. Everything
+; below is for the time before that.
+[effect_calendar_covenant]
+type    = "Turn_Years"
+value   = 1
+reqs    =
+    { "type", "name", "range", "present", "survives"
+      "Tech", "The Covenant", "World", TRUE, TRUE
+    }
+
 [effect_calendar_base]
 type    = "Turn_Years"
 value   = 50
+reqs    =
+    { "type", "name", "range", "present", "survives"
+      "Tech", "The Covenant", "World", FALSE, TRUE
+    }
 
 ; 50 - 25 = 25
 [effect_calendar_1]
 type    = "Turn_Years"
 value   = -25
 reqs    =
-    { "type", "name", "range"
-      "MinYear", "-1000", "World"
+    { "type", "name", "range", "present", "survives"
+      "MinYear", "-1000", "World", TRUE, FALSE
+      "Tech", "The Covenant", "World", FALSE, TRUE
     }
 
 ; 25 - 5 = 20
@@ -3979,8 +3995,9 @@ reqs    =
 type    = "Turn_Years"
 value   = -5
 reqs    =
-    { "type", "name", "range"
-      "MinYear", "0", "World"
+    { "type", "name", "range", "present", "survives"
+      "MinYear", "0", "World", TRUE, FALSE
+      "Tech", "The Covenant", "World", FALSE, TRUE
     }
 
 ; 20 - 10 = 10
@@ -3988,8 +4005,9 @@ reqs    =
 type    = "Turn_Years"
 value   = -10
 reqs    =
-    { "type", "name", "range"
-      "MinYear", "1000", "World"
+    { "type", "name", "range", "present", "survives"
+      "MinYear", "1000", "World", TRUE, FALSE
+      "Tech", "The Covenant", "World", FALSE, TRUE
     }
 
 ; 10 - 5 = 5
@@ -3997,8 +4015,9 @@ reqs    =
 type    = "Turn_Years"
 value   = -5
 reqs    =
-    { "type", "name", "range"
-      "MinYear", "1500", "World"
+    { "type", "name", "range", "present", "survives"
+      "MinYear", "1500", "World", TRUE, FALSE
+      "Tech", "The Covenant", "World", FALSE, TRUE
     }
 
 ; 5 - 3 = 2
@@ -4006,8 +4025,9 @@ reqs    =
 type    = "Turn_Years"
 value   = -3
 reqs    =
-    { "type", "name", "range"
-      "MinYear", "1750", "World"
+    { "type", "name", "range", "present", "survives"
+      "MinYear", "1750", "World", TRUE, FALSE
+      "Tech", "The Covenant", "World", FALSE, TRUE
     }
 
 ; 2 - 1 = 1
@@ -4015,8 +4035,9 @@ reqs    =
 type    = "Turn_Years"
 value   = -1
 reqs    =
-    { "type", "name", "range"
-      "MinYear", "1900", "World"
+    { "type", "name", "range", "present", "survives"
+      "MinYear", "1900", "World", TRUE, FALSE
+      "Tech", "The Covenant", "World", FALSE, TRUE
     }
 
 ; No base pop pollution; buildings will increase it

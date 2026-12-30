@@ -1,6 +1,6 @@
 # Venus and Mars: the unstable sky
 
-Status: design only. Nothing here is built. Marks: **[user]** what the user has laid
+Status: the calendar and most of Mars are **built** (see section 7); the rest is design only. Marks: **[user]** what the user has laid
 down, **[book]** from Velikovsky's "Worlds in Collision" (notes with line references in
 `~/books/notes/velikovsky-venus.md` and `velikovsky-mars.md`), **[proposed]**, **[open]**.
 Follows Jupiter's reign (built) and comes before `passion-plan.md`.
@@ -43,11 +43,9 @@ That is the conjunction, and the Passion.
 **The conjunction waits [user].** It needs a human player to have killed the prophet. If by
 105 nobody has, the two planets hang in the sky, larger every turn, until somebody does.
 
-**What this asks of the stages already built.** The new sky lasts 30-50 turns now, the black
-Saturn 15-25, and Jupiter's reign has no end. They must fit into the first 52 years.
-Proposed: the new sky to about 20, the black Saturn to about 40, then Jupiter, who gives
-birth to Venus shortly before 52. The random catastrophes become rare, or nobody will notice
-the planets.
+**The earlier stages (built).** The new sky lasts until year 18-22, the black Saturn until
+37-43, then Jupiter reigns, who is to give birth to Venus shortly before 52. The random
+catastrophes are rare (1-2% a turn), so that the planets are noticed.
 
 **Where this leaves the book.** Velikovsky has Venus come twice, 52 years apart, and only
 centuries later meet Mars. Here the second coming and the meeting are one.
@@ -144,8 +142,13 @@ Resurrection, when the star is explained, and nowhere before it.
 
 ## 7. Building it
 
-1. The clock, one year a turn, the sky pages and pictures.
-2. Mars, the simpler: most of its parts exist (fire from heaven, earthquake, mountains rise).
+1. **Built:** the clock, one year a turn from the Covenant, and the page and picture of Mars.
+2. **Built:** Mars. Omens two turns and one turn before; nought to three streaks; the Blast,
+   the Stormer of Walls, the Bolt (a lake ringed with hills), the wolf-time (6 turns, peoples
+   within 40 tiles), and iron falling from the sky (de Grazia, "The Iron Age of Mars"; notes
+   in `~/books/notes/degrazia-mars.md`). Capitals and last cities are never burnt out.
+   *Not yet:* the Sun turning back, fires that last several turns, poisoned wells and
+   pestilence, wandering survivors, exact forecasts, harmless passes after the age.
 3. The hills of water. The hard part. The land beneath has to be remembered and put back,
    through saving and reloading. The Flood's code for changing much land at once will serve.
 4. The rest of Venus: blood, gloom, manna.
