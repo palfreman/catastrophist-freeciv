@@ -16,31 +16,40 @@ are very severe all the same.
 So the game must not warn, hint or ask. Before the Resurrection nothing on the screen
 may name him or treat him as different from any other prophet.
 
-## 0. When
+## 0. When **[user]**
 
-- The encounters with Venus and Mars come first **[user]**. They reshape the Earth,
-  and the Resurrection ends that age. They have to be built before this.
-- From some turn after them the prophets grow strong (section 1).
-- A new star may appear about then and go unexplained **[proposed]**. Its meaning is
-  given only afterwards.
+Counted in turns from the end of the Flood, one turn a year.
+
+| Turn | |
+|---|---|
+| to 99 | A unit that attacks a prophet has a chance of going over to him instead |
+| 100 | It is certain. A prophet need only appear outside a city for its soldiers to flee and the city to be his |
+| 100-104 | Five turns to win the city back |
+| 105 | Venus and Mars meet, and the cataclysms begin |
+
+- **It waits for the deed.** If the prophet is ignored and goes on taking cities, the meeting
+  of the planets is put off until a human player kills him.
+- A new star may appear and go unexplained **[proposed]**. Its meaning is given afterwards.
 
 ## 1. The Passion
 
-- **The prophets grow strong [user].** Wild prophets begin to win over whole cities,
-  easily, the capital too. (Today a capital is never won, and the chance elsewhere is
-  1-2% a turn.) A city that goes over to a prophet becomes a new people under him.
-- **Ideally it is the capital [user].** The chance should lean towards it.
-- **Nobody can sit it out [user].** A player who never fights back loses city after
-  city until the game is lost. So the moment always comes, and no other trigger is
-  needed.
-- **It is easy to undo [user].** In the first few turns the city has no loyalty to its
-  new master. The walls come tumbling down (Joshua 6:20), and the defenders flee to
-  you or come over to you when you attack. After those turns it hardens into an
-  ordinary enemy city.
+- **Going over [user].** Today a soldier who meets a prophet may take him or kill him without
+  risk. From now on attacking one can cost you the unit: it joins him. Proposed: one time in
+  five after the Flood, rising towards the hundredth year.
+- **From turn 100 nobody can touch him in the open [user].** Whoever attacks goes over. He walks
+  up to a city, the soldiers flee, and it is his: a new people under him. The capital, best of
+  all **[user]**.
+- **Nobody can sit it out [user].** A player who never fights back loses city after city until
+  the game is lost. So the moment always comes, and no other trigger is needed.
+- **But a city can be retaken, easily [user].** This is how he can be killed when nobody can
+  touch him outside. A city he has just won has no loyalty to him: the walls come tumbling
+  down (Joshua 6:20), its defenders flee to you or come over to you, and he is caught inside.
+  After some turns it hardens into an ordinary enemy city.
 - **You must have someone to do it with [proposed].** When a city goes over, soldiers
   in it who are still loyal are put outside the walls and not lost, so that a player
   with one city is not finished on the spot.
-- **You retake the city and the prophet is killed.** Then, and only then:
+- **You retake the city and the prophet is killed.** Then, and only then, the people answer the
+  player who did it, and that player alone set off what follows **[user]**:
   "Then answered all the people, and said, His blood be on us, and on our children."
   (Matthew 27:25) **[user]**
 - **It takes a human [user].** An AI people that kills its prophet gets the ordinary

@@ -23,30 +23,34 @@ the Earth's path.
 a new comet with a tail, as Athena sprang from the head of Zeus. This ends Jupiter's
 reign.
 
-## 2. The course of it
+## 2. The course of it **[user]**
 
-**One turn is one year [proposed].** A turn is 50 years at the start of the game and
-fewer later, so 52 years would be two or three turns. From the Covenant on, count one
-year a turn, "in the year of the Covenant". Then 52 and 15 are exactly what they say.
+Both cycles run at once and are counted **from the end of the Flood**. One turn is one year
+from the Covenant on, so 52 and 15 are exact.
 
-| Year of the age | What comes |
+2 x 52 = 104 and 7 x 15 = 105. Venus and Mars come together one year apart, of themselves.
+That is the conjunction, and the Passion.
+
+| Year | What comes |
 |---|---|
-| 0 | Venus is born and strikes: the great visit, the Exodus |
+| 0 | The Flood has settled. The new sky |
 | 15, 30, 45 | Mars |
-| 52 | Venus returns: lesser, about half as strong, the Joshua visit |
-| 67, 82, 97 | Mars |
-| 104 | Two suns battle in the sky. Venus and Mars meet each other and not us. She becomes the Morning Star, he goes to his own road. The sky is quiet |
+| 52 | Venus: the great visit |
+| 60, 75, 90 | Mars |
+| 100 | The prophets can no longer be resisted (see `passion-plan.md`) |
+| 104-105 | Venus and Mars meet at the Earth. The cataclysms of the Passion |
 
-Then, in the quiet, the prophets grow strong and the Passion begins.
+**The conjunction waits [user].** It needs a human player to have killed the prophet. If by
+105 nobody has, the two planets hang in the sky, larger every turn, until somebody does.
 
-**Where this leaves the book [open].** In Velikovsky they take turns: Venus comes twice,
-centuries pass, then she meets Mars, and that throws *him* at the Earth. He also records
-only three or four harmful visits by Mars out of about seven. The table above keeps the
-user's two overlapping cycles, lasts about 105 turns, and uses the battle as the end
-and not the middle. Following the book's order would take about 200.
+**What this asks of the stages already built.** The new sky lasts 30-50 turns now, the black
+Saturn 15-25, and Jupiter's reign has no end. They must fit into the first 52 years.
+Proposed: the new sky to about 20, the black Saturn to about 40, then Jupiter, who gives
+birth to Venus shortly before 52. The random catastrophes become rare, or nobody will notice
+the planets.
 
-The random catastrophes of the present Jupiter stage should become rare between visits,
-or nobody will notice the planets.
+**Where this leaves the book.** Velikovsky has Venus come twice, 52 years apart, and only
+centuries later meet Mars. Here the second coming and the meeting are one.
 
 ## 3. A visit of Venus
 
@@ -66,7 +70,7 @@ act on them.
 6. **The hills of water [user].** Two to four of them rise from the sea, each some nine
    squares across, and travel over the land for five or six turns, four squares a turn.
    Their course can be seen ahead.
-   - Units beneath them drown. Ships ride over.
+   - Units beneath them drown. Ships can sail through them **[user]**, over what was land.
    - Cities on hills lose little. Cities on low ground lose half their people and several
      buildings, but are not destroyed as in the Flood.
    - Behind them **the washed ground re-emerges [user]**: forest and jungle gone to
@@ -81,6 +85,8 @@ people through. The light returns by degrees.
 
 **After every visit**
 - A few islands and hills rise and others sink.
+- **The land is radically altered and more mountainous [user].** New ranges, new coasts. A
+  map drawn before the visit is no guide after it.
 - **The axis shifts.** The cold and warm belts move north or south by a few squares. The old
   pole-flip decides once, at the Fall, which pole is warm; after the Flood both are cold,
   so what moves here is the whole pattern.
@@ -88,7 +94,13 @@ people through. The light returns by degrees.
 ## 4. A visit of Mars
 
 Two or three turns. He brightens for a turn or two beforehand: a sword in the sky, two
-steeds running before him. Each visit does two or three of these, never all:
+steeds running before him.
+
+He passes in **narrow streaks [user]**: a line of fire and wind one to three squares wide and
+perhaps ten to twenty long, not a broad sweep. The landscape changes only a little, along the
+streak. **Cities and units it touches have a varying chance of coming through, and sometimes
+nothing happens at all [user].** Each visit brings nought to three streaks, and two or three
+of the following, never all:
 
 - **The Blast [book].** The largest army standing in the open dies in one night, a besieging
   army first. "When the people arose early in the morning, behold, they were all dead
@@ -140,8 +152,8 @@ Resurrection, when the star is explained, and nowhere before it.
 5. The High Place and the other buildings.
 6. The battle of two suns, which hands over to the Passion.
 
-## 8. Decisions wanted
+## 8. After the age
 
-1. The table in section 2 (both cycles at once, about 105 turns), or the book's order?
-2. One year a turn after the Flood?
-3. Does Mars do harm on every visit, or sometimes only frighten?
+Mars still passes close every 15 to 17 years and grows bright in the sky (2003, 2018, and next
+in 2035). In the game he may go on doing so for ever after, with a line in the messages and no
+harm, as a memory **[proposed]**.
