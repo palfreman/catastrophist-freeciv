@@ -72,6 +72,10 @@ static GtkWidget *help_text_sw;
 static GtkWidget *help_vbox;
 static GtkWidget *help_tile;
 static GtkWidget *help_box;
+/* The least size of the page part of the window */
+#define HELP_MIN_XSIZE 360
+#define HELP_MIN_YSIZE 200
+
 static GtkWidget *help_page_sw;         /* Scrolls the whole page */
 static GtkWidget *help_itable;
 static GtkWidget *help_wtable;
@@ -642,9 +646,14 @@ static void create_help_dialog(void)
 
   help_frame = gtk_frame_new("");
   gtk_container_add(GTK_CONTAINER(hbox), help_frame);
-  gtk_widget_set_size_request(help_frame,
-                              GUI_GTK_OPTION(helpdlg_xsize),
-                              GUI_GTK_OPTION(helpdlg_ysize));
+  /* The size remembered from last time is only what the window opens with,
+   * never a minimum, and is not let fill the screen. */
+  gtk_widget_set_size_request(help_frame, HELP_MIN_XSIZE, HELP_MIN_YSIZE);
+  gtk_window_set_default_size(GTK_WINDOW(help_dialog_shell),
+                              MIN(GUI_GTK_OPTION(helpdlg_xsize) + 200,
+                                  screen_width() * 60 / 100),
+                              MIN(GUI_GTK_OPTION(helpdlg_ysize) + 40,
+                                  screen_height() * 60 / 100));
   gtk_widget_show(help_frame);
 
   help_box = gtk_grid_new();
@@ -923,6 +932,76 @@ static void set_help_tile_from_extra(const struct extra_type *pextra)
 }
 
 /**********************************************************************//**
+  Whether a requirement is worth a link: it must be there, and not be one
+  that is met for good once it has been met anywhere (in Catastrophist, the
+  Fruit of the Tree of Knowledge, which almost everything asks for).
+**************************************************************************/
+static bool help_req_is_telling(const struct requirement *preq)
+{
+  return preq->present && !preq->survives;
+}
+
+/**********************************************************************//**
+  Add lines linking to the help of what is required (or makes obsolete).
+**************************************************************************/
+static void help_add_req_links(const char *label,
+                               const struct requirement_vector *reqs)
+{
+  requirement_vector_iterate(reqs, preq) {
+    enum help_page_type page;
+    GtkWidget *hbox;
+    char name[512];
+
+    if (!preq->present
+        || (preq->survives && preq->source.kind != VUT_ADVANCE)) {
+      continue;
+    }
+
+    switch (preq->source.kind) {
+    case VUT_ADVANCE:
+      page = HELP_TECH;
+      break;
+    case VUT_IMPROVEMENT:
+      page = is_great_wonder(preq->source.value.building)
+        ? HELP_WONDER : HELP_IMPROVEMENT;
+      break;
+    case VUT_GOVERNMENT:
+      page = HELP_GOVERNMENT;
+      break;
+    case VUT_EXTRA:
+      page = HELP_EXTRA;
+      break;
+    case VUT_TERRAIN:
+      page = HELP_TERRAIN;
+      break;
+    default:
+      continue;                 /* No page of its own */
+    }
+
+    hbox = gtk_grid_new();
+    gtk_container_add(GTK_CONTAINER(help_vbox), hbox);
+    gtk_container_add(GTK_CONTAINER(hbox), gtk_label_new(label));
+    gtk_container_add(GTK_CONTAINER(hbox),
+                      help_slink_new_page(universal_name_translation(&preq->source,
+                                                                     name, sizeof(name)),
+                                          page));
+    gtk_widget_show_all(hbox);
+  } requirement_vector_iterate_end;
+}
+
+/**********************************************************************//**
+  Show the links for a building or wonder.
+**************************************************************************/
+static void help_add_building_links(const struct impr_type *imp)
+{
+  gtk_container_foreach(GTK_CONTAINER(help_vbox),
+                        (GtkCallback)gtk_widget_destroy, NULL);
+  help_add_req_links(_("Requires"), &imp->reqs);
+  help_add_req_links(_("Made obsolete by"), &imp->obsolete_by);
+  gtk_widget_show(help_vbox);
+}
+
+/**********************************************************************//**
   Display updated help about improvement
 **************************************************************************/
 static void help_update_improvement(const struct help_item *pitem,
@@ -945,7 +1024,7 @@ static void help_update_improvement(const struct help_item *pitem,
      * to be extended. */
     help_impr_req.u.req = NULL;
     requirement_vector_iterate(&imp->reqs, preq) {
-      if (!preq->present) {
+      if (!help_req_is_telling(preq)) {
         continue;
       }
       req = universal_name_translation(&preq->source, req_buf, sizeof(req_buf));
@@ -953,6 +1032,7 @@ static void help_update_improvement(const struct help_item *pitem,
       break;
     } requirement_vector_iterate_end;
     gtk_label_set_text(GTK_LABEL(help_ilabel[5]), req);
+    help_add_building_links(imp);
 /*    create_tech_tree(help_improvement_tree, 0, imp->tech_req, 3);*/
   } else {
     gtk_label_set_text(GTK_LABEL(help_ilabel[1]), "0");
@@ -991,8 +1071,10 @@ static void help_update_wonder(const struct help_item *pitem,
      * to be extended. */
     i = 0;
     help_wndr_req.u.req = NULL;
+    gtk_label_set_text(GTK_LABEL(help_wlabel[3]),
+                       skip_intl_qualifier_prefix(REQ_LABEL_NONE));
     requirement_vector_iterate(&imp->reqs, preq) {
-      if (!preq->present) {
+      if (!help_req_is_telling(preq)) {
         continue;
       }
       gtk_label_set_text(GTK_LABEL(help_wlabel[3 + i]),
@@ -1014,6 +1096,7 @@ static void help_update_wonder(const struct help_item *pitem,
       }
     } requirement_vector_iterate_end;
 
+    help_add_building_links(imp);
 /*    create_tech_tree(help_improvement_tree, 0, imp->tech_req, 3);*/
   } else {
     /* can't find wonder */
