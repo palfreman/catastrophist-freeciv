@@ -166,7 +166,7 @@ Chivalry. It comes with **Christianity [proposed]**.
 
 ## 7. Building it
 
-1. Venus and Mars. They come first and are not planned yet.
+1. Venus and Mars. They come first: see `venus-mars-plan.md`.
 2. Strong prophets, the walls that fall, the killing, the darkness.
 3. The Resurrection tech and the gates. Not before 2 works: it would lock 49 techs.
 4. Pentecost. To check: how long a turn takes with 60 AI peoples.
@@ -179,12 +179,12 @@ Chivalry. It comes with **Christianity [proposed]**.
 Everything must be tested with saving and reloading in the middle of it, and 4 and 6 with
 two human players.
 
-## 8. Decisions wanted
+## 8. Decided 2026-12-30
 
-1. Is choosing the Feudalism government a good way to join the empire, and leaving it a
-   good way to rebel?
-2. What tech brings the Reformation? Proposed: a new one, Protestantism, needing Apostolic
-   Christianity and Invention (for the printing press).
-3. With several humans, whose prophet is he? Proposed: the first human to retake a city
-   from a prophet, once the time has come. The others wake to the same darkness.
-4. What do Venus and Mars do? They have to come before any of this.
+- Choosing the Feudalism government is how a people joins the empire; leaving it is
+  rebellion **[user]**.
+- The Reformation comes with a new tech, Protestantism, needing Apostolic Christianity and
+  Invention **[user]**.
+- With several humans, it is the first of them to retake a city from a prophet once the time
+  has come **[user]**.
+- Venus and Mars: `venus-mars-plan.md`.
