@@ -72,6 +72,7 @@ static GtkWidget *help_text_sw;
 static GtkWidget *help_vbox;
 static GtkWidget *help_tile;
 static GtkWidget *help_box;
+static GtkWidget *help_page_sw;         /* Scrolls the whole page */
 static GtkWidget *help_itable;
 static GtkWidget *help_wtable;
 static GtkWidget *help_utable;
@@ -376,14 +377,52 @@ static void help_hyperlink_callback(GtkWidget *w)
 }
 
 /**********************************************************************//**
+  Ask for the height of a help text again.
+**************************************************************************/
+static gboolean help_text_refit(gpointer data)
+{
+  gtk_widget_queue_resize(GTK_WIDGET(data));
+
+  return G_SOURCE_REMOVE;
+}
+
+/**********************************************************************//**
+  A help text has been given its width. The height it asked for before was
+  a guess at another width, so once the text is wrapped have it ask again.
+**************************************************************************/
+static void help_text_allocated(GtkWidget *text, GdkRectangle *alloc,
+                                gpointer data)
+{
+  int old = GPOINTER_TO_INT(g_object_get_data(G_OBJECT(text), "fit_width"));
+
+  if (alloc->width != old) {
+    g_object_set_data(G_OBJECT(text), "fit_width",
+                      GINT_TO_POINTER(alloc->width));
+    g_idle_add_full(G_PRIORITY_LOW, help_text_refit, g_object_ref(text),
+                    g_object_unref);
+  }
+}
+
+/**********************************************************************//**
   Create new hyperlink button
 **************************************************************************/
 static GtkWidget *help_hyperlink_new(GtkWidget *label,
                                      struct help_page_selection *select)
 {
+  static GtkCssProvider *compact = NULL;
   GtkWidget *button;
 
+  if (compact == NULL) {
+    compact = gtk_css_provider_new();
+    gtk_css_provider_load_from_data(compact,
+                                    "button { padding: 0px 4px;"
+                                    " min-height: 0px; }", -1, NULL);
+  }
+
   button = gtk_button_new();
+  gtk_style_context_add_provider(gtk_widget_get_style_context(button),
+                                 GTK_STYLE_PROVIDER(compact),
+                                 GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
   gtk_button_set_relief(GTK_BUTTON(button), GTK_RELIEF_NONE);
   gtk_widget_set_halign(label, GTK_ALIGN_CENTER);
   gtk_widget_set_valign(label, GTK_ALIGN_CENTER);
@@ -612,7 +651,17 @@ static void create_help_dialog(void)
   gtk_grid_set_row_spacing(GTK_GRID(help_box), 5);
   gtk_orientable_set_orientation(GTK_ORIENTABLE(help_box),
                                  GTK_ORIENTATION_VERTICAL);
-  gtk_container_add(GTK_CONTAINER(help_frame), help_box);
+
+  /* The page scrolls as a whole, so that a long one does not stretch the
+   * window; each part of it is only as high as it needs to be. */
+  help_page_sw = gtk_scrolled_window_new(NULL, NULL);
+  gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(help_page_sw),
+                                 GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+  gtk_widget_set_hexpand(help_page_sw, TRUE);
+  gtk_widget_set_vexpand(help_page_sw, TRUE);
+  gtk_container_add(GTK_CONTAINER(help_page_sw), help_box);
+  gtk_container_add(GTK_CONTAINER(help_frame), help_page_sw);
+  gtk_widget_show(help_page_sw);
 
   help_tile = gtk_image_new();
   gtk_container_add(GTK_CONTAINER(help_box), help_tile);
@@ -727,18 +776,19 @@ static void create_help_dialog(void)
 
   text = gtk_text_view_new();
   gtk_widget_set_hexpand(text, TRUE);
-  gtk_widget_set_vexpand(text, TRUE);
   gtk_text_view_set_cursor_visible(GTK_TEXT_VIEW(text), FALSE);
   gtk_text_view_set_editable(GTK_TEXT_VIEW(text), FALSE);
   gtk_container_set_border_width(GTK_CONTAINER(text), 5);
   gtk_text_view_set_wrap_mode(GTK_TEXT_VIEW(text), GTK_WRAP_WORD);
   gtk_widget_set_name(text, "help_text");
+  g_signal_connect(text, "size-allocate",
+                   G_CALLBACK(help_text_allocated), NULL);
   help_text = gtk_text_view_get_buffer(GTK_TEXT_VIEW(text));
   gtk_widget_show(text);
 
   help_text_sw = gtk_scrolled_window_new(NULL, NULL);
   gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(help_text_sw),
-				 GTK_POLICY_AUTOMATIC, GTK_POLICY_ALWAYS);
+                                 GTK_POLICY_NEVER, GTK_POLICY_NEVER);
   gtk_container_add(GTK_CONTAINER(help_text_sw), text);
   gtk_container_add(GTK_CONTAINER(help_box), help_text_sw);
 
@@ -750,7 +800,6 @@ static void create_help_dialog(void)
 			      GDK_TYPE_RGBA);	/* color */
   help_tree = gtk_tree_view_new_with_model(GTK_TREE_MODEL(tstore));
   gtk_widget_set_hexpand(help_tree, TRUE);
-  gtk_widget_set_vexpand(help_tree, TRUE);
   g_object_unref(tstore);
   gtk_tree_view_set_headers_visible(GTK_TREE_VIEW(help_tree), FALSE);
 
@@ -780,7 +829,7 @@ static void create_help_dialog(void)
 
   help_tree_sw = gtk_scrolled_window_new(NULL, NULL);
   gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(help_tree_sw),
-				 GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+                                 GTK_POLICY_NEVER, GTK_POLICY_NEVER);
   gtk_container_add(GTK_CONTAINER(help_tree_sw), help_tree);
   gtk_widget_show(help_tree);
   gtk_container_add(GTK_CONTAINER(help_box), help_tree_sw);
@@ -1127,10 +1176,11 @@ static void help_update_tech(const struct help_item *pitem, char *title)
 
     w = gtk_text_view_new();
     gtk_widget_set_hexpand(w, TRUE);
-    gtk_widget_set_vexpand(w, TRUE);
     gtk_text_view_set_cursor_visible(GTK_TEXT_VIEW(w), FALSE);
     gtk_text_view_set_wrap_mode(GTK_TEXT_VIEW(w), GTK_WRAP_WORD);
     gtk_widget_set_name(w, "help_text");
+    g_signal_connect(w, "size-allocate",
+                     G_CALLBACK(help_text_allocated), NULL);
     gtk_container_set_border_width(GTK_CONTAINER(w), 5);
     gtk_text_view_set_editable(GTK_TEXT_VIEW(w), FALSE);
     gtk_container_add(GTK_CONTAINER(help_vbox), w);
@@ -1144,7 +1194,6 @@ static void help_update_tech(const struct help_item *pitem, char *title)
     w = gtk_separator_new(GTK_ORIENTATION_HORIZONTAL);
     g_object_set(w, "margin", 5, NULL);
     gtk_widget_set_hexpand(w, TRUE);
-    gtk_widget_set_vexpand(w, TRUE);
     gtk_container_add(GTK_CONTAINER(help_vbox), w);
     gtk_widget_show(w);
 
@@ -1641,6 +1690,10 @@ static void help_update_dialog(const struct help_item *pitem)
   }
   set_title_topic(pitem->topic);
 
+  /* Start at the top of the new page. */
+  gtk_adjustment_set_value(
+      gtk_scrolled_window_get_vadjustment(GTK_SCROLLED_WINDOW(help_page_sw)),
+      0);
   gtk_widget_show(help_box);
 }
 
