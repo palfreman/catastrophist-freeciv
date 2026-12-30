@@ -356,7 +356,8 @@ her ideas and write our own words.
 
 ## 9. Still open
 
-- What the Passion changes about Heaven and the ledger (not yet planned).
+- What the Passion changes about Heaven and the ledger: proposals in section 5 of
+  `passion-plan.md`, which plans the end of the Age of the Gods (2026-12-30).
 - What lies between: the Middle Ages to Space Flight has had only a few changes
   so far, and Freemasonry is still on the list for Modernity.
 - Thinking machines, as a second Tower of Babel or a second Fall. An idea only.
