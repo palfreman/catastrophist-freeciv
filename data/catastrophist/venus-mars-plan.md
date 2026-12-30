@@ -81,6 +81,9 @@ act on them.
 cut by a third. **Manna** falls on scattered squares each night, enough to carry a small
 people through. The light returns by degrees.
 
+**Fimbulwinter and blight [user].** Venus always brings a Fimbulwinter, and leaves a great deal
+of blighted ground. Both exist already (section 7): call `fimbulwinter()` and `blight_land()`.
+
 **After every visit**
 - A few islands and hills rise and others sink.
 - **The land is radically altered and more mountainous [user].** New ranges, new coasts. A
@@ -147,8 +150,15 @@ Resurrection, when the star is explained, and nowhere before it.
    the Stormer of Walls, the Bolt (a lake ringed with hills), the wolf-time (6 turns, peoples
    within 40 tiles), and iron falling from the sky (de Grazia, "The Iron Age of Mars"; notes
    in `~/books/notes/degrazia-mars.md`). Capitals and last cities are never burnt out.
-   *Not yet:* the Sun turning back, fires that last several turns, poisoned wells and
-   pestilence, wandering survivors, exact forecasts, harmless passes after the age.
+   **Blight, famine and winter [user], built:** a quarter of a streak's land is left as Blighted
+   Ground (fallout under an older name). Cities within 3 tiles lose three quarters of that
+   year's harvest, and three in ten of them suffer pestilence. 15% of visits that strike bring
+   a **Fimbulwinter**: two fifths less food everywhere for three turns, and lands withered or
+   frozen, which recover over the next twelve. Fallout and blight cannot be cleaned up by
+   anybody in any age; a seventh of what is left decays each turn. Enough of it anywhere
+   (about 30 tiles at once gives one chance in three) brings the same winter, called nuclear
+   winter once Nuclear Fission is known. One winter at a time.
+   *Not yet:* the Sun turning back, fires that last several turns, wandering survivors, exact forecasts, harmless passes after the age.
 3. The hills of water. The hard part. The land beneath has to be remembered and put back,
    through saving and reloading. The Flood's code for changing much land at once will serve.
 4. The rest of Venus: blood, gloom, manna.

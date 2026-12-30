@@ -415,6 +415,14 @@ void script_server_signal_emit(const char *signal_name, ...)
 }
 
 /***********************************************************************//**
+  Whether the ruleset's script listens to a given signal.
+***************************************************************************/
+bool script_server_signal_handled(const char *signal_name)
+{
+  return luascript_signal_has_callbacks(fcl_main, signal_name);
+}
+
+/***********************************************************************//**
   Declare any new signal types you need here.
 ***************************************************************************/
 static void script_server_signals_create(void)
@@ -492,6 +500,11 @@ static void script_server_signals_create(void)
    * First player is the one who did it, second is the other. */
   luascript_signal_create(fcl_main, "war_declared", 2,
                           API_TYPE_PLAYER, API_TYPE_PLAYER);
+
+  /* Catastrophist: fallout has brought on a nuclear winter. If a script
+   * listens to this, bringing it about is left to the script. The number is
+   * how many tiles are to change. */
+  luascript_signal_create(fcl_main, "nuclear_winter", 1, API_TYPE_INT);
 
   /* First player is former owner, second new one. */
   luascript_signal_create(fcl_main, "city_transferred", 4,

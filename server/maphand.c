@@ -57,6 +57,9 @@
 /* server/generator */
 #include "mapgen_utils.h"
 
+/* server/scripting */
+#include "script_server.h"
+
 #include "maphand.h"
 
 /* Suppress send_tile_info() during game_load() */
@@ -116,6 +119,13 @@ void global_warming(int effect)
 **************************************************************************/
 void nuclear_winter(int effect)
 {
+  if (script_server_signal_handled("nuclear_winter")) {
+    /* Catastrophist: the winter is the script's, which remembers the land
+     * and gives it back. */
+    script_server_signal_emit("nuclear_winter", effect);
+    return;
+  }
+
   climate_change(FALSE, effect);
   notify_player(nullptr, nullptr, E_GLOBAL_ECO, ftc_server,
                 _("Nuclear winter has occurred!"));

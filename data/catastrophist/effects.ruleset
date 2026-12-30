@@ -4229,6 +4229,20 @@ reqs	=
       "OutputType", "Science", "Local", FALSE, TRUE
     }
 
+; Catastrophist: ground blighted by a passing planet.
+[effect_blight]
+type	= "Output_Tile_Punish_Pct"
+value	= 50
+reqs	=
+    { "type", "name", "range", "present", "quiet"
+      "Extra", "Blight", "Tile", TRUE, FALSE
+      "Extra", "Fallout", "Tile", FALSE, FALSE
+      "Extra", "Pollution", "Tile", FALSE, FALSE
+      "OutputType", "Gold", "Local", FALSE, TRUE
+      "OutputType", "Luxury", "Local", FALSE, TRUE
+      "OutputType", "Science", "Local", FALSE, TRUE
+    }
+
 [effect_pollution_fallout]
 type	= "Output_Tile_Punish_Pct"
 value	= 75
@@ -5224,6 +5238,27 @@ value   = 2
 reqs    =
     { "type", "name", "range"
       "Building", "Sabbath", "City"
+    }
+
+; Catastrophist: poor harvests in a Fimbulwinter, and the famine where Mars
+; has passed (see buildings.ruleset). A part of the city's whole harvest, not
+; of each tile's: two fifths of a tile's 2 food would be rounded to nothing.
+[effect_fimbulwinter_food]
+type    = "Output_Bonus"
+value   = -40
+reqs    =
+    { "type", "name", "range"
+      "Building", "Fimbulwinter", "City"
+      "OutputType", "Food", "Local"
+    }
+
+[effect_famine_food]
+type    = "Output_Bonus"
+value   = -75
+reqs    =
+    { "type", "name", "range"
+      "Building", "Famine", "City"
+      "OutputType", "Food", "Local"
     }
 
 ; Catastrophist: the black Saturn.

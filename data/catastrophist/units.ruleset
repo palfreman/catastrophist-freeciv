@@ -2500,11 +2500,11 @@ helptext      = _("\
 The Transport cannot attack on its own but\
  may defend itself when under attack.\
 "), _("\
-Transports can also clean pollution and fallout on water tiles, and \
+Transports can also clean pollution on water tiles, and \
 with knowledge of Miniaturization, may build oil platforms on deep ocean \
 tiles (for use by Offshore Platforms).\
 ")
-; FIXME: also cleans pollution/fallout in coastal cities (and faster
+; FIXME: also cleans pollution in coastal cities (and faster
 ; than Engineers)
 
 [unit_cruise_missile]
@@ -2604,12 +2604,7 @@ On impact, the blast will destroy any unit in an area 3 tiles wide\
 Nuclear fallout reduces tile output and increases the risk of global\
  nuclear winter; see the help on Fallout.\
 "), _("\
-TIP:  You may be involved in a situation where you've invaded an\
- enemy country en masse, but the enemy cities are too strong.\
- Before using a Nuclear unit, assemble a gang of cleanup units\
- next to the city and have them ready to fix the fallout on the\
- same turn it occurs! This minimizes the chance of nuclear winter.\
- Eco-friendly nukes!\
+Nobody can clean fallout up. It decays of itself over the years.\
 ")
 
 [unit_diplomat]

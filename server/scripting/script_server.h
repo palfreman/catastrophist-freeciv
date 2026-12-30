@@ -44,6 +44,7 @@ void script_server_state_save(struct section_file *file);
 
 /* Signals. */
 void script_server_signal_emit(const char *signal_name, ...);
+bool script_server_signal_handled(const char *signal_name);
 
 /* Functions */
 bool script_server_call(const char *func_name, ...);

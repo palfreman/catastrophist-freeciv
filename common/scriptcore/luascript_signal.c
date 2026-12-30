@@ -207,6 +207,21 @@ void luascript_signal_emit(struct fc_lua *fcl,
 }
 
 /**********************************************************************//**
+  Whether any callback function is attached to a given signal.
+**************************************************************************/
+bool luascript_signal_has_callbacks(struct fc_lua *fcl,
+                                    const char *signal_name)
+{
+  struct signal *psignal;
+
+  fc_assert_ret_val(fcl, FALSE);
+  fc_assert_ret_val(fcl->signals, FALSE);
+
+  return luascript_signal_hash_lookup(fcl->signals, signal_name, &psignal)
+    && signal_callback_list_size(psignal->callbacks) > 0;
+}
+
+/**********************************************************************//**
   Create a new signal type.
 **************************************************************************/
 static struct signal *luascript_signal_create_valist(struct fc_lua *fcl,

@@ -3682,6 +3682,7 @@ end
 -- Buildings that stand for a state of the city, not a thing built.
 local city_states = { ["Wasteland"] = true, ["Sabbath"] = true,
                       ["Darkness of Saturn"] = true,
+                      ["Fimbulwinter"] = true, ["Famine"] = true,
                       ["Smouldering Unrest"] = true, ["Relief"] = true }
 
 local function city_loses_building(c)
@@ -4351,6 +4352,167 @@ local function sacrifices()
 end
 
 -- ---------------------------------------------------------------------------
+-- The Fimbulwinter. "Snow shall drift from all quarters, the frosts shall be
+-- great and the winds sharp, and there shall be no virtue in the sun; three
+-- winters in succession, and no summer between." Too much fallout or
+-- blighted ground in the world brings it (the server says when, by the
+-- signal "nuclear_winter"), and so may a passing planet. Harvests are poor
+-- everywhere for three turns; the land that froze or withered is remembered
+-- and in the following years becomes what it was.
+-- winter_land is that memory, "tile:was:is;" for each: only plain values are
+-- saved with the game, so it is one long string.
+-- ---------------------------------------------------------------------------
+winter_until = 0            -- the last turn of poor harvests
+winter_land = ""
+famine_set = false          -- some city has "Famine", for this turn only
+local winter_turns = 3
+local thaw_turns = 12       -- after that long everything has recovered
+-- The places in this list are saved: only add at the end.
+local winter_terrains = { "Lake", "Ocean", "Deep Ocean", "Glacier", "Desert",
+                          "Forest", "Grassland", "Hills", "Jungle",
+                          "Mountains", "Plains", "Swamp", "Tundra" }
+local winter_numbers = {}
+for i, name in ipairs(winter_terrains) do
+  winter_numbers[name] = i
+end
+
+-- Whether the world knows what a nuclear winter is.
+local function knows_the_atom()
+  local tech = find.tech_type("Nuclear Fission")
+  for p in players_iterate() do
+    if p.is_alive and not not_a_people(p) and p:knows_tech(tech) then
+      return true
+    end
+  end
+  return false
+end
+
+-- Bring on the winter; size is how many tiles change. One at a time: while
+-- the land still remembers the last, another does not come. Returns whether
+-- it came.
+function fimbulwinter(size, last_turn)
+  if winter_land ~= "" or last_turn <= winter_until or size < 1 then
+    return false
+  end
+  local before = {}
+  for t in whole_map_iterate() do
+    before[t.id] = t.terrain:rule_name()
+  end
+  edit.climate_change(edit.NUCLEAR_WINTER, math.floor(size))
+  local list = {}
+  for t in whole_map_iterate() do
+    local was, is = winter_numbers[before[t.id]], winter_numbers[t.terrain:rule_name()]
+    if was ~= is and was ~= nil and is ~= nil then
+      table.insert(list, string.format("%d:%d:%d;", id_of(t), was, is))
+    end
+  end
+  winter_land = table.concat(list)
+  winter_until = last_turn
+  all_cities_building("Fimbulwinter", true)
+  if knows_the_atom() then
+    notify.event(nil, nil, E.GLOBAL_ECO,
+                 _("Nuclear winter has come. Soot and ash hide the sun, harvests fail everywhere, and farmland turns to tundra and desert."))
+  else
+    notify.event(nil, nil, E.GLOBAL_ECO,
+                 _("The Fimbulwinter has come. \"Snow drifts from all quarters, the frosts are great and the winds sharp, and there is no virtue in the sun.\" Harvests fail everywhere, and green lands turn to tundra and desert."))
+  end
+  return true
+end
+
+function fallout_winter(size)
+  fimbulwinter(size, game.current_turn() + winter_turns)
+end
+signal.connect("nuclear_winter", "fallout_winter")
+
+-- The land recovers little by little, unless men or gods have since made
+-- something else of it.
+local function winter_thaws(turn)
+  local left = winter_until + thaw_turns - turn + 1
+  local keep = {}
+  for id, was, is in winter_land:gmatch("(%d+):(%d+):(%d+);") do
+    local t = find.tile(tonumber(id))
+    local old = find.terrain(winter_terrains[tonumber(was)])
+    if t ~= nil and t.terrain:rule_name() == winter_terrains[tonumber(is)] then
+      local sea = old:class_name() == "Oceanic"
+      if (left > 1 and random(1, left) > 1)
+         or (sea and t:city() == nil and t:num_units() > 0) then
+        -- Not yet; nor does the ice melt under anybody's feet.
+        table.insert(keep, id .. ":" .. was .. ":" .. is .. ";")
+      elseif not (sea and t:city() ~= nil) then
+        edit.change_terrain_deferred(t, old)
+      end
+    end
+  end
+  edit.terrain_changes_done()
+  winter_land = table.concat(keep)
+end
+
+function winter_turn(turn, year)
+  if famine_set then
+    all_cities_building("Famine", false)
+    famine_set = false
+  end
+  if winter_until > 0 and turn <= winter_until then
+    all_cities_building("Fimbulwinter", true)     -- new cities too
+  elseif winter_until > 0 then
+    if turn == winter_until + 1 then
+      all_cities_building("Fimbulwinter", false)
+      notify.event(nil, nil, E.GLOBAL_ECO,
+                   _("The sun has its strength again. The winter is over, and year by year the land comes back to life."))
+    end
+    if winter_land ~= "" then
+      winter_thaws(turn)
+    end
+  end
+end
+signal.connect("turn_begin", "winter_turn")
+
+-- Blight the ground under a passing planet: percent of the land tiles.
+local function blight_land(tiles, percent)
+  for _i, t in ipairs(tiles) do
+    if t.terrain:class_name() ~= "Oceanic" and t:city() == nil
+       and not t:has_extra("Blight") and random(1, 100) <= percent then
+      t:create_extra("Blight")
+    end
+  end
+end
+
+-- Cities close to what has passed go hungry this turn, and in some there is
+-- pestilence: "Before him went the pestilence, and burning coals went forth
+-- at his feet."
+local function famine_and_plague(tiles, reach, plague)
+  local famine = find.building_type("Famine")
+  for p in players_iterate() do
+    if p.is_alive and not not_a_people(p) then
+      for c in p:cities_iterate() do
+        local near = false
+        for _i, t in ipairs(tiles) do
+          if c.tile:sq_distance(t) <= reach * reach then
+            near = true
+            break
+          end
+        end
+        if near and not c:has_building(famine) then
+          edit.create_building(c, famine)
+          famine_set = true
+          if c.size > 1 and random(1, 100) <= plague then
+            local dead = 1 + math.floor((c.size - 1) * random(0, 25) / 100)
+            c:change_size(-dead, nil)
+            notify.event(p, c.tile, E.CITY_PLAGUE,
+                         _("The fields of %s are burnt and its wells are bitter. There is famine, and pestilence walks in the streets."),
+                         c.name)
+          else
+            notify.event(p, c.tile, E.CITY_FAMINE,
+                         _("The fields of %s are burnt and its wells are bitter. There will be little to eat this year."),
+                         c.name)
+          end
+        end
+      end
+    end
+  end
+end
+
+-- ---------------------------------------------------------------------------
 -- Mars. Every 15 years he brushes past the Earth (Velikovsky, "Worlds in
 -- Collision"; see venus-mars-plan.md). Venus will be a flood; Mars is a
 -- raider: he passes in narrow streaks of fire and wind, draws towards armies
@@ -4368,6 +4530,10 @@ local mars_blast_size = 4   -- units it takes to be called an army
 local mars_walls = 40       -- percent a visit: walls fall in several cities
 local mars_bolt = 8         -- percent a visit: the bolt seeks the richest city
 local mars_iron = 50        -- percent a streak: iron comes down with it
+local mars_blight = 25      -- percent of a streak's land tiles left blighted
+local mars_plague = 30      -- percent, for each city near a streak
+local mars_near = 3         -- tiles from a streak at which cities go hungry
+local mars_winter = 15      -- percent a visit that strikes: a Fimbulwinter
 local mars_wolf_turns = 6
 local mars_wolf_chance = 3  -- percent a turn, for each peace of an AI people
 local mars_wolf_reach = 40  -- tiles between their nearest cities
@@ -4642,6 +4808,8 @@ local function mars_streak(centre)
   if random(1, 100) <= mars_iron then
     mars_drops_iron(tiles)
   end
+  blight_land(tiles, mars_blight)
+  famine_and_plague(tiles, mars_near, mars_plague)
   for p in players_iterate() do
     local id = id_of(p)
     if not not_a_people(p) and (lost[id] or 0) + (hurt[id] or 0) > 0 then
@@ -4833,6 +5001,13 @@ function mars_visit(turn)
   end
   if struck and random(1, 100) <= mars_bolt then
     mars_hurls_bolt()
+  end
+  if struck and random(1, 100) <= mars_winter then
+    local n = 0
+    for _t in whole_map_iterate() do
+      n = n + 1
+    end
+    fimbulwinter(n / 25, turn + winter_turns - 1)
   end
   if not struck then
     mars_wolf_until = 0

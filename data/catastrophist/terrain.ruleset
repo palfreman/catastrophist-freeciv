@@ -296,7 +296,6 @@ pillage_time         = 1
 extra_settings       =
     { "extra", "removal_time"
       "Pollution", 3
-      "Fallout",   3
     }
 animals              = "Griffin"
 warmer_wetter_result = "Swamp"
@@ -346,7 +345,6 @@ pillage_time         = 1
 extra_settings       =
     { "extra", "removal_time"
       "Pollution", 3
-      "Fallout",   3
     }
 animals              = "Storm", "Griffin"
 warmer_wetter_result = "no"
@@ -397,7 +395,6 @@ pillage_time         = 1
 extra_settings       =
     { "extra", "removal_time"
       "Pollution", 3
-      "Fallout",   3
     }
 animals              = "Storm", "Griffin"
 warmer_wetter_result = "no"
@@ -448,7 +445,6 @@ pillage_time         = 1
 extra_settings       =
     { "extra", "removal_time"
       "Pollution", 3
-      "Fallout",   3
     }
 warmer_wetter_result = "Lake"
 warmer_drier_result  = "Tundra"
@@ -499,7 +495,6 @@ pillage_time         = 1
 extra_settings       =
     { "extra", "removal_time"
       "Pollution", 3
-      "Fallout",   3
     }
 animals              = "Griffin", "Snake"
 warmer_wetter_result = "Swamp"
@@ -560,7 +555,6 @@ pillage_time         = 1
 extra_settings       =
     { "extra", "removal_time"
       "Pollution", 3
-      "Fallout",   3
     }
 animals              = "Sabre-tooth Tiger", "Giant", "Fallen Giant", "Snake"
 warmer_wetter_result = "Jungle"
@@ -614,7 +608,6 @@ pillage_time         = 1
 extra_settings       =
     { "extra", "removal_time"
       "Pollution", 3
-      "Fallout",   3
     }
 animals              = "Sabre-tooth Tiger", "Giant", "Fallen Giant", "Horsemen", "Snake"
 warmer_wetter_result = "Swamp"
@@ -665,7 +658,6 @@ pillage_time         = 1
 extra_settings       =
     { "extra", "removal_time"
       "Pollution", 3
-      "Fallout",   3
     }
 animals              = "Giant", "Fallen Giant", "Griffin", "Snake"
 warmer_wetter_result = "no"
@@ -720,7 +712,6 @@ pillage_time         = 1
 extra_settings       =
     { "extra", "removal_time"
       "Pollution", 3
-      "Fallout",   3
     }
 animals              = "Sabre-tooth Tiger", "Dinosaur", "Giant", "Griffin", "Horsemen", "Snake"
 warmer_wetter_result = "no"
@@ -774,7 +765,6 @@ pillage_time         = 1
 extra_settings       =
     { "extra", "removal_time"
       "Pollution", 3
-      "Fallout",   3
     }
 animals              = "Griffin", "Giant", "Fallen Giant"
 warmer_wetter_result = "no"
@@ -830,7 +820,6 @@ pillage_time         = 1
 extra_settings       =
     { "extra", "removal_time"
       "Pollution", 3
-      "Fallout",   3
     }
 animals              = "Sabre-tooth Tiger", "Giant", "Fallen Giant", "Horsemen", "Snake"
 warmer_wetter_result = "Swamp"
@@ -882,7 +871,6 @@ pillage_time         = 1
 extra_settings       =
     { "extra", "removal_time"
       "Pollution", 3
-      "Fallout",   3
     }
 animals              = "Dinosaur", "Snake"
 warmer_wetter_result = "Desert"
@@ -940,7 +928,6 @@ pillage_time         = 1
 extra_settings       =
     { "extra", "removal_time"
       "Pollution", 3
-      "Fallout",   3
     }
 animals              = "Giant", "Fallen Giant"
 warmer_wetter_result = "Swamp"
@@ -1511,36 +1498,72 @@ Farmland on a tile prevents any trade bonus from Super Highways.\
 Like irrigation, farmland is incompatible with mines and oil wells.\
 ")
 
+; Catastrophist: nobody can clean up fallout. It decays: about a seventh of
+; what is left goes each turn, so half is gone in four or five turns.
 [extra_fallout]
 name           = _("Fallout")
 category       = "Nuisance"
 causes         = "Fallout"
-rmcauses       = "Clean"
+rmcauses       = "Disappear"
 graphic        = "tx.fallout"
 graphic_alt    = "-"
 activity_gfx   = "None"
 act_gfx_alt    = "-"
 act_gfx_alt2   = "-"
-rmact_gfx      = "unit.fallout"
+rmact_gfx      = "None"
 rmact_gfx_alt  = "-"
 rmact_gfx_alt2 = "-"
 reqs           =
     { "type", "name", "range", "present", "quiet"
       "TerrainFlag", "NoPollution", "Tile", FALSE, TRUE
     }
-removal_time   = 0
+disappearance_chance = 1500
 flags          = "NuclearWinter"
 helptext       = _("\
 Nuclear fallout can appear on tiles when a Nuclear unit is \
 detonated, or when a city's Nuclear Plant has an accident. It halves \
 all output from its tile.\
 "), _("\
-Every tile with nuclear fallout also increases the risk of global \
-nuclear winter. If nuclear winter occurs, land across the globe \
-changes into desert, tundra, and ice, and lakes and oceans freeze.\
+Nobody can clean it up, but the fiercest of it dies the soonest: half \
+is gone within five turns and nearly all within twenty.\
 "), _("\
-Women, Slaves, Migrants, Engineers, and Transport units can all \
-clean up nuclear fallout.\
+While there is much of it in the world, there is a danger of nuclear \
+winter. Then harvests are poor everywhere for three turns, and lands \
+across the globe turn to desert, tundra and ice. In the years after, \
+they become what they were.\
+")
+
+; Catastrophist: the same thing, as it is known before anybody can say what
+; it is. Set by the script where Mars (and later Venus) has passed.
+[extra_blight]
+name           = _("Blighted Ground")
+rule_name      = "Blight"
+category       = "Nuisance"
+rmcauses       = "Disappear"
+graphic        = "tx.blight"
+graphic_alt    = "tx.fallout"
+activity_gfx   = "None"
+act_gfx_alt    = "-"
+act_gfx_alt2   = "-"
+rmact_gfx      = "None"
+rmact_gfx_alt  = "-"
+rmact_gfx_alt2 = "-"
+reqs           =
+    { "type", "name", "range", "present", "quiet"
+      "TerrainFlag", "NoPollution", "Tile", FALSE, TRUE
+    }
+disappearance_chance = 1500
+flags          = "NuclearWinter"
+helptext       = _("\
+Where a wandering star has passed close over the land, the ground is left \
+blighted: things grow there crooked or not at all, and beasts and men who \
+stay too long sicken. All output from the tile is halved.\
+"), _("\
+No hand can cleanse it, but the curse wears off of itself: half of such \
+ground is whole again within five turns and nearly all within twenty.\
+"), _("\
+When there is much of it in the world, the old women speak of the \
+Fimbulwinter, when there is no virtue in the sun.\
 ")
 
 [extra_fort]

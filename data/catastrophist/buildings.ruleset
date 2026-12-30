@@ -1086,6 +1086,62 @@ Saturn has come back into the sky, but not as he was: a black disc with a\
  lasts until Jupiter takes the throne.\
 ")
 
+; Catastrophist: set by the script, never built.
+[building_fimbulwinter]
+name		= _("Fimbulwinter")
+genus		= "Improvement"
+flags		= "Unsellable"
+reqs	=
+    { "type", "name", "range"
+      "Nation", "Animal Kingdom", "Player"
+    }
+graphic         = "b.wasteland"
+graphic_alt     = "b.police_station"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range"
+    }
+build_cost	= 999
+upkeep		= 0
+sabotage	= 0
+sound		= "b_generic"
+sound_alt	= "b_generic"
+sound_alt2      = "-"
+helptext	= _("\
+\"Snow shall drift from all quarters, the frosts shall be great and the\
+ winds sharp, and there shall be no virtue in the sun.\" Every city brings\
+ in two fifths less food, everywhere in the world, for three turns. Land that\
+ froze or withered recovers in the years after. Venus always brings it, and\
+ Mars now and then; a later age, which could make such a winter for itself,\
+ called it nuclear winter.\
+")
+
+[building_famine]
+name		= _("Famine")
+genus		= "Improvement"
+flags		= "Unsellable"
+reqs	=
+    { "type", "name", "range"
+      "Nation", "Animal Kingdom", "Player"
+    }
+graphic         = "b.wasteland"
+graphic_alt     = "b.police_station"
+graphic_alt2    = "-"
+obsolete_by	=
+    { "type", "name", "range"
+    }
+build_cost	= 999
+upkeep		= 0
+sabotage	= 0
+sound		= "b_generic"
+sound_alt	= "b_generic"
+sound_alt2      = "-"
+helptext	= _("\
+The red star has passed close by. The fields are scorched, the wells taste\
+ bitter, and the beasts lie dead in their stalls. The city brings in only a\
+ quarter of its food this turn, and pestilence may follow.\
+")
+
 [building_palace]
 name		= _("Palace")
 genus		= "SmallWonder"

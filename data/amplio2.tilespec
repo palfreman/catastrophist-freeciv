@@ -187,6 +187,7 @@ files =
   "amplio2/cities.spec",
   "amplio2/bases.spec",
   "amplio2/monument.spec",
+  "amplio2/blight.spec",
   "amplio2/ark_building.spec",
   "amplio2/select.spec",
   "amplio2/grid.spec",
@@ -364,6 +365,7 @@ styles =
       "tx.nets",       "Single1"
       "tx.pollution",  "Single2"
       "tx.fallout",    "Single2"
+      "tx.blight",     "Single2"
       "tx.village",    "Single1"
       "base.outpost",  "3Layer"
       "base.fortress", "3Layer"

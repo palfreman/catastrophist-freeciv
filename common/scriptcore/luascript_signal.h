@@ -33,6 +33,8 @@ void luascript_signal_free(struct fc_lua *fcl);
 void luascript_signal_emit_valist(struct fc_lua *fcl,
                                   const char *signal_name, va_list args);
 void luascript_signal_emit(struct fc_lua *fcl, const char *signal_name, ...);
+bool luascript_signal_has_callbacks(struct fc_lua *fcl,
+                                    const char *signal_name);
 struct signal_deprecator *luascript_signal_create(struct fc_lua *fcl,
                                                   const char *signal_name,
                                                   int nargs, ...);

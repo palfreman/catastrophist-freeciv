@@ -186,6 +186,7 @@ files =
   "hexemplio/activities.spec",
   "hexemplio/bases.spec",
   "hexemplio/monument.spec",
+  "hexemplio/blight.spec",
   "hexemplio/ark_building.spec",
   "hexemplio/cities.spec",
   "hexemplio/grid.spec",
@@ -374,6 +375,7 @@ styles =
       "tx.oil_rig",    "Single1"
       "tx.pollution",  "Single2"
       "tx.fallout",    "Single2"
+      "tx.blight",     "Single2"
       "tx.village",    "Single1"
       "tx.nets",       "Single1"
       "base.outpost",  "3Layer"

@@ -9,6 +9,8 @@ pkgdata_DATA =          	\
 	animals.png		\
 	animals.spec		\
 	bases.png		\
+	blight.png		\
+	blight.spec		\
 	monument.png		\
 	monument.spec		\
 	ark_building.png	\
