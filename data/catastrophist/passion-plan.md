@@ -2,108 +2,93 @@
 
 Status: design only. Nothing here is built. Marks: **[user]** what the user has
 laid down, **[proposed]** suggestions not yet agreed, **[open]** needs a decision.
-Belongs with `late-game-plan.md`: this comes before it.
+Belongs with `late-game-plan.md`: this comes before it. Second draft, 2026-12-30.
 
-Jesus is not a unit, a leader or a mythologised emperor. He is the Son of God
-**[user]**. What Fomenko says of Andronicus stays in the help of The Vengeance for
-Andronicus, as what men wrote down afterwards. The game shows him through signs
-in the sky and what he does to the world; nobody ever controls him.
+Jesus is the Son of God **[user]**, not a mythologised emperor. What Fomenko says of
+Andronicus stays in the help of The Vengeance for Andronicus, as what men wrote down
+afterwards.
 
-## 0. When it can begin
+**The heart of it [user]:** the human player kills a prophet, as they have killed
+others before, and only afterwards learns who he was. It could not be avoided. To let
+him live is to lose city after city to him, and in the end the game. The consequences
+are very severe all the same.
 
-- Only after Jupiter has taken the throne, and after the ages of Venus and Mars
-  once those exist **[proposed]**. Nothing before that sets it off.
-- **The sign [proposed].** A new star appears by night: the star of Bethlehem.
-  A sky page tells every people that a king is born. From then on it may happen.
-- **If it never happens [open].** The trigger below needs a prophet in a human
-  people's service. A people may have none, or may never lose a city to one. As
-  everything later waits for this, it must come in the end. Proposed: some 40
-  turns after the star, the script sends a prophet to a human city itself; if no
-  human retakes the city within 10 turns, an AI people does.
+So the game must not warn, hint or ask. Before the Resurrection nothing on the screen
+may name him or treat him as different from any other prophet.
+
+## 0. When
+
+- The encounters with Venus and Mars come first **[user]**. They reshape the Earth,
+  and the Resurrection ends that age. They have to be built before this.
+- From some turn after them the prophets grow strong (section 1).
+- A new star may appear about then and go unexplained **[proposed]**. Its meaning is
+  given only afterwards.
 
 ## 1. The Passion
 
-**[user]** One of a human player's prophets seizes a city, and the human retakes
-it.
+- **The prophets grow strong [user].** Wild prophets begin to win over whole cities,
+  easily, the capital too. (Today a capital is never won, and the chance elsewhere is
+  1-2% a turn.) A city that goes over to a prophet becomes a new people under him.
+- **Ideally it is the capital [user].** The chance should lean towards it.
+- **Nobody can sit it out [user].** A player who never fights back loses city after
+  city until the game is lost. So the moment always comes, and no other trigger is
+  needed.
+- **It is easy to undo [user].** In the first few turns the city has no loyalty to its
+  new master. The walls come tumbling down (Joshua 6:20), and the defenders flee to
+  you or come over to you when you attack. After those turns it hardens into an
+  ordinary enemy city.
+- **You must have someone to do it with [proposed].** When a city goes over, soldiers
+  in it who are still loyal are put outside the walls and not lost, so that a player
+  with one city is not finished on the spot.
+- **You retake the city and the prophet is killed.** Then, and only then:
+  "Then answered all the people, and said, His blood be on us, and on our children."
+  (Matthew 27:25) **[user]**
+- **It takes a human [user].** An AI people that kills its prophet gets the ordinary
+  consequences.
+- **Darkness [proposed].** Three turns of black sky at noon. No trade, no science, no
+  battles. The earth shakes. Still no explanation.
 
-How that could go **[proposed]**:
-
-1. **He enters the city.** The crowds hail him as king and the city leaves its
-   people. It is held by nobody's army: only the prophet is there. (Today a
-   prophet can make a city go over to a neighbour or become a new people. This
-   would be a third outcome, possible only after the star.)
-2. **The choice.** The player may leave the city alone. Nothing bad happens; it
-   prospers, and neighbouring cities begin to look to it. Or retake it.
-3. **He is taken.** Before the city falls the player is asked once, and may still
-   turn back. Then the people answer: "His blood be on us, and on our children."
-   (Matthew 27:25)
-4. **Darkness [proposed].** For three turns the sky is black at noon. No trade, no
-   science, no attacks succeed. "My God, my God, why hast thou forsaken me?" The
-   earth shakes and one wonder of the old gods falls ("the veil of the temple was
-   rent in twain").
-
-A caution on the verse. It has been used for centuries as an excuse to persecute
-Jews. In the game it is spoken by the player's own people, whichever people that
-is, and the page should make plain that this means everyone. The answer to it,
-"Father, forgive them; for they know not what they do" (Luke 23:34), should follow.
+On the verse: it has been used for centuries to persecute Jews. Here the player's own
+people say it, whichever they are, and the player has just done the deed, so it falls
+on the one sitting at the keyboard. "Father, forgive them; for they know not what they
+do" (Luke 23:34) is exactly true of the player and should follow it.
 
 ## 2. The Resurrection **[user]**
 
-On the third turn the light returns, and it is not the old light.
+On the third turn the light returns, and now the player is told who he was.
 
-- **Sky page [proposed]:** the wheel of Saturn, its four spokes blazing: the
-  cross, seen by every people at once.
+- **Sky page [proposed]:** the wheel of Saturn with its four spokes blazing: the cross,
+  seen by every people at once. The star is explained.
 - **Every people learns "The Resurrection",** a hidden tech like The Covenant.
-- **Later techs are ungated [user].** Christianity would need The Resurrection
-  instead of The Covenant. That one change is almost enough: 49 techs already
-  depend on Christianity, through Chivalry and Gunpowder.
-- **[open]** These 21 can be learned after the Flood without Christianity: Writing,
-  Literacy, Map Making, Seafaring, Navigation, Magnetism, Physics, Theory of
-  Gravity, Monarchy, The Republic, Democracy, Banking, Economics, Invention,
-  Medicine, University, Chemistry, Sanitation, Steam Engine, Prophecy and
-  Subjective Consciousness. Steam engines before Christ look wrong. Proposed: gate
-  Democracy, Economics, Chemistry, Theory of Gravity and Steam Engine too, and
-  leave the rest.
-- **Prophets cease [proposed].** "The law and the prophets were until John" (Luke
-  16:16). The Late Game plan brings them back in the bright nights.
-- **The Heavenly Kingdom** is taken up out of sight, with him. It is not seen again
-  until Day One.
+- **Later techs are ungated [user].** Christianity needs The Resurrection instead of The
+  Covenant. 49 techs already depend on Christianity, through Chivalry and Gunpowder.
+- **[open]** 21 techs can be learned after the Flood without it, among them Steam Engine,
+  Democracy, Economics, Chemistry and Theory of Gravity. Proposed: gate those five too.
+- **Prophets cease [proposed].** "The law and the prophets were until John" (Luke 16:16).
+  The Late Game plan brings them back in the bright nights.
+- **The Heavenly Kingdom** is taken up with him, not to be seen again until Day One.
 
 ## 3. Pentecost **[user]**
 
-A few turns later. "And suddenly there came a sound from heaven as of a rushing
-mighty wind ... And there appeared unto them cloven tongues like as of fire, and it
-sat upon each of them." (Acts 2:2-3)
+A few turns later. "And suddenly there came a sound from heaven as of a rushing mighty
+wind ... And there appeared unto them cloven tongues like as of fire, and it sat upon
+each of them." (Acts 2:2-3)
 
-- **The fire leaps from man to man.** It starts in the city of the Passion and
-  jumps each turn to the nearest cities not yet touched, so you see it coming. Four
-  or five turns to cover the world.
-- **The tongues are confused.** "Every man heard them speak in his own language"
-  (Acts 2:6). That is why every city it touches becomes a people of its own, with
-  its own tongue.
-- **Every city is independent,** run by the AI unless a human player is there to
-  take it. **[open]** Proposed: each human keeps the capital, or the largest city if
-  that is lost. Anyone waiting to join may take a city.
-- **Units go with the city that supports them.** Everything else goes home.
-- **Messages from other peoples are garbled** for some turns, until you have
-  contact again **[proposed]**.
-- **No war at first [proposed].** All start at peace, so nobody is wiped out before
-  the wind comes.
-- **The Tower of Babel** falls, if it stands **[proposed]**.
-
-**Gathering them again [user].** Only a Christian government can. Proposed: a new
-government, **Christendom**, from the tech Christianity. Under it Monks convert
-cities in peace: a Monk who enters a city of another people may bring it in, more
-easily if it was once yours, or if it is near and unhappy. Conquest still works for
-everyone, and the ledger counts it.
+- **The fire leaps from man to man,** from the city of the Passion to the nearest cities,
+  and so across the world in four or five turns.
+- **The tongues are confused.** "Every man heard them speak in his own language" (Acts
+  2:6): each city it touches has a tongue of its own, and becomes a people of its own.
+- **Each human keeps the capital [user],** so the palace need not be rebuilt. Every other
+  city is independent and run by the AI, or by a human waiting to join.
+- **All technologies are kept [user],** by the human and by every new people.
+- **All begin at peace [proposed],** so that nobody is wiped out before the wind comes.
 
 ## 4. The Windrush **[user]**
 
-A few turns after Pentecost. The sound was its first breath.
+A few turns after Pentecost. That sound was its first breath.
 
-A hurricane beyond all hurricanes, blowing from the north-west to the south-east
-over the whole world. It crosses the map as a front over 3 to 5 turns
-**[proposed]**, so that you can see it come and move what you can.
+A hurricane beyond all hurricanes, from the north-west to the south-east over the whole
+world. It crosses the map as a front over 3 to 5 turns **[proposed]**.
 
 | It meets | It leaves |
 |---|---|
@@ -116,48 +101,90 @@ over the whole world. It crosses the map as a front over 3 to 5 turns
 | Units in the open | Dead |
 | Cities | Lose people and a building or two; never the city itself |
 
-- **It irradiates.** Fallout lies in its track, thickest where the front was
-  strongest.
-- **Shelter [proposed].** The land close behind a mountain range, on its
-  south-east side, is spared. A player who reads the map can save an army there.
+- **It irradiates.** Fallout lies in its track.
+- **Shelter [proposed].** Land close behind a mountain range, on its south-east side, is
+  spared.
 - **It ends the Age of the Gods.** The catastrophes, the Sabbath, sacrifice and the
-  changing sky all stop. The sky page shows a small Sun, a Moon, and nothing else.
-  Hill-top monuments are ruins and give nothing.
-- Then an ordinary world, until the New Sun.
+  changing sky stop. Hill-top monuments are ruins. Then an ordinary world, until the New
+  Sun.
 
-## 5. What it changes in the Late Game plan
+## 5. Feudalism: the gathering together **[user]**
 
-- **The ledger [open].** "What the Passion changes about Heaven and the ledger" is on
-  its open list. Proposed: the ledger stays exact and forgets nothing, but mercy
-  enters it. Once a people is Christian its good deeds count double and its old
-  evils half. Taking the city in section 1 is written down with **no** weight: it
-  was forgiven from the cross.
-- **Counts are kept by nation.** At Pentecost most cities become new nations with a
-  clean page. A city gathered back brings its own page with it; to be decided
-  whether that is added to yours.
-- **Prophets killed** must not rise when he dies; it is counted once, by itself.
+A new government. No feudal government exists now, only a tech that was merged into
+Chivalry. It comes with **Christianity [proposed]**.
 
-## 6. Building it
+**What the user wants**
 
-1. The Resurrection tech and the gates. Small, and can be done first, but it would
-   lock 49 techs until section 1 works. Do not merge it alone.
-2. The star, the prophet-king, the choice, the darkness.
-3. Pentecost. The script can already make a city a new people with its own techs.
-   To check: how many peoples the game and the player's patience can bear at once.
-   A world of 60 cities means 60 AI peoples each turn.
-4. Christendom and the converting Monk.
-5. The Windrush. The script already moves land in bulk for the Flood. To check:
-   north-west on this map's diamond grid, and across its joined east and west edges.
-6. Sky pages and pictures for each.
+- After Pentecost the many small peoples tend to unite. AI peoples join freely. It does
+  not matter if all of them end up in one empire.
+- Human players are offered it too. The stronger becomes ruler and the weaker ruled, by
+  several measures, grief among them.
+- A human who is ruled stays sovereign in their own lands, the **fief**, and may still
+  fight their peers. But the empire stands above them: it may take away a fief that is
+  badly run, grant one to a new human who wants to join, and resume one when its holder
+  disconnects.
 
-Everything must be tested with saving and reloading in the middle of it.
+**How it could work [proposed]**
 
-## 7. Decisions wanted
+- **You join by choosing the government.** Everyone under Feudalism is in the empire.
+  Nobody is made to join, and no new windows are needed. A people that keeps another
+  government stays outside.
+- **The Emperor is the strongest among them,** worked out afresh every ten turns or so, so
+  that a crown can pass. A score from cities, people, soldiers, techs and culture, with
+  the ledger added: much evil can cost you the crown, however large you are.
+- **An AI people that joins** becomes the Emperor's own land after a while, if it is small
+  and near. Larger ones remain vassals.
+- **A vassal** is at peace with the Emperor and shares sight with him, pays him a tithe of
+  its gold, and is defended by him. Vassals may make war on one another.
+- **Badly run** means something a player can see: two or more cities in disorder or
+  starving for five turns, or a black page in the ledger.
+- **Taking and granting** are done by a unit going to the city. The game lets a script
+  define actions of its own, so the Emperor's envoy could have "Take back the fief" and
+  "Grant as a fief" in the usual list of things to do. A fief taken for no good reason
+  goes in the Emperor's ledger, and may drive the other vassals out.
+- **Joining and leaving.** A new human is offered a fief by the Emperor, or by the game if
+  the Emperor is an AI. If a human disconnects the AI minds the fief, and it goes back to
+  them if they return within some turns.
+- **Leaving** is choosing another government. That is rebellion, and means war with the
+  Emperor.
 
-1. When the prophet takes a city, is it as in section 1, or did you mean a city that
-   goes over to him in the ordinary way?
-2. What does a human keep at Pentecost: the capital, one city of their choice, or
-   nothing but the city of the Passion?
-3. If the trigger never comes by itself, may the script bring it about?
-4. Christendom as a new government, or one that exists already?
-5. Venus and Mars first, or the Passion straight after Jupiter for now?
+**How it ends [user]**
+
+- **Apostolic Christianity** ends the pull towards unity. No more peoples join, and fiefs
+  gradually break loose.
+- **The Reformation** makes every fief sovereign. It does not exist yet. The Monastery's
+  help already promises that monasteries lose their place when Protestantism comes, so
+  the two should be one event.
+
+## 6. What it changes in the Late Game plan
+
+- **The ledger [open].** Proposed: it forgets nothing, but the killing in section 1 is
+  written down with no weight. It was forgiven from the cross.
+- **Counts are kept by nation.** At Pentecost most cities become new nations with a clean
+  page. To be decided whether a city gathered back brings its page with it.
+- **Nations.** After Pentecost there may be 60 or more. Their names must not run out.
+
+## 7. Building it
+
+1. Venus and Mars. They come first and are not planned yet.
+2. Strong prophets, the walls that fall, the killing, the darkness.
+3. The Resurrection tech and the gates. Not before 2 works: it would lock 49 techs.
+4. Pentecost. To check: how long a turn takes with 60 AI peoples.
+5. The Windrush. To check: which way is north-west on this map's diamond grid, and how it
+   crosses the joined east and west edges.
+6. Feudalism. The largest piece. AI joining first, then vassals, then human fiefs.
+7. The Reformation.
+8. Sky pages and pictures for each.
+
+Everything must be tested with saving and reloading in the middle of it, and 4 and 6 with
+two human players.
+
+## 8. Decisions wanted
+
+1. Is choosing the Feudalism government a good way to join the empire, and leaving it a
+   good way to rebel?
+2. What tech brings the Reformation? Proposed: a new one, Protestantism, needing Apostolic
+   Christianity and Invention (for the printing press).
+3. With several humans, whose prophet is he? Proposed: the first human to retake a city
+   from a prophet, once the time has come. The others wake to the same darkness.
+4. What do Venus and Mars do? They have to come before any of this.
