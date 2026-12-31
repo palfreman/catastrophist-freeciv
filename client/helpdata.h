@@ -41,6 +41,7 @@ const struct help_item *get_help_item_spec(const char *name,
 void help_iter_start(void);
 const struct help_item *help_iter_next(void);
 
+bool building_comes_of_itself(const struct impr_type *pimprove);
 char *helptext_building(char *buf, size_t bufsz, struct player *pplayer,
                         const char *user_text, const struct impr_type *pimprove);
 char *helptext_unit(char *buf, size_t bufsz, struct player *pplayer,

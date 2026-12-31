@@ -1430,6 +1430,25 @@ const struct help_item *help_iter_next(void)
 ****************************************************************************/
 
 /************************************************************************//**
+  Whether a building is not one that anybody builds, but a state the
+  ruleset's script puts upon cities (in Catastrophist: the Sabbath, the
+  Wasteland...). Such are kept out of everybody's reach by a requirement
+  that the player be the animals, who have no cities.
+****************************************************************************/
+bool building_comes_of_itself(const struct impr_type *pimprove)
+{
+  requirement_vector_iterate(&pimprove->reqs, preq) {
+    if (preq->present && preq->source.kind == VUT_NATION
+        && nation_barbarian_type(preq->source.value.nation)
+           == ANIMAL_BARBARIAN) {
+      return TRUE;
+    }
+  } requirement_vector_iterate_end;
+
+  return FALSE;
+}
+
+/************************************************************************//**
   Write dynamic text for buildings (including wonders).  This includes
   the ruleset helptext as well as any automatically generated text.
 
@@ -1456,6 +1475,17 @@ char *helptext_building(char *buf, size_t bufsz, struct player *pplayer,
     strvec_iterate(pimprove->helptext, text) {
       cat_snprintf(buf, bufsz, "%s\n\n", _(text));
     } strvec_iterate_end;
+  }
+
+  if (building_comes_of_itself(pimprove)) {
+    cat_snprintf(buf, bufsz,
+                 _("%s Not built: it comes upon cities of itself, and goes "
+                   "again of itself. It costs nothing and cannot be sold.\n"),
+                 BULLET);
+    if (user_text && user_text[0] != '\0') {
+      cat_snprintf(buf, bufsz, "\n\n%s", user_text);
+    }
+    return buf;
   }
 
   /* Add requirement text for improvement itself */

@@ -1010,7 +1010,12 @@ static void help_update_improvement(const struct help_item *pitem,
   char buf[8192];
   struct impr_type *imp = improvement_by_translated_name(title);
 
-  if (imp && !is_great_wonder(imp)) {
+  if (imp && building_comes_of_itself(imp)) {
+    /* No cost, upkeep or requirement worth showing. */
+    help_impr_req.u.req = NULL;
+    gtk_container_foreach(GTK_CONTAINER(help_vbox),
+                          (GtkCallback)gtk_widget_destroy, NULL);
+  } else if (imp && !is_great_wonder(imp)) {
     const char *req = skip_intl_qualifier_prefix(REQ_LABEL_NONE);
     char req_buf[512];
 
@@ -1043,7 +1048,9 @@ static void help_update_improvement(const struct help_item *pitem,
 
   set_help_tile_from_sprite(get_building_sprite(tileset, imp));
 
-  gtk_widget_show(help_itable);
+  if (imp == NULL || !building_comes_of_itself(imp)) {
+    gtk_widget_show(help_itable);
+  }
 
   helptext_building(buf, sizeof(buf), client.conn.playing, pitem->text, imp);
   gtk_text_buffer_set_text(help_text, buf, -1);
