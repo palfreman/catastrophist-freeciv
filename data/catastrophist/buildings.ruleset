@@ -1095,7 +1095,7 @@ reqs	=
     { "type", "name", "range"
       "Nation", "Animal Kingdom", "Player"
     }
-graphic         = "b.wasteland"
+graphic         = "b.fimbulwinter"
 graphic_alt     = "b.police_station"
 graphic_alt2    = "-"
 obsolete_by	=
@@ -1124,7 +1124,7 @@ reqs	=
     { "type", "name", "range"
       "Nation", "Animal Kingdom", "Player"
     }
-graphic         = "b.wasteland"
+graphic         = "b.famine"
 graphic_alt     = "b.police_station"
 graphic_alt2    = "-"
 obsolete_by	=

@@ -77,6 +77,13 @@ pkgdata_DATA =          \
 	sky_black_saturn.png	\
 	sky_jupiter.png	\
 	sky_mars.png	\
+	state_darkness_of_saturn.png	\
+	state_famine.png	\
+	state_fimbulwinter.png	\
+	state_relief.png	\
+	state_sabbath.png	\
+	state_smouldering_unrest.png	\
+	state_wasteland.png	\
 	fisher_king.png	\
 	grail_won.png
 

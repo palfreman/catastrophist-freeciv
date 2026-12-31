@@ -10,7 +10,8 @@ options = "+Freeciv-spec-3.4-Devel-2026.Oct.03"
 ; Wasteland), the polar column in arc mode, the omen of the bands, the sky
 ; after the Flood, Saturn's black return, Jupiter taking the throne, the
 ; Fisher King's castle in the waters above, and the Grail restored. Drawn by
-; script (see make_sky_pictures.py in the project tools).
+; script (see make_sky_pictures.py in the project tools). Also the icons of
+; the states that come upon cities of themselves (make_state_icons.py).
 
 artists = "
     Catastrophist mod
@@ -29,4 +30,11 @@ sprites =
 		"image.sky_mars", "misc/sky_mars"
 		"image.fisher_king", "misc/fisher_king"
 		"image.grail_won", "misc/grail_won"
+		"b.darkness_of_saturn", "misc/state_darkness_of_saturn"
+		"b.famine", "misc/state_famine"
+		"b.fimbulwinter", "misc/state_fimbulwinter"
+		"b.relief", "misc/state_relief"
+		"b.sabbath", "misc/state_sabbath"
+		"b.smouldering_unrest", "misc/state_smouldering_unrest"
+		"b.wasteland", "misc/state_wasteland"
 	}
