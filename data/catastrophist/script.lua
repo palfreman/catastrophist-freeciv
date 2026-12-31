@@ -5100,21 +5100,21 @@ local signs = {
   ["Woodworking"] =
     _("In %s they tell of the tree that stands at the pole of the world with the stars hung in its branches, and they take up the axe to hew its likeness."),
   ["Bronze Working"] =
-    _("The smiths of %s have dreamed of Tubal-cain beating out the shining shield of Saturn, and they blow upon their fires until the stones weep metal."),
+    _("The smiths of %s have seen Tubal-cain beating out the shining shield of Saturn, and they blow upon their fires and beat the metal from stones as he does."),
   ["Masonry"] =
-    _("The people of %s say that in the beginning one stone stood in the midst of the waters, and the god stood upon it. They are setting stone upon stone to raise it again."),
+    _("The people of %s say that in the beginning one stone stood in the midst of the waters, and God stood upon it. They are setting stone upon stone to raise it again."),
   ["Horseback Riding"] =
-    _("The people of %s have watched the white horses of heaven run round the golden post at the pole, and their young have gone out to catch their own."),
+    _("The people of %s have watched the gods ride the white horses of Heaven round the Golden Post, and the young men have gone out to catch and ride their own."),
   ["Pottery"] =
-    _("The people of %s say that heaven is a great jar, turning in the hands of the god who shaped the first man out of clay. They are kneading clay to do as he did."),
+    _("The people of %s say that Heaven is a great wheel, turning in the hands of the god who shaped the first man out of clay. They are working clay on the potters wheel as He did."),
   ["Warrior Code"] =
-    _("The men of %s have seen the red warrior stand before the face of Saturn with the lightning in his hand, and they are learning to stand as he stands."),
+    _("The men of %s have seen the red warrior stand before the face of Saturn with the lightning in his hand, and they are learning to stand as he stands and fight as he fights."),
   ["Alphabet"] =
-    _("In %s they say that the god spoke, and his words flew out as fire and became the host of heaven. They are learning which sounds have power."),
+    _("In %s God spoke, and His words flew out as fire and became the Heavenly Host."),
   ["Ceremonial Burial"] =
-    _("In %s the dead are laid with their faces to the pole, ready to climb the pillar of fire, and the old women cast bones to learn what the god will say to them."),
+    _("In %s the dead are laid with their faces to the pole, ready to climb the pillar of fire, and the old women cast bones to learn what God will say to them."),
   ["Mysticism"] =
-    _("Some in %s have gazed into the Eye of heaven until it gazed back, and they come home with shining faces."),
+    _("Some in %s have gazed into the Eye of Heaven until it gazed back, and they come home with shining faces."),
   ["Polytheism"] =
     _("The people of %s stand on the hill at dusk and lift up their arms, as the crescent lifts its arms about Saturn."),
   ["Writing"] =
@@ -5124,23 +5124,23 @@ local signs = {
   ["Literacy"] =
     _("In %s they are reading from the tablets that Xisuthrus buried at Sippar, to save the words of the first age from the Flood."),
   ["The Wheel"] =
-    _("The people of %s behold the great wheel of heaven, turning about Saturn with shining spokes, and begin to build their own."),
+    _("The people of %s behold the great wheel of Heaven, turning about Saturn with shining spokes, and begin to build their own."),
   ["Currency"] =
     _("In %s they say that the flesh of the gods is gold and their bones are silver, and they have begun to weigh out bright metal as though it were holy."),
   ["Trade"] =
     _("A stranger with wings upon his sandals, who guides travellers and the dead alike, was seen on the road to %s. Laden beasts came after him."),
   ["Iron Working"] =
-    _("A piece of heaven has fallen near %s, black and burning. The smiths say it is the bone of a god, and they are beating it."),
+    _("A piece of heaven has fallen near %s, black and burning. The smiths say it is the bone of a god, and they are beating it to shape."),
   ["Mathematics"] =
     _("In %s they stretch a cord from a peg and walk the circle, as the goddess Seshat did when she measured out the house of heaven."),
   ["Astronomy"] =
-    _("A shepherd of %s lies awake numbering the bright ones that circle the throne of Saturn, and gives to each the name of a god."),
+    _("A shepherd of %s lies awake numbering the bright ones that circle the throne of Saturn, and gives to each the name of a god and marks His path."),
   ["Construction"] =
-    _("The builders of %s say that the gate of heaven stands between two horns of light. They have leaned stone against stone to make a gate like it."),
+    _("The builders of %s say that the Gate of Heaven stands between two horns of light. They have leaned stone against stone to make a gate like it."),
   ["Bridge Building"] =
-    _("In %s they tell of Bifrost, the burning bridge by which the gods come down to men, and they are throwing a span across the water."),
+    _("In %s they tell of Bifrost, the burning bridge by which the gods come down to men, and they are building a span across the water."),
   ["Seafaring"] =
-    _("The old ones of %s remember the crescent ship that sailed round heaven and never sank, and they are building one to follow it."),
+    _("The old ones of %s remember the crescent ship that sailed round heaven and never sank, and they are building a ship to follow it."),
   ["Map Making"] =
     _("In %s they have drawn the world as the god quartered it: a circle, a cross within it, and four rivers running out from the middle."),
   ["Prophecy"] =
@@ -5150,7 +5150,7 @@ local signs = {
   ["Monarchy"] =
     _("The people of %s remember that Saturn was once king upon the earth, and the land gave freely. They want a king to sit in his seat."),
   ["Monasticism"] =
-    _("Some of the people of %s have gone up to live on the mountain, near the place where heaven was once moored to the earth, and they keep the hours in silence."),
+    _("Some of the people of %s have gone up to live on the mountain, near the place where Heaven was once moored to the Earth, and they keep the hours in silence."),
   ["The Republic"] =
     _("In %s they say that when Saturn reigned there was neither master nor slave, and for one feast in the year they change places to remember it. Some ask why it should be only one."),
   ["Invention"] =
