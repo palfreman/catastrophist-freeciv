@@ -4018,8 +4018,8 @@ function red_tower_rises()
                lord)
 end
 
--- The tower falls: its lord is killed (by 'killer') or the wasteland ends.
-function red_tower_falls(killer)
+-- The tower falls: its lord is dead, or the wasteland ends and he goes.
+function red_tower_falls(dead)
   if red_tower_unit == 0 then
     return
   end
@@ -4027,14 +4027,17 @@ function red_tower_falls(killer)
   if t ~= nil then
     edit.tile_set_label(t, "")
   end
-  if killer == nil then
-    local u = find.unit(nil, red_tower_unit)
+  -- Forgotten first: removing him calls red_tower_unit_lost(), which must
+  -- not come back here, or it would go round for ever.
+  local id = red_tower_unit
+  red_tower_unit = 0
+  red_tower_tile = -1
+  if not dead then
+    local u = find.unit(nil, id)
     if u ~= nil and u:exists() then
       edit.unit_kill(u, "disbanded", nil)
     end
   end
-  red_tower_unit = 0
-  red_tower_tile = -1
 end
 
 function red_tower_unit_lost(unit, owner, reason, killer)
@@ -4042,10 +4045,10 @@ function red_tower_unit_lost(unit, owner, reason, killer)
     return
   end
   if reason ~= "killed" or killer == nil or not_a_people(killer) then
-    red_tower_falls(nil)
+    red_tower_falls(true)
     return
   end
-  red_tower_falls(killer)
+  red_tower_falls(true)
   if grail_state == "waste" then
     grail_state = "grail"
     grail_next = game.current_turn() + random(15, 30)
