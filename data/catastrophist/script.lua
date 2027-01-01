@@ -3325,7 +3325,7 @@ function nephilim_turn(turn, year)
         c:change_size(-1, nil)
         grief = grief + weight_nephilim
         notify.event(c.owner, c.tile, E.DISASTER,
-                     _("A giant comes to %s and takes one of its daughters to wife."),
+                     _("A giant comes to %s and takes one of its daughters to wife. Population falls by 1."),
                      c.name)
         if count < nephilim_cap and random(1, 100) <= nephilim_birth then
           local site = free_land_near(g.tile, 8)
