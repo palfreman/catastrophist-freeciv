@@ -5109,7 +5109,7 @@ local signs = {
   ["Horseback Riding"] =
     _("The people of %s have watched the gods ride the white horses of Heaven round the Golden Post, and the young men have gone out to catch and ride their own."),
   ["Pottery"] =
-    _("The people of %s say that Heaven is a great wheel, turning in the hands of the god who shaped the first man out of clay. They are working clay on the potters wheel as He did."),
+    _("The people of %s say that Heaven is a great wheel, turning in the hands of the god who shaped the first man out of clay. They are turning clay on the potter's wheel as He did."),
   ["Warrior Code"] =
     _("The men of %s have seen the red warrior stand before the face of Saturn with the lightning in his hand, and they are learning to stand as he stands and fight as he fights."),
   ["Alphabet"] =
