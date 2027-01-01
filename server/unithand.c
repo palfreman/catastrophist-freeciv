@@ -5044,6 +5044,29 @@ static bool do_attack(struct unit *punit, struct tile *def_tile,
     return FALSE;
   }
 
+  if (paction->result == ACTRES_ATTACK
+      && unit_takes_captive(punit, pdefender)) {
+    /* Catastrophist: nobody is left who would fight, and slaves do not
+     * care whose they are. They are taken without a blow. */
+    int captor_id = punit->id;
+
+    if (take_captives(punit, def_tile) > 0) {
+      if (unit_is_alive(captor_id)) {
+        punit->moved = TRUE;
+        punit->moves_left = MAX(0, punit->moves_left - SINGLE_MOVE);
+        unit_did_action(punit);
+        unit_forget_last_activity(punit);
+        if (fc_rand(100) < game.server.occupychance) {
+          occupy_move(def_tile, punit, paction);
+        }
+        if (unit_is_alive(captor_id)) {
+          send_unit_info(nullptr, punit);
+        }
+      }
+      return TRUE;
+    }
+  }
+
   att_hp_start = punit->hp;
   def_hp_start = pdefender->hp;
   def_power = get_total_defense_power(punit, pdefender);
@@ -5383,6 +5406,10 @@ static bool do_attack(struct unit *punit, struct tile *def_tile,
     } else {
       kill_unit(pwinner, ploser,
                 vet && !utype_is_consumed_by_action(paction, punit->utype));
+      if (unit_is_alive(winner_id) && is_stack_vulnerable(def_tile)) {
+        /* Catastrophist: the slaves they were guarding. */
+        take_captives(punit, def_tile);
+      }
     }
 
     /* Now that dead defender is certainly no longer listed as unit

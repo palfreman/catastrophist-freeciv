@@ -2284,6 +2284,115 @@ struct unit *unit_change_owner(struct unit *punit, struct player *pplayer,
 }
 
 /**********************************************************************//**
+  Catastrophist: whether a unit beaten by pcaptor is taken alive. Units with
+  the user flag "Captive" (slaves) are, by anything that walks the land in
+  the service of a people; but beasts and giants eat them.
+**************************************************************************/
+bool unit_takes_captive(const struct unit *pcaptor, const struct unit *punit)
+{
+  enum unit_type_flag_id captive
+    = unit_type_flag_id_by_name("Captive", fc_strcasecmp);
+  enum unit_type_flag_id maneater
+    = unit_type_flag_id_by_name("Maneater", fc_strcasecmp);
+  enum unit_type_flag_id beast
+    = unit_type_flag_id_by_name("Beast", fc_strcasecmp);
+
+  return unit_type_flag_id_is_valid(captive)
+    && unit_has_type_flag(punit, captive)
+    && !(unit_type_flag_id_is_valid(maneater)
+         && unit_has_type_flag(pcaptor, maneater))
+    && !(unit_type_flag_id_is_valid(beast)
+         && unit_has_type_flag(pcaptor, beast))
+    && unit_owner(pcaptor)->ai_common.barbarian_type != ANIMAL_BARBARIAN
+    && unit_has_class_flag(pcaptor, UCF_CAN_OCCUPY_CITY)
+    && pplayers_at_war(unit_owner(pcaptor), unit_owner(punit));
+}
+
+/**********************************************************************//**
+  Catastrophist: pcaptor takes alive every captive at ptile. They stay where
+  they are, or are led to where the captor stands if the place is a city or
+  still has others in it. Returns how many were taken.
+**************************************************************************/
+int take_captives(struct unit *pcaptor, struct tile *ptile)
+{
+  struct player *pplayer = unit_owner(pcaptor);
+  int captor_id = pcaptor->id;
+  int n = 0, taken = 0, i;
+  int ids[unit_list_size(ptile->units) + 1];
+  char captor_link[MAX_LEN_LINK];
+
+  sz_strlcpy(captor_link, unit_link(pcaptor));
+
+  unit_list_iterate(ptile->units, punit) {
+    if (unit_takes_captive(pcaptor, punit)) {
+      ids[n++] = punit->id;
+    }
+  } unit_list_iterate_end;
+
+  for (i = 0; i < n && unit_is_alive(captor_id); i++) {
+    struct unit *punit = game_unit_by_number(ids[i]);
+    struct player *loser;
+    struct unit *gained;
+    struct tile *dest = ptile;
+    int homecity = game.server.homecaughtunits
+      ? pcaptor->homecity : IDENTITY_NUMBER_ZERO;
+
+    if (punit == nullptr || unit_owner(punit) == pplayer) {
+      continue;
+    }
+
+    if (tile_city(ptile) != nullptr) {
+      dest = unit_tile(pcaptor);
+    } else {
+      unit_list_iterate(ptile->units, other) {
+        if (!pplayers_allied(pplayer, unit_owner(other))
+            && !unit_takes_captive(pcaptor, other)) {
+          dest = unit_tile(pcaptor);
+          break;
+        }
+      } unit_list_iterate_end;
+    }
+
+    if (unit_transported(punit)) {
+      unit_transport_unload_send(punit);
+    }
+    if (dest != ptile) {
+      if (!can_unit_exist_at_tile(&(wld.map), punit, dest)) {
+        continue;
+      }
+      if (!unit_move(punit, dest, 0, nullptr, FALSE,
+                     FALSE, FALSE, FALSE, FALSE)
+          || !unit_is_alive(ids[i])) {
+        continue;
+      }
+    }
+
+    loser = unit_owner(punit);
+    gained = unit_change_owner(punit, pplayer, homecity, ULR_CAPTURED);
+    loser->score.units_lost++;
+    taken++;
+
+    notify_player(loser, ptile, E_UNIT_LOST_DEF, ftc_server,
+                  /* TRANS: <unit> ... <Poles> */
+                  _("Your %s are taken captive by the %s."),
+                  gained != nullptr ? unit_link(gained) : _("people"),
+                  nation_plural_for_player(pplayer));
+  }
+
+  if (taken > 0) {
+    notify_player(pplayer, ptile, E_UNIT_WIN_ATT, ftc_server,
+                  /* TRANS: <unit> ... */
+                  PL_("Your %s has taken %d gang of slaves alive. They "
+                      "will work for you now.",
+                      "Your %s has taken %d gangs of slaves alive. They "
+                      "will work for you now.", taken),
+                  captor_link, taken);
+  }
+
+  return taken;
+}
+
+/**********************************************************************//**
   Called when one unit kills another in combat (this function is only
   called in one place). It handles all side effects including
   notifications and killstack.
@@ -2307,6 +2416,9 @@ void kill_unit(struct unit *pkiller, struct unit *punit, bool vet)
   punit->server.dying = TRUE;
 
   unit_list_iterate(deftile->units, vunit) {
+    if (vunit != punit && unit_takes_captive(pkiller, vunit)) {
+      continue;                 /* Not killed: see take_captives() */
+    }
     if ((flagless_killer
          || pplayers_at_war(pvictor, unit_owner(vunit))
          || unit_has_type_flag(vunit, UTYF_FLAGLESS))
@@ -2341,7 +2453,8 @@ void kill_unit(struct unit *pkiller, struct unit *punit, bool vet)
       struct player *vplayer = unit_owner(vunit);
 
       if (pplayers_at_war(pvictor, vplayer)
-          && is_unit_reachable_at(vunit, pkiller, deftile)) {
+          && is_unit_reachable_at(vunit, pkiller, deftile)
+          && !unit_takes_captive(pkiller, vunit)) {
         escaped = FALSE;
 
         if (is_action_enabled_unit_on_self(nmap, ACTION_ESCAPE, vunit)
@@ -2655,7 +2768,8 @@ void kill_unit(struct unit *pkiller, struct unit *punit, bool vet)
 
     unit_list_iterate_safe(deftile->units, punit2) {
       if (pplayers_at_war(pvictor, unit_owner(punit2))
-          && is_unit_reachable_at(punit2, pkiller, deftile)) {
+          && is_unit_reachable_at(punit2, pkiller, deftile)
+          && !unit_takes_captive(pkiller, punit2)) {
         wipe_unit(punit2, ULR_KILLED, pvictor);
       }
     } unit_list_iterate_safe_end;

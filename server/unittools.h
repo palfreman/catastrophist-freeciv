@@ -147,6 +147,8 @@ bool place_unit(struct unit *punit, struct player *pplayer,
 void wipe_unit(struct unit *punit, enum unit_loss_reason reason,
                struct player *killer);
 void kill_unit(struct unit *pkiller, struct unit *punit, bool vet);
+bool unit_takes_captive(const struct unit *pcaptor, const struct unit *punit);
+int take_captives(struct unit *pcaptor, struct tile *ptile);
 void collect_ransom(struct unit *pkiller, struct unit *punit, bool vet);
 
 struct unit *unit_change_owner(struct unit *punit, struct player *pplayer,

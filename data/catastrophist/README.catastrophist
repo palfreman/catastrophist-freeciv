@@ -544,7 +544,7 @@ TECHS:
   Crusade (now The Vengeance for Andronicus) to Chivalry, so it requires Monarchy and Knights.
 
 - Diplomats available with Alphabet (was Writing), and Migrants with
-  Pottery, so every initial tech allows some unit or building.
+  Railroad (Catastrophist: was Pottery), so nearly every initial tech allows some unit or building.
 
 - Coastal Defense moved to Navigation. The labels and icons for
   "Magnetism" and "Navigation" were switched, because compass was already
@@ -690,6 +690,8 @@ Slaves:   pop 0, cost 20, upkeep 1, food 0
   doesn't get the unlimited movement from maglev, and can be captured.
   They can only establish trade routes to foreign cities.
 
+- Any land unit in the service of a people that attacks Slaves takes them
+  alive (Catastrophist); beasts, giants and horses eat them.
 - Military "Land" units can capture enemy Migrants (as slaves) and
   Caravans/Freights (as loot).
 
